@@ -130,6 +130,17 @@ struct TargetNodeRow: View {
         return conflict.nodeIDs.dropFirst().contains(node.id)
     }
 
+    private func acceptMove(to url: URL) {
+        let id = node.id
+        Task {
+            do throws(MacselectError) {
+                try await editor.acceptMovedSource(of: id, at: url, services: services)
+            } catch {
+                appModel.presentedError = error
+            }
+        }
+    }
+
     private func applySuggestion(of conflict: PathConflict) {
         do {
             try editor.applySuggestedName(of: conflict, using: services.treeEditor)
@@ -148,6 +159,15 @@ struct TargetNodeRow: View {
                 Text("Reassign…", bundle: .module)
             }
             .controlSize(.small)
+        }
+        if let url = summary.acceptableMove {
+            Button {
+                acceptMove(to: url)
+            } label: {
+                Text("Accept", bundle: .module)
+            }
+            .controlSize(.small)
+            .help(Text("Store the place the item was moved to as its source.", bundle: .module))
         }
         if let status = summary.status {
             StatusBadge(status.level, text: status.label, showsText: status != .ok)
@@ -196,6 +216,13 @@ struct TargetNodeRow: View {
                 editor.beginReassigning(node.id)
             } label: {
                 Text("Reassign…", bundle: .module)
+            }
+        }
+        if let url = summary.acceptableMove {
+            Button {
+                acceptMove(to: url)
+            } label: {
+                Text("Accept New Location", bundle: .module)
             }
         }
         if let conflict = summary.conflict, canApplySuggestion(of: conflict) {

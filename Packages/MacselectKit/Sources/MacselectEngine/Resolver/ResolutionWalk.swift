@@ -60,14 +60,23 @@ struct ResolutionWalk {
             ? ResolverPath.join(ResolverPath.originalParent(of: storedURL), node.targetName)
             : ResolverPath.join(prefix, node.targetName)
         let located: FileItem
+        var wasMoved = false
         switch try await locate(node, at: storedURL) {
         case .found(let item):
             located = item
+        case .moved(let item):
+            located = item
+            wasMoved = true
         case .unavailable(let status):
             append(node.id, url: storedURL, target: target, item: nil, status: status)
             return
         }
-        let itemStatus = await status(for: located.access)
+        var itemStatus = await status(for: located.access)
+        if wasMoved {
+            // Not a warning, so it is reported explicitly: the UI offers "Moved – accept?".
+            report(node.id, status: .moved, url: located.url)
+            if itemStatus == .ok { itemStatus = .moved }
+        }
         append(node.id, url: located.url, target: target, item: located, status: itemStatus)
         guard located.isDirectory, itemStatus.isIncluded else { return }
 
@@ -91,6 +100,8 @@ struct ResolutionWalk {
 
     private enum Location {
         case found(FileItem)
+        /// Found through the bookmark at a path other than the stored one.
+        case moved(FileItem)
         case unavailable(EntryStatus)
     }
 
@@ -106,7 +117,7 @@ struct ResolutionWalk {
             ResolverPath.normalized(resolution.url) != ResolverPath.normalized(storedURL),
             let moved = try? await fileSystem.item(at: resolution.url)
         else { return .unavailable(.missing) }
-        return .found(moved)
+        return .moved(moved)
     }
 
     // MARK: Rules

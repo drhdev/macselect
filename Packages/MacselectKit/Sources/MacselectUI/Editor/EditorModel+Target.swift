@@ -290,4 +290,19 @@ extension EditorModel {
         guard sourceSelection.count == 1, let url = sourceSelection.first else { return }
         try await completeReassigning(with: url, services: services)
     }
+
+    // MARK: - Moved sources
+
+    /// "Moved – accept?": stores the place the item's bookmark found it at as its new source, with a fresh
+    /// bookmark, as one undo step (concept §7.4).
+    func acceptMovedSource(of id: NodeID, at url: URL, services: ServiceContainer) async throws(MacselectError) {
+        guard case .item = targetNode(id), let collectionID = collection?.id else { return }
+        let bookmark = try? await services.bookmarks.makeBookmark(for: url)
+        guard collection?.id == collectionID else { return }
+        let source = SourceRef(url: url, home: services.paths.userHome, bookmark: bookmark)
+        try applyTreeEdit(LocalizedStringResource("Accept New Location", bundle: .macselectUI)) {
+            tree throws(MacselectError) in
+            try services.treeEditor.replaceSource(of: id, with: source, in: tree)
+        }
+    }
 }

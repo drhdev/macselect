@@ -62,6 +62,21 @@ struct RunContentTests {
         #expect(await harness.isClean())
     }
 
+    @Test("A moved entry is backed up like an OK one and the run still succeeds")
+    func movedEntryIsBackedUp() async throws {
+        let harness = RunHarness()
+        let collection = RunHarness.collection(destinations: [await harness.destination("Local")])
+        var resolved = await harness.resolution(
+            for: collection, files: ["a.txt": "alpha", "moved.txt": "beta"], status: ["moved.txt": .moved])
+        resolved.issues = [NodeIssue(nodeID: NodeID(), status: .moved, path: "~/Sources/moved.txt")]
+
+        let snapshots = await RunHarness.run(harness.executor(resolved: resolved), RunHarness.request(collection))
+
+        #expect(snapshots.outcome == .succeeded)
+        let manifest = try #require(await harness.files.manifest(at: Self.manifestPath))
+        #expect(manifest.entries.map(\.targetPath) == ["a.txt", "moved.txt"])
+    }
+
     @Test("Empty virtual folders of the tree are created in the image")
     func emptyVirtualFolder() async throws {
         let harness = RunHarness()

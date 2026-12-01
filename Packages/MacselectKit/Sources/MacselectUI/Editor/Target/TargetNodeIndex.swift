@@ -12,12 +12,18 @@ nonisolated struct TargetNodeSummary: Hashable, Sendable {
     var latestModification: Date?
     /// The source URL the resolver found (it may differ from the stored path after a move).
     var sourceURL: URL?
+    /// Where the bookmark found a moved item, abbreviated with `~`; set even when another status is more
+    /// severe, so "Moved – accept?" stays available (concept §7.4).
+    var movedPath: String?
     var isDirectory = false
     /// Names of the files a rule currently selects, in resolver order.
     var resultNames: [String] = []
     var conflict: PathConflict?
 
     static let empty = TargetNodeSummary()
+
+    /// The new location to accept for a moved item.
+    var acceptableMove: URL? { movedPath == nil ? nil : sourceURL }
 }
 
 /// Lookup from node to summary, computed once per resolution so rows never search the entries themselves
@@ -73,6 +79,7 @@ nonisolated struct TargetNodeIndex: Hashable, Sendable {
             var summary = summaries[issue.nodeID] ?? .empty
             let status = Self.moreSevere(summary.status, issue.status)
             if status == issue.status { summary.issuePath = issue.path }
+            if issue.status == .moved { summary.movedPath = issue.path }
             summary.status = status
             summaries[issue.nodeID] = summary
             if issue.status.isWarning { warningCount += 1 }
@@ -92,7 +99,7 @@ nonisolated struct TargetNodeIndex: Hashable, Sendable {
     private static func severity(_ status: EntryStatus) -> Int {
         switch status {
         case .ok: 0
-        case .needsRoot: 1
+        case .needsRoot, .moved: 1
         case .stale, .noMatches: 2
         case .missing, .noAccess, .needsFullDiskAccess, .systemProtected: 3
         }

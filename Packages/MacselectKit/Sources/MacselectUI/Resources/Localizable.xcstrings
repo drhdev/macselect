@@ -101,6 +101,26 @@
         }
       }
     },
+    "Accept": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übernehmen"
+          }
+        }
+      }
+    },
+    "Accept New Location": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuen Ort übernehmen"
+          }
+        }
+      }
+    },
     "Active tab": {
       "localizations": {
         "de": {
@@ -1991,6 +2011,26 @@
         }
       }
     },
+    "Moved to": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschoben nach"
+          }
+        }
+      }
+    },
+    "Moved – accept?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschoben – übernehmen?"
+          }
+        }
+      }
+    },
     "My Important Files": {
       "localizations": {
         "de": {
@@ -3577,6 +3617,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Schritt %1$lld von %2$lld"
+          }
+        }
+      }
+    },
+    "Store the place the item was moved to as its source.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den Ort, an den das Objekt verschoben wurde, als Quelle speichern."
           }
         }
       }

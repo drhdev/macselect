@@ -1,3 +1,4 @@
+import Foundation
 import MacselectModel
 import SwiftUI
 
@@ -7,6 +8,7 @@ struct NodeDetailsSection: View {
     let originPath: String
     let summary: TargetNodeSummary
 
+    @Environment(AppModel.self) private var appModel
     @Environment(EditorModel.self) private var editor
     @Environment(\.services) private var services
 
@@ -29,6 +31,16 @@ struct NodeDetailsSection: View {
                 }
             } label: {
                 Text("Status", bundle: .module)
+            }
+            if let movedPath = summary.movedPath {
+                LabeledContent {
+                    Text(verbatim: movedPath)
+                        .lineLimit(2)
+                        .truncationMode(.middle)
+                        .textSelection(.enabled)
+                } label: {
+                    Text("Moved to", bundle: .module)
+                }
             }
             if summary.status != nil {
                 LabeledContent {
@@ -65,9 +77,28 @@ struct NodeDetailsSection: View {
                         Text("Reassign…", bundle: .module)
                     }
                 }
+                if let url = summary.acceptableMove {
+                    Button {
+                        acceptMove(to: url)
+                    } label: {
+                        Text("Accept New Location", bundle: .module)
+                    }
+                    .help(Text("Store the place the item was moved to as its source.", bundle: .module))
+                }
             }
         } header: {
             Text(verbatim: node.displayName)
+        }
+    }
+
+    private func acceptMove(to url: URL) {
+        let id = node.id
+        Task {
+            do throws(MacselectError) {
+                try await editor.acceptMovedSource(of: id, at: url, services: services)
+            } catch {
+                appModel.presentedError = error
+            }
         }
     }
 }

@@ -59,10 +59,23 @@ struct CollectionResolverItemTests {
         await fixture.fileSystem.addFile("/Users/test/New/license.txt", size: 7)
         fixture.bookmarks.simulateMove(from: "/Users/test/Old/license.txt", to: "/Users/test/New/license.txt")
         let bookmark = Data("/Users/test/Old/license.txt".utf8)
-        let result = try await fixture.resolve([ResolverFixture.item("~/Old/license.txt", bookmark: bookmark)])
+        let node = ResolverFixture.item("~/Old/license.txt", bookmark: bookmark)
+        let result = try await fixture.resolve([node])
         let entry = try #require(result.entry("license.txt"))
-        #expect(entry.status == .ok)
+        #expect(entry.status == .moved)
         #expect(entry.sourceURL.path(percentEncoded: false) == "/Users/test/New/license.txt")
+        #expect(result.includedEntries.count == 1)
+        #expect(result.issues == [NodeIssue(nodeID: node.id, status: .moved, path: "~/New/license.txt")])
+        #expect(!result.issues.contains { $0.status.isWarning })
+    }
+
+    @Test func movedItemThatNeedsRootKeepsTheRootStatusAndStillReportsTheMove() async throws {
+        await fixture.fileSystem.addFile("/Users/test/New/root.conf", size: 7, access: .needsRoot)
+        fixture.bookmarks.simulateMove(from: "/Users/test/Old/root.conf", to: "/Users/test/New/root.conf")
+        let node = ResolverFixture.item("~/Old/root.conf", bookmark: Data("/Users/test/Old/root.conf".utf8))
+        let result = try await fixture.resolve([node])
+        #expect(result.entry("root.conf")?.status == .needsRoot)
+        #expect(result.issues.contains(NodeIssue(nodeID: node.id, status: .moved, path: "~/New/root.conf")))
     }
 
     @Test func bookmarkPointingNowhereStaysMissing() async throws {
