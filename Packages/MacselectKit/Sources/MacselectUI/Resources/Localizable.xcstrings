@@ -101,6 +101,26 @@
         }
       }
     },
+    "Accept": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übernehmen"
+          }
+        }
+      }
+    },
+    "Accept New Location": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuen Ort übernehmen"
+          }
+        }
+      }
+    },
     "Active tab": {
       "localizations": {
         "de": {
@@ -747,6 +767,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sammlungen"
+          }
+        }
+      }
+    },
+    "Collections With Their Own Password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammlungen mit eigenem Passwort"
           }
         }
       }
@@ -1981,6 +2011,26 @@
         }
       }
     },
+    "Moved to": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschoben nach"
+          }
+        }
+      }
+    },
+    "Moved – accept?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschoben – übernehmen?"
+          }
+        }
+      }
+    },
     "My Important Files": {
       "localizations": {
         "de": {
@@ -2657,6 +2707,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eigenes Passwort"
+          }
+        }
+      }
+    },
+    "Own password, version %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigenes Passwort, Version %lld"
           }
         }
       }
@@ -3561,6 +3621,16 @@
         }
       }
     },
+    "Store the place the item was moved to as its source.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den Ort, an den das Objekt verschoben wurde, als Quelle speichern."
+          }
+        }
+      }
+    },
     "Strength: %@": {
       "localizations": {
         "de": {
@@ -3787,6 +3857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wird überprüft …"
+          }
+        }
+      }
+    },
+    "Version %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %lld"
           }
         }
       }

@@ -5,7 +5,7 @@ import MacselectPorts
 /// Stores the app settings in `settings.json` under `AppPaths` (never `UserDefaults`).
 ///
 /// - A missing file yields the defaults.
-/// - A damaged file is moved to quarantine and reported once with `collectionFileCorrupt("settings.json")`;
+/// - A damaged file is moved to quarantine and reported once with `settingsFileCorrupt("settings.json")`;
 ///   the next load returns the defaults.
 /// - A file from a newer macselect is reported with `unsupportedSchemaVersion` and is never overwritten.
 public actor FileSettingsStore: SettingsStoring {
@@ -52,7 +52,7 @@ public actor FileSettingsStore: SettingsStoring {
         } catch {
             StoreLog.logger.error("settings.json can't be decoded: \(String(describing: error), privacy: .private)")
             try await keeper.quarantine(url)
-            throw .collectionFileCorrupt(fileName: url.lastPathComponent)
+            throw .settingsFileCorrupt(fileName: url.lastPathComponent)
         }
     }
 

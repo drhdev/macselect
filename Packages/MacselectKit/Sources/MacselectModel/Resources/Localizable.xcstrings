@@ -193,6 +193,22 @@
         }
       }
     },
+    "error.invalidFileNameTemplate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Muster für den Dateinamen ist ungültig: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file name pattern is invalid: %@"
+          }
+        }
+      }
+    },
     "error.invalidRule": {
       "localizations": {
         "de": {
@@ -205,6 +221,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The rule is invalid: %@"
+          }
+        }
+      }
+    },
+    "error.invalidTreeEdit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Änderung am Zielbaum ist nicht möglich: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This change to the target tree isn’t possible: %@"
           }
         }
       }
@@ -253,6 +285,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn’t connect to the share %@."
+          }
+        }
+      }
+    },
+    "error.noDestinations": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ hat kein Ziel, auf das gesichert werden kann."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” has no destination to back up to."
           }
         }
       }
@@ -317,6 +365,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn’t read “%@”."
+          }
+        }
+      }
+    },
+    "error.settingsFileCorrupt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Einstellungsdatei „%@“ ist beschädigt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The settings file “%@” is damaged."
           }
         }
       }
@@ -545,6 +609,22 @@
         }
       }
     },
+    "recovery.invalidFileNameTemplate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korrigiere das Dateinamensmuster in den Einstellungen der Sammlung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correct the file name pattern in the collection’s settings."
+          }
+        }
+      }
+    },
     "recovery.invalidRule": {
       "localizations": {
         "de": {
@@ -561,6 +641,38 @@
         }
       }
     },
+    "recovery.invalidTreeEdit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle eine andere Stelle im Zielbaum."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a different place in the target tree."
+          }
+        }
+      }
+    },
+    "recovery.noDestinations": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge unter „Wohin“ ein Ziel hinzu und versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a destination under “Where” and try again."
+          }
+        }
+      }
+    },
     "recovery.password": {
       "localizations": {
         "de": {
@@ -573,6 +685,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Set the password again in Settings."
+          }
+        }
+      }
+    },
+    "recovery.settingsFileCorrupt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect hat eine Kopie aufbewahrt und verwendet die Standardeinstellungen. Prüfe sie in den Einstellungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect kept a copy and uses the default settings. Check them in Settings."
           }
         }
       }

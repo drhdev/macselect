@@ -11,6 +11,10 @@ public enum MacselectError: Error, Hashable, Sendable, Codable {
     case systemProtected(path: String)
     case invalidRule(reason: String)
 
+    // MARK: Target tree and names
+    case invalidTreeEdit(reason: String)
+    case invalidFileNameTemplate(reason: String)
+
     // MARK: Destinations
     case destinationUnreachable(name: String)
     case volumeNotFound(name: String)
@@ -30,6 +34,7 @@ public enum MacselectError: Error, Hashable, Sendable, Codable {
 
     // MARK: Storage
     case collectionFileCorrupt(fileName: String)
+    case settingsFileCorrupt(fileName: String)
     case unsupportedSchemaVersion(Int)
     case writeFailed(path: String, detail: String)
     case readFailed(path: String, detail: String)
@@ -42,6 +47,7 @@ public enum MacselectError: Error, Hashable, Sendable, Codable {
 
     // MARK: Runs
     case alreadyRunning(collectionName: String)
+    case noDestinations(collectionName: String)
     case cancelled
 }
 
@@ -71,6 +77,14 @@ extension MacselectError {
         case .invalidRule(let reason):
             LocalizedStringResource(
                 "error.invalidRule", defaultValue: "The rule is invalid: \(reason)", bundle: Self.bundle)
+        case .invalidTreeEdit(let reason):
+            LocalizedStringResource(
+                "error.invalidTreeEdit", defaultValue: "This change to the target tree isn’t possible: \(reason)",
+                bundle: Self.bundle)
+        case .invalidFileNameTemplate(let reason):
+            LocalizedStringResource(
+                "error.invalidFileNameTemplate", defaultValue: "The file name pattern is invalid: \(reason)",
+                bundle: Self.bundle)
         case .destinationUnreachable(let name):
             LocalizedStringResource(
                 "error.destinationUnreachable", defaultValue: "The destination “\(name)” can’t be reached.",
@@ -120,6 +134,10 @@ extension MacselectError {
             LocalizedStringResource(
                 "error.collectionFileCorrupt", defaultValue: "The collection file “\(fileName)” is damaged.",
                 bundle: Self.bundle)
+        case .settingsFileCorrupt(let fileName):
+            LocalizedStringResource(
+                "error.settingsFileCorrupt", defaultValue: "The settings file “\(fileName)” is damaged.",
+                bundle: Self.bundle)
         case .unsupportedSchemaVersion(let version):
             LocalizedStringResource(
                 "error.unsupportedSchemaVersion",
@@ -151,6 +169,10 @@ extension MacselectError {
             LocalizedStringResource(
                 "error.alreadyRunning", defaultValue: "“\(collectionName)” is already being backed up.",
                 bundle: Self.bundle)
+        case .noDestinations(let collectionName):
+            LocalizedStringResource(
+                "error.noDestinations", defaultValue: "“\(collectionName)” has no destination to back up to.",
+                bundle: Self.bundle)
         case .cancelled:
             LocalizedStringResource("error.cancelled", defaultValue: "Cancelled.", bundle: Self.bundle)
         }
@@ -172,6 +194,14 @@ extension MacselectError {
         case .invalidRule:
             LocalizedStringResource(
                 "recovery.invalidRule", defaultValue: "Correct the pattern in the inspector.", bundle: Self.bundle)
+        case .invalidTreeEdit:
+            LocalizedStringResource(
+                "recovery.invalidTreeEdit", defaultValue: "Choose a different place in the target tree.",
+                bundle: Self.bundle)
+        case .invalidFileNameTemplate:
+            LocalizedStringResource(
+                "recovery.invalidFileNameTemplate",
+                defaultValue: "Correct the file name pattern in the collection’s settings.", bundle: Self.bundle)
         case .destinationUnreachable, .networkMountFailed:
             LocalizedStringResource(
                 "recovery.destinationUnreachable",
@@ -203,6 +233,11 @@ extension MacselectError {
                 "recovery.collectionFileCorrupt",
                 defaultValue: "macselect kept a copy of the damaged file. Import the collection again.",
                 bundle: Self.bundle)
+        case .settingsFileCorrupt:
+            LocalizedStringResource(
+                "recovery.settingsFileCorrupt",
+                defaultValue: "macselect kept a copy and uses the default settings. Check them in Settings.",
+                bundle: Self.bundle)
         case .unsupportedSchemaVersion:
             LocalizedStringResource(
                 "recovery.unsupportedSchemaVersion", defaultValue: "Update macselect on this Mac.",
@@ -213,6 +248,10 @@ extension MacselectError {
         case .alreadyRunning:
             LocalizedStringResource(
                 "recovery.alreadyRunning", defaultValue: "Wait until the running backup has finished.",
+                bundle: Self.bundle)
+        case .noDestinations:
+            LocalizedStringResource(
+                "recovery.noDestinations", defaultValue: "Add a destination under “Where” and try again.",
                 bundle: Self.bundle)
         case .systemProtected, .keychainFailed, .diskImageFailed, .writeFailed, .readFailed, .processFailed,
             .loginItemFailed, .cancelled:

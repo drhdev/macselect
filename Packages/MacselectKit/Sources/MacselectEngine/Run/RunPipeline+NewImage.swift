@@ -16,14 +16,15 @@ extension RunPipeline {
         destinations prepared: [PreparedDestination], tally: inout RunTally
     ) async throws(MacselectError) {
         let direct = prepared.count == 1 && Self.supportsDirectBuild(prepared[0].session.volume)
+        // The name comes first so that limit problems name the image that would not fit.
+        let fileName = await imageFileName(for: prepared)
         // Building in place needs room for the sparse image and the final image at the destination.
         let usable = await destinationsWithRoom(
-            prepared, requiredBytes: direct ? 2 * estimate : estimate, tally: &tally)
+            prepared, requiredBytes: direct ? 2 * estimate : estimate, fileName: fileName, tally: &tally)
         guard !usable.isEmpty else {
             throw tally.firstDestinationError ?? .destinationUnreachable(name: collection.name)
         }
-        if !direct { try await checkTemporarySpace(estimate: estimate) }
-        let fileName = await imageFileName(for: usable)
+        if !direct { try await checkTemporarySpace(estimate: estimate, fileName: fileName) }
 
         if direct, let target = usable.first {
             try await buildInPlace(

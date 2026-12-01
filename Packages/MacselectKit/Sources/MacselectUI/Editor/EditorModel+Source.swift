@@ -126,45 +126,54 @@ extension EditorModel {
 
     // MARK: Tabs
 
-    /// All tabs in display order: the active folder first, then the additional tabs.
-    var sourceTabLocations: [URL] { [sourceLocation] + sourceTabs }
+    /// Folders of all tabs in display order.
+    var sourceTabLocations: [URL] { sourceTabs.map(\.location) }
 
-    /// Opens a new tab and makes it active, like `⌘T` in the Finder.
+    /// Opens a new tab right after the active one and makes it active, like `⌘T` in the Finder. The new tab
+    /// starts with an empty history; the previous tab keeps its own.
     /// - Parameter url: folder for the new tab; `nil` opens the visible folder again.
     func openSourceTab(showing url: URL? = nil) {
-        sourceTabs.insert(sourceLocation, at: 0)
-        guard let url else { return }
-        let target = SourcePath.folder(url)
-        guard SourcePath.key(target) != SourcePath.key(sourceLocation) else { return }
-        sourceBackStack.removeAll()
-        sourceForwardStack.removeAll()
-        show(target, selecting: [])
+        let target = url.map(SourcePath.folder) ?? sourceLocation
+        let tab = SourceTab(location: target)
+        sourceTabs.insert(tab, at: sourceTabs.firstIndex { $0.id == activeSourceTabID }.map { $0 + 1 } ?? 0)
+        activate(tab.id)
     }
 
-    /// Activates the additional tab at `index`; the previously active folder takes its place.
-    /// The history belongs to the tab that was active and is cleared.
-    func selectSourceTab(at index: Int) {
-        guard sourceTabs.indices.contains(index) else { return }
-        let target = sourceTabs[index]
-        sourceTabs[index] = sourceLocation
-        sourceBackStack.removeAll()
-        sourceForwardStack.removeAll()
-        if target != sourceLocation { show(target, selecting: []) }
+    /// Activates the tab with `id` and restores its folder and history.
+    func selectSourceTab(_ id: SourceTab.ID) {
+        guard id != activeSourceTabID, sourceTabs.contains(where: { $0.id == id }) else { return }
+        activate(id)
     }
 
-    /// Closes the additional tab at `index`.
-    func closeSourceTab(at index: Int) {
-        guard sourceTabs.indices.contains(index) else { return }
+    /// Closes the tab with `id`. Closing the active tab activates its right neighbor, or the left one at the
+    /// end. Does nothing when only one tab is open.
+    func closeSourceTab(_ id: SourceTab.ID) {
+        guard sourceTabs.count > 1, let index = sourceTabs.firstIndex(where: { $0.id == id }) else { return }
+        let wasActive = id == activeSourceTabID
+        let previousLocation = sourceLocation
         sourceTabs.remove(at: index)
+        guard wasActive else { return }
+        activeSourceTabID = sourceTabs[min(index, sourceTabs.count - 1)].id
+        resetVisibleFolder(ifChangedFrom: previousLocation)
     }
 
-    /// Closes the active tab and activates the next one. Does nothing when only one tab is open.
+    /// Closes the active tab (`⌘W` in the tab bar). Does nothing when only one tab is open.
     func closeActiveSourceTab() {
-        guard !sourceTabs.isEmpty else { return }
-        let next = sourceTabs.removeFirst()
-        sourceBackStack.removeAll()
-        sourceForwardStack.removeAll()
-        if next != sourceLocation { show(next, selecting: []) }
+        closeSourceTab(activeSourceTabID)
+    }
+
+    /// Makes `id` the active tab; the loaded contents are dropped when its folder differs.
+    private func activate(_ id: SourceTab.ID) {
+        let previousLocation = sourceLocation
+        activeSourceTabID = id
+        resetVisibleFolder(ifChangedFrom: previousLocation)
+    }
+
+    private func resetVisibleFolder(ifChangedFrom previous: URL) {
+        guard SourcePath.key(previous) != SourcePath.key(sourceLocation) else { return }
+        sourceContents = []
+        sourceError = nil
+        sourceSelection = []
     }
 
     // MARK: Loading

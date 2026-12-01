@@ -6,7 +6,7 @@ import MacselectPorts
 ///
 /// Safety first: a file is only ever a candidate when
 /// - the destination marked it as created by macselect (`isMacselectImage`: marker attribute set and name
-///   matching the collection's template, see `FileNameRenderer.matches`),
+///   matching the collection's template, see `FileNameRendering.matches`),
 /// - it has the same extension as the new file (so a sparse bundle never deletes snapshots and vice versa),
 /// - it is not the new file itself and not an unfinished `.partial` transfer.
 public struct RetentionPlanner: RetentionPlanning {

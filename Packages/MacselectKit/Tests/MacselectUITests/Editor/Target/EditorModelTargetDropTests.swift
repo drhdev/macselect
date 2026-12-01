@@ -135,6 +135,38 @@ struct EditorModelTargetDropTests {
         #expect(fixture.editor.reassigningNodeID == nil)
     }
 
+    // MARK: Moved sources
+
+    @Test func acceptingAMovedSourceStoresTheNewPlaceWithABookmarkAndIsUndoable() async throws {
+        let fixture = TargetFixture()
+        let ssh = try #require(fixture.tree.last)
+        let moved = TargetFixture.home.appending(path: "Archive/ssh")
+        try await fixture.step { () async throws(MacselectError) in
+            try await fixture.editor.acceptMovedSource(of: ssh.id, at: moved, services: fixture.services)
+        }
+        guard case .item(let item) = try #require(fixture.editor.targetNode(ssh.id)) else {
+            Issue.record("Expected an item")
+            return
+        }
+        #expect(item.source.path == "~/Archive/ssh")
+        #expect(item.source.bookmark != nil)
+        #expect(fixture.undoManager.undoActionName == "Accept New Location")
+
+        fixture.undoManager.undo()
+        #expect(fixture.editor.targetNode(ssh.id) == ssh)
+    }
+
+    @Test func acceptingAMoveIsIgnoredForFolders() async throws {
+        let fixture = TargetFixture()
+        let folder = try #require(fixture.first(.folder))
+        let before = fixture.tree
+        try await fixture.step { () async throws(MacselectError) in
+            try await fixture.editor.acceptMovedSource(
+                of: folder.id, at: TargetFixture.home.appending(path: "Elsewhere"), services: fixture.services)
+        }
+        #expect(fixture.tree == before)
+    }
+
     // MARK: Rule suggestion
 
     @Test func addingAFileOfAFamilyShowsTheSuggestionAndAcceptingReplacesTheItem() async throws {

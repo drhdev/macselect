@@ -29,8 +29,11 @@ struct PasswordChoiceSection: View {
             } label: {
                 Text("Password", bundle: .module)
             }
-            // Changing an existing own password needs a version per collection (open point), so it is not
-            // offered here; overwriting it would make older backups unreadable.
+            if case .collection(_, let version) = collection.action.password {
+                Text("Own password, version \(version)", bundle: .module)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
             if isEnteringPassword {
                 entryFields
             }
@@ -63,8 +66,10 @@ struct PasswordChoiceSection: View {
                     appModel.choosePassword(.default, for: collection.id, undoManager: undoManager, editor: editor)
                 case .own:
                     if hasOwnPassword {
-                        appModel.choosePassword(
-                            .collection(collection.id), for: collection.id, undoManager: undoManager, editor: editor)
+                        let id = collection.id
+                        Task {
+                            await appModel.chooseOwnPassword(for: id, undoManager: undoManager, editor: editor)
+                        }
                     } else {
                         isEnteringPassword = true
                     }

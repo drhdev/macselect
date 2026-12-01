@@ -16,6 +16,15 @@ struct StatusLevelTests {
         #expect(EntryStatus.missing.level == .error)
         #expect(EntryStatus.stale(days: 40).level == .warning)
         #expect(EntryStatus.needsRoot.level == .info)
+        #expect(EntryStatus.moved.level == .info)
+    }
+
+    @Test func movedAsksToAcceptInBothLanguages() {
+        var label = EntryStatus.moved.label
+        label.locale = Locale(identifier: "en")
+        #expect(String(localized: label) == "Moved – accept?")
+        label.locale = Locale(identifier: "de")
+        #expect(String(localized: label) == "Verschoben – übernehmen?")
     }
 
     @Test func labelsHaveEnglishSourceText() {

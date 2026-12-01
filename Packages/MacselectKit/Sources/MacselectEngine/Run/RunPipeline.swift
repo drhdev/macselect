@@ -65,6 +65,8 @@ struct RunPipeline: Sendable {
     }
 
     private func perform(_ tally: inout RunTally) async throws(MacselectError) {
+        // Checked before anything else: without a destination there is nothing to resolve or build.
+        guard !collection.destinations.isEmpty else { throw .noDestinations(collectionName: collection.name) }
         reporter.begin(.resolving)
         let resolved = try await dependencies.resolver.resolve(collection)
         tally.issues = resolved.issues
@@ -74,7 +76,6 @@ struct RunPipeline: Sendable {
         let (password, stamp) = try await runPassword()
         tally.password = stamp
         if let problem = dependencies.fileNames.validate(action.fileNameTemplate) { throw problem }
-        guard !collection.destinations.isEmpty else { throw .destinationUnreachable(name: collection.name) }
         let estimate = dependencies.constraints.estimatedImageBytes(for: resolved, action: action)
         let prepared = try await prepareDestinations(&tally)
         try checkCancellation()
@@ -102,8 +103,7 @@ struct RunPipeline: Sendable {
         let version: Int
         switch ref {
         case .default: version = try await dependencies.settings.load().defaultPasswordVersion
-        // The model has no version for own collection passwords yet (open point in the B1 report).
-        case .collection: version = 0
+        case .collection(_, let collectionVersion): version = collectionVersion
         }
         let stamp = PasswordStamp(ref: ref, version: version)
         if let entered = request.password, !entered.isEmpty { return (entered, stamp) }

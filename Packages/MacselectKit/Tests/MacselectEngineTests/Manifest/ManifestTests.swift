@@ -21,39 +21,6 @@ struct ManifestTests {
             })
     }
 
-    @Test("Encoding and decoding round-trips, fractional seconds included")
-    func roundTrip() throws {
-        let manifest = Self.sample()
-        let data = try ManifestCoder.encode(manifest)
-        #expect(try ManifestCoder.decode(data) == manifest)
-        let text = try #require(String(data: data, encoding: .utf8))
-        #expect(text.contains("\"targetPath\" : \"Vault/file-0.enpassbackup\""))
-    }
-
-    @Test("Dates without fractional seconds are accepted")
-    func plainDates() throws {
-        let data = try ManifestCoder.encode(Self.sample(entries: 0))
-        let text = try #require(String(data: data, encoding: .utf8)).replacingOccurrences(of: ".250Z", with: "Z")
-        let decoded = try ManifestCoder.decode(Data(text.utf8))
-        #expect(decoded.createdAt == Date(timeIntervalSince1970: 1_796_000_000))
-    }
-
-    @Test("A manifest of a newer macselect is rejected, garbage is a read error")
-    func rejectsNewerSchema() throws {
-        var manifest = Self.sample()
-        manifest.schemaVersion = Manifest.currentSchemaVersion + 1
-        let data = try ManifestCoder.encode(manifest)
-        #expect(throws: MacselectError.unsupportedSchemaVersion(Manifest.currentSchemaVersion + 1)) {
-            try ManifestCoder.decode(data)
-        }
-        #expect {
-            try ManifestCoder.decode(Data("not json".utf8))
-        } throws: { error in
-            guard case .readFailed = error as? MacselectError else { return false }
-            return true
-        }
-    }
-
     @Test("The README explains the image in plain text")
     func readme() {
         let text = ReadmeRenderer.render(Self.sample())

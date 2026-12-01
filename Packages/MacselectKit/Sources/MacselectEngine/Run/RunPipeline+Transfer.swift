@@ -70,7 +70,7 @@ extension RunPipeline {
         // `renderedFileName` appends `.dmg` to templates without it; match against the same form.
         let template = action.fileNameTemplate
         let effective = template.lowercased().hasSuffix(".dmg") ? template : template + ".dmg"
-        return FileNameRenderer().matches(
+        return dependencies.fileNames.matches(
             file.name, template: effective, collectionName: collection.name,
             hostName: dependencies.environment.hostName)
     }

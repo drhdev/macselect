@@ -13,15 +13,19 @@ public enum EntryStatus: Hashable, Sendable, Codable {
     case systemProtected
     /// The newest match is older than the configured maximum age.
     case stale(days: Int)
+    /// The item is no longer at its stored path, but its bookmark found it elsewhere (concept §7.4). It is
+    /// backed up from the new place like `.ok`; the UI offers to accept the new location.
+    case moved
 
     /// Whether the entry still ends up in the image.
     public var isIncluded: Bool {
         switch self {
-        case .ok, .needsRoot, .stale: true
+        case .ok, .needsRoot, .stale, .moved: true
         case .missing, .noMatches, .noAccess, .needsFullDiskAccess, .systemProtected: false
         }
     }
 
-    /// Whether the status should be reported as a warning.
-    public var isWarning: Bool { self != .ok && self != .needsRoot }
+    /// Whether the status should be reported as a warning. A moved item is a hint, not a warning, so a run
+    /// that backs it up still succeeds.
+    public var isWarning: Bool { self != .ok && self != .needsRoot && self != .moved }
 }

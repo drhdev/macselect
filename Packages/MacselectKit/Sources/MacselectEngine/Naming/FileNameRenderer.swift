@@ -30,7 +30,7 @@ public struct FileNameRenderer: FileNameRendering {
     public func validate(_ template: String) -> MacselectError? {
         switch FileNameTemplate.parse(template) {
         case .success: nil
-        case .failure(let error): .invalidRule(reason: error.problem.reason)
+        case .failure(let error): .invalidFileNameTemplate(reason: error.problem.reason)
         }
     }
 

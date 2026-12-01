@@ -34,12 +34,14 @@ public struct TargetConstraintChecker: TargetConstraintChecking {
 
     /// Problems that prevent writing an image of `imageBytes` to `volume`; empty when it fits.
     /// For the local temporary folder, pass twice the image size (sparse image plus converted DMG).
-    public func problems(imageBytes: Int64, volume: VolumeInfo, destinationName: String) -> [MacselectError] {
+    public func problems(imageBytes: Int64, volume: VolumeInfo, destinationName: String, fileName: String)
+        -> [MacselectError]
+    {
         let bytes = max(imageBytes, 0)
         var problems: [MacselectError] = []
         if let limit = volume.fileSystem.maximumFileSize, bytes > limit {
             problems.append(
-                .fileTooLargeForFileSystem(fileName: destinationName, fileSystem: volume.fileSystem.displayName))
+                .fileTooLargeForFileSystem(fileName: fileName, fileSystem: volume.fileSystem.displayName))
         }
         let required = Self.adding(bytes, requiredReserve(forImageBytes: bytes))
         if volume.availableBytes < required {

@@ -21,7 +21,7 @@ struct SourcePreviewData: PreviewModifier {
         let editor = EditorModel(sourceLocation: SourcePath.folder(home.appending(path: "Documents/Enpass/Backups")))
         editor.collection = SampleCollections.enpass
         editor.sourceBackStack = [SourcePath.folder(home), SourcePath.folder(home.appending(path: "Documents"))]
-        editor.sourceTabs = [SourcePath.folder(home.appending(path: ".ssh"))]
+        editor.sourceTabs.append(EditorModel.SourceTab(location: SourcePath.folder(home.appending(path: ".ssh"))))
         return Context(services: services, editor: editor)
     }
 

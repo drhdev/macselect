@@ -81,7 +81,7 @@ struct KeychainQueryBuilder: Sendable {
     static func account(for ref: PasswordRef, version: Int) -> String {
         switch ref {
         case .default: "default.v\(version)"
-        case .collection(let id): "collection.\(id.rawValue.uuidString).v\(version)"
+        case .collection(let id, _): "collection.\(id.rawValue.uuidString).v\(version)"
         }
     }
 
@@ -90,7 +90,7 @@ struct KeychainQueryBuilder: Sendable {
         switch key {
         case .imagePassword(.default, let version):
             "macselect default image password (version \(version))"
-        case .imagePassword(.collection(let id), let version):
+        case .imagePassword(.collection(let id, _), let version):
             "macselect image password \(id.rawValue.uuidString) (version \(version))"
         case .networkCredential(let url, _):
             "macselect network share \(url.absoluteString)"

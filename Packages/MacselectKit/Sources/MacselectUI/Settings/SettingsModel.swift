@@ -35,6 +35,23 @@ final class SettingsModel {
 
     var settings: AppSettings { appModel.settings }
 
+    /// A collection protected by its own password, with the version its next backups use.
+    struct OwnPasswordCollection: Identifiable, Hashable {
+        let id: CollectionID
+        let name: String
+        let version: Int
+    }
+
+    /// Collections that use their own password instead of the default one, sorted by name.
+    var ownPasswordCollections: [OwnPasswordCollection] {
+        appModel.collections.compactMap { collection in
+            collection.action.password.collectionVersion.map {
+                OwnPasswordCollection(id: collection.id, name: collection.name, version: $0)
+            }
+        }
+        .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
     var passwordValidation: PasswordValidation {
         PasswordValidation.check(password: newPassword, confirmation: confirmation, strength: strength)
     }

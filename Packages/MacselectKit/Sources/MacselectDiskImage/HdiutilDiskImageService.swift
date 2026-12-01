@@ -85,15 +85,6 @@ public struct HdiutilDiskImageService: DiskImageServicing {
             ?? request.destination
     }
 
-    /// Verifies the internal checksum of a read-only image without a passphrase.
-    ///
-    /// An empty passphrase is sent via stdin so hdiutil never shows a password prompt; encrypted images
-    /// therefore fail with `.passwordIncorrect`. Use `verify(_:password:)` for encrypted images.
-    public func verify(_ image: URL) async throws(MacselectError) {
-        _ = try await run(
-            HdiutilArguments.verify(image), input: SecretData(bytes: [0]), operation: .verify, image: image)
-    }
-
     /// Verifies the internal checksum of an encrypted read-only image.
     /// - Throws: `.verificationFailed` if the checksum does not match, `.passwordIncorrect` for a wrong passphrase.
     public func verify(_ image: URL, password: SecretData) async throws(MacselectError) {

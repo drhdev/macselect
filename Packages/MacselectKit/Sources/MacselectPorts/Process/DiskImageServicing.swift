@@ -69,20 +69,11 @@ public protocol DiskImageServicing: Sendable {
     func attach(_ image: URL, password: SecretData) async throws(MacselectError) -> MountedImage
     func detach(_ mounted: MountedImage, force: Bool) async throws(MacselectError)
     func convert(_ request: ConvertImageRequest, password: SecretData) async throws(MacselectError) -> URL
-    /// Verifies an unencrypted image. Prefer `verify(_:password:)` (E19).
-    func verify(_ image: URL) async throws(MacselectError)
-    /// Verifies an encrypted image; hdiutil needs the passphrase to read it (E19).
+    /// Verifies an encrypted image; hdiutil needs the passphrase to read it (E19, E27).
     func verify(_ image: URL, password: SecretData) async throws(MacselectError)
     func changePassword(of image: URL, from old: SecretData, to new: SecretData) async throws(MacselectError)
     /// Gives back unused space of a sparse image or bundle.
     func compact(_ image: URL, password: SecretData) async throws(MacselectError)
     /// All currently attached images, used to clean up orphans after a crash.
     func attachedImages() async throws(MacselectError) -> [MountedImage]
-}
-
-extension DiskImageServicing {
-    /// Default for conformers written before E19: ignores the passphrase.
-    public func verify(_ image: URL, password: SecretData) async throws(MacselectError) {
-        try await verify(image)
-    }
 }

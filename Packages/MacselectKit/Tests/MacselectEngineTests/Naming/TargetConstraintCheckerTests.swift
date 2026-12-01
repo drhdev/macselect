@@ -63,29 +63,30 @@ struct TargetConstraintCheckerTests {
         #expect(
             checker.problems(
                 imageBytes: 8 * Self.gigabyte, volume: Self.volume(.exfat, available: 20 * Self.gigabyte),
-                destinationName: "KEY-01"
+                destinationName: "KEY-01", fileName: "Notes.dmg"
             ).isEmpty)
     }
 
     @Test func fat32RejectsImagesAboveFourGigabytes() {
         let problems = checker.problems(
             imageBytes: 5 * Self.gigabyte, volume: Self.volume(.fat32, available: 50 * Self.gigabyte),
-            destinationName: "KEY-01")
-        #expect(problems == [.fileTooLargeForFileSystem(fileName: "KEY-01", fileSystem: "FAT32")])
+            destinationName: "KEY-01", fileName: "Notes.dmg")
+        #expect(problems == [.fileTooLargeForFileSystem(fileName: "Notes.dmg", fileSystem: "FAT32")])
     }
 
     @Test func fat32AcceptsImagesBelowLimit() {
         #expect(
             checker.problems(
                 imageBytes: 4_000_000_000, volume: Self.volume(.fat32, available: 50 * Self.gigabyte),
-                destinationName: "KEY-01"
+                destinationName: "KEY-01", fileName: "Notes.dmg"
             ).isEmpty)
     }
 
     @Test func reportsMissingSpaceIncludingReserve() {
         let image = 20 * Self.gigabyte
         let problems = checker.problems(
-            imageBytes: image, volume: Self.volume(.apfs, available: 9 * Self.gigabyte), destinationName: "NAS")
+            imageBytes: image, volume: Self.volume(.apfs, available: 9 * Self.gigabyte), destinationName: "NAS",
+            fileName: "Notes.dmg")
         let reserve = image / 100 * 5
         #expect(problems == [.insufficientSpace(volume: "NAS", missingBytes: image + reserve - 9 * Self.gigabyte)])
     }
@@ -94,20 +95,23 @@ struct TargetConstraintCheckerTests {
         let available: Int64 = 150_000_000
         #expect(checker.requiredReserve(forImageBytes: 1_000_000) == 100_000_000)
         let problems = checker.problems(
-            imageBytes: 60_000_000, volume: Self.volume(.apfs, available: available), destinationName: "Disk")
+            imageBytes: 60_000_000, volume: Self.volume(.apfs, available: available), destinationName: "Disk",
+            fileName: "Notes.dmg")
         #expect(problems == [.insufficientSpace(volume: "Disk", missingBytes: 10_000_000)])
     }
 
     @Test func bothProblemsAtOnce() {
         let problems = checker.problems(
-            imageBytes: 5 * Self.gigabyte, volume: Self.volume(.fat32, available: Self.gigabyte), destinationName: "K")
+            imageBytes: 5 * Self.gigabyte, volume: Self.volume(.fat32, available: Self.gigabyte), destinationName: "K",
+            fileName: "Notes.dmg")
         #expect(problems.count == 2)
     }
 
     @Test func negativeSizesCountAsZero() {
         #expect(
             checker.problems(
-                imageBytes: -5, volume: Self.volume(.fat32, available: Self.gigabyte), destinationName: "K"
+                imageBytes: -5, volume: Self.volume(.fat32, available: Self.gigabyte), destinationName: "K",
+                fileName: "Notes.dmg"
             ).isEmpty)
     }
 }

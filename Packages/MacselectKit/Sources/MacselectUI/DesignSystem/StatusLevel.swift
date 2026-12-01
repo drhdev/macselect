@@ -48,7 +48,7 @@ extension EntryStatus {
     public var level: StatusLevel {
         switch self {
         case .ok: .ok
-        case .needsRoot: .info
+        case .needsRoot, .moved: .info
         case .stale, .noMatches: .warning
         case .missing, .noAccess, .needsFullDiskAccess, .systemProtected: .error
         }
@@ -65,6 +65,7 @@ extension EntryStatus {
         case .needsRoot: LocalizedStringResource("Needs administrator rights", bundle: .macselectUI)
         case .systemProtected: LocalizedStringResource("Protected by the system", bundle: .macselectUI)
         case .stale(let days): LocalizedStringResource("Unchanged for \(days) days", bundle: .macselectUI)
+        case .moved: LocalizedStringResource("Moved – accept?", bundle: .macselectUI)
         }
     }
 }

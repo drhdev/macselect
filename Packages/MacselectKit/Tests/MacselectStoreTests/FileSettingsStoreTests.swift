@@ -28,7 +28,7 @@ struct FileSettingsStoreTests {
         let store = environment.settingsStore()
         await environment.fileSystem.memory.addFile(environment.paths.settingsFile.path(), contents: Data("{oops".utf8))
 
-        await #expect(throws: MacselectError.collectionFileCorrupt(fileName: "settings.json")) {
+        await #expect(throws: MacselectError.settingsFileCorrupt(fileName: "settings.json")) {
             try await store.load()
         }
         let quarantined = await environment.paths(below: environment.paths.quarantineDirectory)

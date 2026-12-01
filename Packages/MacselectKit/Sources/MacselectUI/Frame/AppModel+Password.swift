@@ -4,36 +4,60 @@ import MacselectPorts
 
 /// Password choice per collection (concept §12.3): default password or one of its own, and "ask every run".
 extension AppModel {
-    /// Keychain key of a collection's own password. Version 1 until the model records versions per
-    /// collection (open point, see the B6 report).
-    static func ownPasswordKey(for id: CollectionID) -> SecretKey {
-        .imagePassword(.collection(id), version: 1)
+    /// Upper bound when looking for stored versions of an own password in the keychain.
+    static let maximumOwnPasswordVersion = 100
+
+    /// The newest stored version of the collection's own password, `nil` if it has none.
+    ///
+    /// A collection that uses its own password records the version in its `PasswordRef`. After switching
+    /// back to the default password the version is no longer in the collection, so the keychain is asked
+    /// for `collection.<UUID>.v1`, `.v2`, … until one is missing (E18).
+    func latestOwnPasswordVersion(_ id: CollectionID) async -> Int? {
+        if let collection = collections.first(where: { $0.id == id }),
+            let version = collection.action.password.collectionVersion
+        {
+            return version
+        }
+        var latest: Int?
+        do {
+            for version in 1...Self.maximumOwnPasswordVersion {
+                guard try await services.secrets.secret(for: .collectionPassword(id, version: version)) != nil
+                else { break }
+                latest = version
+            }
+        } catch {
+            presentedError = error
+        }
+        return latest
     }
 
     /// Whether the keychain holds an own password for the collection.
     func hasOwnPassword(_ id: CollectionID) async -> Bool {
-        do {
-            return try await services.secrets.secret(for: Self.ownPasswordKey(for: id)) != nil
-        } catch {
-            presentedError = error
-            return false
-        }
+        await latestOwnPasswordVersion(id) != nil
     }
 
-    /// Stores an own password in the keychain and switches the collection to it.
+    /// Stores a new own password under the next version and switches the collection to it. Older images
+    /// keep the version they were made with, so their password stays in the keychain.
     /// - Returns: `false` if the keychain refused; the error is presented.
     @discardableResult
     func setOwnPassword(
         _ secret: SecretData, for id: CollectionID, undoManager: UndoManager?, editor: EditorModel? = nil
     ) async -> Bool {
+        let version = (await latestOwnPasswordVersion(id) ?? 0) + 1
         do {
-            try await services.secrets.store(secret, for: Self.ownPasswordKey(for: id))
+            try await services.secrets.store(secret, for: .collectionPassword(id, version: version))
         } catch {
             presentedError = error
             return false
         }
-        choosePassword(.collection(id), for: id, undoManager: undoManager, editor: editor)
+        choosePassword(.collection(id, version: version), for: id, undoManager: undoManager, editor: editor)
         return true
+    }
+
+    /// Switches the collection back to its newest stored own password.
+    func chooseOwnPassword(for id: CollectionID, undoManager: UndoManager?, editor: EditorModel? = nil) async {
+        guard let version = await latestOwnPasswordVersion(id) else { return }
+        choosePassword(.collection(id, version: version), for: id, undoManager: undoManager, editor: editor)
     }
 
     /// Switches between the default password and the collection's own one.
