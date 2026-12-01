@@ -10,7 +10,7 @@ Pflege nur durch den Koordinator. Status: offen · in Arbeit · fertig · zusamm
 | W0.2 | Swift-Paket `MacselectKit` | fertig | 12 Module + Test-Targets |
 | W0.3 | Xcode-Projekt | offen | |
 | W0.4 | Datenmodell | fertig | 18 Stufe-1-Tests grün |
-| W0.5 | Ports | offen | |
+| W0.5 | Ports | fertig | 22 Ports + 9 Fassaden, Helfer-XPC-Vertrag, `SystemWallClock` |
 | W0.6 | Testhilfen | offen | |
 | W0.7 | UI-Gerüst | offen | |
 | W0.8 | Architektur-Dokument, Gate G0 | offen | |
