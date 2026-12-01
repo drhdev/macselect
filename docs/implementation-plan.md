@@ -361,7 +361,7 @@ Each step: obtain approval → `snapshot.sh` → test → `cleanup.sh` → `veri
 
 | ID | Package | Owns (writes only here) | Deliverables |
 |---|---|---|---|
-| **T1G** | T1 fixes 2 | `MacselectFileSystem/Writing/` + tests, `MacselectDiskImage/HdiutilErrorMapping.swift` + tests | (1) `LocalFileWriter` never creates `.TemporaryItems` on a mounted image: same-folder hidden temporary file + `rename(2)` when the target is not on the volume of the temporary directory; Stage 1 tests. (2) `HdiutilErrorMapping` recognizes authentication, no space, file exists and no such file in English and in the current language via Foundation's POSIX error descriptions; Stage 1 tests with German texts as observed (`Authentifizierungsfehler`). The coordinator runs T1 again after the user's approval. |
+| **T1G** | T1 fixes 2 | `MacselectFileSystem/Writing/` + tests, `MacselectDiskImage/HdiutilErrorMapping.swift` + tests | (1) `LocalFileWriter` never creates `.TemporaryItems` on a mounted image: always a hidden temporary file in the target folder + `rename(2)`; Stage 1 tests. (2) `HdiutilErrorMapping` recognizes authentication, no space, file exists and no such file in English, German (fixed table, E32) and the current language via Foundation's POSIX error descriptions; Stage 1 tests with German texts as observed (`Authentifizierungsfehler`). The coordinator runs T1 again after the user's approval. |
 
 ## 11. Phase I – Installation (only on explicit request)
 
