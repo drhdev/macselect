@@ -1,12 +1,13 @@
 import MacselectUI
 import SwiftUI
 
-/// Entry point of the app. It only builds the services and hands them to the shared scenes.
+/// Entry point of the app. The app delegate owns the real services (composition root) and the lifecycle;
+/// this type only hands the `AppModel` to the shared scenes, which inject the real `ServiceContainer` (E12).
 @main
 struct MacselectApp: App {
-    @State private var appModel = AppModel(services: CompositionRoot.makeServices())
+    @NSApplicationDelegateAdaptor private var appDelegate: AppDelegate
 
     var body: some Scene {
-        MacselectScenes(appModel: appModel)
+        MacselectScenes(appModel: appDelegate.appModel)
     }
 }
