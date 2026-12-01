@@ -12,6 +12,7 @@ struct ResolutionWalk {
     let rootDrop: Layout.RootDrop
     let now: Date
     let calendar: Calendar
+    let defaultMaxAgeDays: Int?
 
     private(set) var entries: [ResolvedEntry] = []
     private(set) var issues: [NodeIssue] = []
@@ -25,7 +26,7 @@ struct ResolutionWalk {
 
     init(
         fileSystem: any FileSystemReading, permissions: any PermissionChecking, bookmarks: any BookmarkResolving,
-        home: URL, rootDrop: Layout.RootDrop, now: Date, calendar: Calendar
+        home: URL, rootDrop: Layout.RootDrop, now: Date, calendar: Calendar, defaultMaxAgeDays: Int? = nil
     ) {
         self.fileSystem = fileSystem
         self.permissions = permissions
@@ -34,6 +35,7 @@ struct ResolutionWalk {
         self.rootDrop = rootDrop
         self.now = now
         self.calendar = calendar
+        self.defaultMaxAgeDays = defaultMaxAgeDays
     }
 
     /// Walks `nodes`; `prefix` is the target path of the folder they live in (empty for the image root).
@@ -145,7 +147,8 @@ struct ResolutionWalk {
             return
         }
 
-        let evaluator = RuleEvaluator(rule: rule, label: node.label, now: now, calendar: calendar)
+        let evaluator = RuleEvaluator(
+            rule: rule, label: node.label, now: now, calendar: calendar, defaultMaxAgeDays: defaultMaxAgeDays)
         let outcome = try evaluator.evaluate(candidates)
         guard let newest = outcome.selected.first else {
             report(node.id, status: .noMatches, url: folderURL)

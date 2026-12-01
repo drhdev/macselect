@@ -41,10 +41,13 @@ enum CommandLineComposition {
             prefix: keychainPrefix(environment: environment, root: paths.root, isDevelopmentBuild: isDevelopmentBuild))
         let collections = FileCollectionStore(paths: paths, reader: reader, writer: writer)
         let history = FileHistoryStore(paths: paths, reader: reader, writer: writer)
+        let settings = FileSettingsStore(paths: paths, reader: reader, writer: writer)
         // One-shot process: no cache, so the run and the preview always see the current files (E24).
+        // Rules without their own maximum age use the default from the settings; unreadable means none.
         let resolver = CollectionResolver(
             fileSystem: reader, permissions: LocalPermissionChecker(userHome: home), bookmarks: bookmarks,
-            clock: clock, home: home, cacheLifetime: 0)
+            clock: clock, home: home, cacheLifetime: 0,
+            defaultMaxAgeDays: { try? await settings.load().defaultMaxAgeDays })
         let images = HdiutilDiskImageService(
             runner: SystemProcessRunner(),
             mountRoot: paths.temporaryRoot.appending(path: "Mounts", directoryHint: .isDirectory))
@@ -57,7 +60,7 @@ enum CommandLineComposition {
                 resolver: resolver, fileNames: FileNameRenderer(), retention: RetentionPlanner(),
                 constraints: TargetConstraintChecker(), images: images, destinations: destinations,
                 fileReader: reader, fileWriter: writer, fileCopier: copier, volumes: volumes, secrets: secrets,
-                settings: FileSettingsStore(paths: paths, reader: reader, writer: writer), history: history,
+                settings: settings, history: history,
                 // Without an installed helper, root-only entries are skipped with a warning.
                 privilegedFiles: XPCPrivilegedFileReader(
                     configuration: .forBundleIdentifier(bundle.bundleIdentifier), processRunner: SystemProcessRunner()),

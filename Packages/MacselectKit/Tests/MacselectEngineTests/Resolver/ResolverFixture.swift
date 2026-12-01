@@ -14,10 +14,12 @@ struct ResolverFixture {
     let bookmarks = FakeBookmarkResolver()
     let clock = ManualClock()
 
-    func resolver(cacheLifetime: TimeInterval = 0) -> CollectionResolver {
+    func resolver(
+        cacheLifetime: TimeInterval = 0, defaultMaxAgeDays: @escaping @Sendable () async -> Int? = { nil }
+    ) -> CollectionResolver {
         CollectionResolver(
             fileSystem: fileSystem, permissions: permissions, bookmarks: bookmarks, clock: clock,
-            home: Self.home, cacheLifetime: cacheLifetime)
+            home: Self.home, cacheLifetime: cacheLifetime, defaultMaxAgeDays: defaultMaxAgeDays)
     }
 
     func resolve(_ tree: [TreeNode], rootDrop: Layout.RootDrop = .flat) async throws -> ResolvedCollection {
