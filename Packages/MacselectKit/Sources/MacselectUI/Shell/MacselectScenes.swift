@@ -41,6 +41,7 @@ public struct MacselectScenes: Scene {
                 .environment(\.services, appModel.services)
         } label: {
             MenuBarLabel()
+                .environment(appModel)
         }
         .menuBarExtraStyle(.menu)
     }

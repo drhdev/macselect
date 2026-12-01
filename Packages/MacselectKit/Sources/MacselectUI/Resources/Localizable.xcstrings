@@ -31,12 +31,32 @@
         }
       }
     },
+    "%@ · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        }
+      }
+    },
     "%@, %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%lld files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Dateien"
           }
         }
       }
@@ -67,6 +87,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "(leer)"
+          }
+        }
+      }
+    },
+    "A new default password applies only to new backups. Existing disk images keep the password they were created with.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein neues Standardpasswort gilt nur für neue Backups. Bestehende Disk-Images behalten das Passwort, mit dem sie erstellt wurden."
           }
         }
       }
@@ -141,12 +171,32 @@
         }
       }
     },
+    "Add files and folders": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien und Ordner hinzufügen"
+          }
+        }
+      }
+    },
     "Add the selection on the left (⌘→)": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Auswahl links hinzufügen (⌘→)"
+          }
+        }
+      }
+    },
+    "Added": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinzugefügt"
           }
         }
       }
@@ -181,12 +231,42 @@
         }
       }
     },
+    "Also store this password in your password manager. You need it to open a backup on another Mac.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichere dieses Passwort auch in deinem Passwortmanager. Du brauchst es, um ein Backup auf einem anderen Mac zu öffnen."
+          }
+        }
+      }
+    },
     "Always back up only the newest file of this kind?": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Immer nur die neueste Datei dieser Art sichern?"
+          }
+        }
+      }
+    },
+    "Always the newest Enpass export in Documents": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Immer der neueste Enpass-Export in Dokumente"
+          }
+        }
+      }
+    },
+    "Any folder on this Mac": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein beliebiger Ordner auf diesem Mac"
           }
         }
       }
@@ -291,6 +371,16 @@
         }
       }
     },
+    "Back Up All Now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt alles sichern"
+          }
+        }
+      }
+    },
     "Back Up Now": {
       "localizations": {
         "de": {
@@ -321,6 +411,16 @@
         }
       }
     },
+    "Backing up… %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird gesichert … %@"
+          }
+        }
+      }
+    },
     "Backup": {
       "localizations": {
         "de": {
@@ -331,12 +431,42 @@
         }
       }
     },
+    "Backup failed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Backup finished with warnings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup mit Warnungen abgeschlossen"
+          }
+        }
+      }
+    },
     "Backup in progress": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Sicherung läuft"
+          }
+        }
+      }
+    },
+    "Backup succeeded": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup erfolgreich"
           }
         }
       }
@@ -401,6 +531,16 @@
         }
       }
     },
+    "Change Default Password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardpasswort ändern"
+          }
+        }
+      }
+    },
     "Change Destination": {
       "localizations": {
         "de": {
@@ -437,6 +577,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zeitplan ändern"
+          }
+        }
+      }
+    },
+    "Check Again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut prüfen"
           }
         }
       }
@@ -491,6 +641,16 @@
         }
       }
     },
+    "Choose a password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort wählen"
+          }
+        }
+      }
+    },
     "Choose the new location of “%@” on the left.": {
       "localizations": {
         "de": {
@@ -517,6 +677,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zum Umbenennen klicken"
+          }
+        }
+      }
+    },
+    "Close Image": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image schließen"
           }
         }
       }
@@ -691,6 +861,26 @@
         }
       }
     },
+    "Continue": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
+        }
+      }
+    },
+    "Copies the selected files back to their original location.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiert die ausgewählten Dateien an ihren ursprünglichen Ort zurück."
+          }
+        }
+      }
+    },
     "Copying files…": {
       "localizations": {
         "de": {
@@ -721,6 +911,16 @@
         }
       }
     },
+    "Create First Backup Now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstes Backup jetzt erstellen"
+          }
+        }
+      }
+    },
     "Create Rule": {
       "localizations": {
         "de": {
@@ -731,12 +931,32 @@
         }
       }
     },
+    "Created %@ on %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstellt am %1$@ auf %2$@"
+          }
+        }
+      }
+    },
     "Creating encrypted image…": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Verschlüsseltes Image wird erstellt …"
+          }
+        }
+      }
+    },
+    "Creating your first collection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine erste Sammlung wird erstellt"
           }
         }
       }
@@ -811,12 +1031,32 @@
         }
       }
     },
+    "Default Password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardpasswort"
+          }
+        }
+      }
+    },
     "Default password": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Standardpasswort"
+          }
+        }
+      }
+    },
+    "Default password is stored in your keychain (version %lld).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Standardpasswort ist in deinem Schlüsselbund gespeichert (Version %lld)."
           }
         }
       }
@@ -871,6 +1111,16 @@
         }
       }
     },
+    "Disk image": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disk-Image"
+          }
+        }
+      }
+    },
     "Dismiss": {
       "localizations": {
         "de": {
@@ -891,12 +1141,52 @@
         }
       }
     },
+    "Done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
+          }
+        }
+      }
+    },
+    "Dotfiles": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dotfiles"
+          }
+        }
+      }
+    },
+    "Drag files and folders here": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien und Ordner hierher ziehen"
+          }
+        }
+      }
+    },
     "Drag files and folders here from the left, or press ⌘→ to add the selection.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Zieh Dateien und Ordner von links hierher oder drücke ⌘→, um die Auswahl hinzuzufügen."
+          }
+        }
+      }
+    },
+    "Drag files and folders here or pick a suggestion.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zieh Dateien und Ordner hierher oder wähle einen Vorschlag."
           }
         }
       }
@@ -971,6 +1261,16 @@
         }
       }
     },
+    "Empty: use the default password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer: Standardpasswort verwenden"
+          }
+        }
+      }
+    },
     "Enclosing Folder": {
       "localizations": {
         "de": {
@@ -1007,6 +1307,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verschlüsselung"
+          }
+        }
+      }
+    },
+    "Enpass Export": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enpass-Export"
           }
         }
       }
@@ -1067,6 +1377,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aus diesem Ordner ausschließen"
+          }
+        }
+      }
+    },
+    "External drive": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Externes Laufwerk"
           }
         }
       }
@@ -1181,6 +1501,26 @@
         }
       }
     },
+    "Full Disk Access": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festplattenvollzugriff"
+          }
+        }
+      }
+    },
+    "Full Disk Access needed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festplattenvollzugriff erforderlich"
+          }
+        }
+      }
+    },
     "Full Disk Access required": {
       "localizations": {
         "de": {
@@ -1191,12 +1531,32 @@
         }
       }
     },
+    "General": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allgemein"
+          }
+        }
+      }
+    },
     "Generate Strong Password": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Starkes Passwort erzeugen"
+          }
+        }
+      }
+    },
+    "Generated password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erzeugtes Passwort"
           }
         }
       }
@@ -1247,6 +1607,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gut"
+          }
+        }
+      }
+    },
+    "Helper for Protected Files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helfer für geschützte Dateien"
           }
         }
       }
@@ -1371,6 +1741,36 @@
         }
       }
     },
+    "Install Helper…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helfer installieren …"
+          }
+        }
+      }
+    },
+    "Installed, version %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installiert, Version %@"
+          }
+        }
+      }
+    },
+    "It encrypts every backup. macselect keeps it in your keychain.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es verschlüsselt jedes Backup. macselect bewahrt es in deinem Schlüsselbund auf."
+          }
+        }
+      }
+    },
     "Keep all": {
       "localizations": {
         "de": {
@@ -1407,6 +1807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die letzten … behalten"
+          }
+        }
+      }
+    },
+    "Keeps schedules and drive triggers working after a restart.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hält Zeitpläne und Laufwerk-Auslöser nach einem Neustart aktiv."
           }
         }
       }
@@ -1521,6 +1931,16 @@
         }
       }
     },
+    "Modified": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geändert"
+          }
+        }
+      }
+    },
     "Modified Within": {
       "localizations": {
         "de": {
@@ -1557,6 +1977,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verschieben"
+          }
+        }
+      }
+    },
+    "My Important Files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meine wichtigen Dateien"
           }
         }
       }
@@ -1647,6 +2077,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Neuer Ordner (⇧⌘N)"
+          }
+        }
+      }
+    },
+    "New Password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Passwort"
           }
         }
       }
@@ -1771,6 +2211,26 @@
         }
       }
     },
+    "No collections yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Sammlungen"
+          }
+        }
+      }
+    },
+    "No default password yet. Collections using it cannot be backed up.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch kein Standardpasswort. Sammlungen, die es verwenden, können nicht gesichert werden."
+          }
+        }
+      }
+    },
     "No destination yet. Choose one below.": {
       "localizations": {
         "de": {
@@ -1801,12 +2261,42 @@
         }
       }
     },
+    "No password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Passwort"
+          }
+        }
+      }
+    },
     "Not Now": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Nicht jetzt"
+          }
+        }
+      }
+    },
+    "Not added": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht hinzugefügt"
+          }
+        }
+      }
+    },
+    "Not backed up yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nicht gesichert"
           }
         }
       }
@@ -1831,6 +2321,26 @@
         }
       }
     },
+    "Not found on this Mac": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf diesem Mac nicht gefunden"
+          }
+        }
+      }
+    },
+    "Not installed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht installiert"
+          }
+        }
+      }
+    },
     "Not set": {
       "localizations": {
         "de": {
@@ -1847,6 +2357,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hinweis"
+          }
+        }
+      }
+    },
+    "Notifications are turned off for macselect in System Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen sind für macselect in den Systemeinstellungen ausgeschaltet."
+          }
+        }
+      }
+    },
+    "Notify Me When": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benachrichtigen, wenn"
           }
         }
       }
@@ -1971,6 +2501,36 @@
         }
       }
     },
+    "Open Disk Image…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disk-Image öffnen …"
+          }
+        }
+      }
+    },
+    "Open System Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemeinstellungen öffnen"
+          }
+        }
+      }
+    },
+    "Open a disk image created by macselect to find and restore single files.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne ein von macselect erstelltes Disk-Image, um einzelne Dateien zu finden und wiederherzustellen."
+          }
+        }
+      }
+    },
     "Open in New Tab": {
       "localizations": {
         "de": {
@@ -1981,12 +2541,62 @@
         }
       }
     },
+    "Open macselect at login": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect bei der Anmeldung öffnen"
+          }
+        }
+      }
+    },
+    "Open macselect…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect öffnen …"
+          }
+        }
+      }
+    },
+    "Opening disk image": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disk-Image wird geöffnet"
+          }
+        }
+      }
+    },
     "Opening image…": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Image wird geöffnet …"
+          }
+        }
+      }
+    },
+    "Opens Privacy & Security, Full Disk Access.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet Datenschutz & Sicherheit, Festplattenvollzugriff."
+          }
+        }
+      }
+    },
+    "Opens a file picker. You can also drop files here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet eine Dateiauswahl. Du kannst Dateien auch hier ablegen."
           }
         }
       }
@@ -2011,12 +2621,32 @@
         }
       }
     },
+    "Original Location": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ursprünglicher Ort"
+          }
+        }
+      }
+    },
     "Other Server…": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Anderer Server …"
+          }
+        }
+      }
+    },
+    "Outdated, version %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veraltet, Version %@"
           }
         }
       }
@@ -2071,12 +2701,42 @@
         }
       }
     },
+    "Password for the NAS": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort für das NAS"
+          }
+        }
+      }
+    },
     "Password for “%@”": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Passwort für „%@“"
+          }
+        }
+      }
+    },
+    "Password saved": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort gespeichert"
+          }
+        }
+      }
+    },
+    "Password strength": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwortstärke"
           }
         }
       }
@@ -2091,6 +2751,26 @@
         }
       }
     },
+    "Pick a drive, a NAS on your network or any folder. You can add more later.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle ein Laufwerk, ein NAS in deinem Netzwerk oder einen beliebigen Ordner. Weitere kannst du später hinzufügen."
+          }
+        }
+      }
+    },
+    "Privileges": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berechtigungen"
+          }
+        }
+      }
+    },
     "Protected by the system": {
       "localizations": {
         "de": {
@@ -2101,12 +2781,42 @@
         }
       }
     },
+    "Protected with the collection's own password, version %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschützt mit dem eigenen Passwort der Sammlung, Version %lld"
+          }
+        }
+      }
+    },
+    "Protected with the default password, version %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschützt mit dem Standardpasswort, Version %lld"
+          }
+        }
+      }
+    },
     "Quick Look": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Übersicht"
+          }
+        }
+      }
+    },
+    "Quit macselect": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect beenden"
           }
         }
       }
@@ -2181,6 +2891,16 @@
         }
       }
     },
+    "Remove Helper": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helfer entfernen"
+          }
+        }
+      }
+    },
     "Remove from Image": {
       "localizations": {
         "de": {
@@ -2251,6 +2971,16 @@
         }
       }
     },
+    "Repeat Password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort wiederholen"
+          }
+        }
+      }
+    },
     "Repeat password": {
       "localizations": {
         "de": {
@@ -2267,6 +2997,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wiederherstellen"
+          }
+        }
+      }
+    },
+    "Restore To…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederherstellen nach …"
+          }
+        }
+      }
+    },
+    "Restore from Backup…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Backup wiederherstellen …"
+          }
+        }
+      }
+    },
+    "Restore from a Backup": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus einem Backup wiederherstellen"
+          }
+        }
+      }
+    },
+    "Restored %lld files – Show": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Dateien wiederhergestellt – Anzeigen"
+          }
+        }
+      }
+    },
+    "Restoring files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien werden wiederhergestellt"
           }
         }
       }
@@ -2341,12 +3121,32 @@
         }
       }
     },
+    "Save Default Password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardpasswort sichern"
+          }
+        }
+      }
+    },
     "Save Password": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Passwort speichern"
+          }
+        }
+      }
+    },
+    "Save this password in your password manager now. Without it, your backups cannot be opened.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichere dieses Passwort jetzt in deinem Passwortmanager. Ohne es lassen sich deine Backups nicht öffnen."
           }
         }
       }
@@ -2367,6 +3167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zeitplan …"
+          }
+        }
+      }
+    },
+    "Search files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien durchsuchen"
           }
         }
       }
@@ -2441,6 +3251,16 @@
         }
       }
     },
+    "Set Password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort festlegen"
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "de": {
@@ -2477,6 +3297,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Freigabe"
+          }
+        }
+      }
+    },
+    "Shell and Git configuration": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shell- und Git-Konfiguration"
           }
         }
       }
@@ -2561,6 +3391,16 @@
         }
       }
     },
+    "Show in Finder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Finder zeigen"
+          }
+        }
+      }
+    },
     "Show in Source": {
       "localizations": {
         "de": {
@@ -2601,12 +3441,32 @@
         }
       }
     },
+    "Skip Setup": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einrichtung überspringen"
+          }
+        }
+      }
+    },
     "Skipped": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Übersprungen"
+          }
+        }
+      }
+    },
+    "Some files you selected are protected by macOS, for example in Mail, Safari or Messages. To back them up, allow macselect under Privacy & Security → Full Disk Access.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige ausgewählte Dateien sind von macOS geschützt, zum Beispiel in Mail, Safari oder Nachrichten. Um sie zu sichern, erlaube macselect unter Datenschutz & Sicherheit → Festplattenvollzugriff."
           }
         }
       }
@@ -2671,12 +3531,32 @@
         }
       }
     },
+    "Starts a backup of this collection.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startet ein Backup dieser Sammlung."
+          }
+        }
+      }
+    },
     "Status": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Status"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritt %1$lld von %2$lld"
           }
         }
       }
@@ -2751,6 +3631,16 @@
         }
       }
     },
+    "The helper copies only files you approved with your administrator password, for example from /etc. It is optional.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Helfer kopiert nur Dateien, die du mit deinem Administratorpasswort freigegeben hast, zum Beispiel aus /etc. Er ist optional."
+          }
+        }
+      }
+    },
     "The password is kept in your keychain.": {
       "localizations": {
         "de": {
@@ -2771,6 +3661,16 @@
         }
       }
     },
+    "The two passwords do not match.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die beiden Passwörter stimmen nicht überein."
+          }
+        }
+      }
+    },
     "This collection asks for its password on every backup.": {
       "localizations": {
         "de": {
@@ -2787,6 +3687,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dieser Ordner existiert nur im Image."
+          }
+        }
+      }
+    },
+    "This password is too easy to guess.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Passwort ist zu leicht zu erraten."
+          }
+        }
+      }
+    },
+    "Three steps: What? Where? Password.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drei Schritte: Was? Wohin? Passwort."
           }
         }
       }
@@ -2891,6 +3811,16 @@
         }
       }
     },
+    "Waiting for your approval in System Settings → General → Login Items.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet auf deine Freigabe in Systemeinstellungen → Allgemein → Anmeldeobjekte."
+          }
+        }
+      }
+    },
     "Warn if older than": {
       "localizations": {
         "de": {
@@ -2927,6 +3857,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wöchentlich"
+          }
+        }
+      }
+    },
+    "Welcome to macselect": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Willkommen bei macselect"
+          }
+        }
+      }
+    },
+    "What should be backed up?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was soll gesichert werden?"
           }
         }
       }
@@ -2977,6 +3927,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wohin"
+          }
+        }
+      }
+    },
+    "Where should the backups go?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wohin sollen die Backups?"
           }
         }
       }
@@ -3047,6 +4007,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mit „Jetzt sichern“ kannst du jederzeit sichern."
+          }
+        }
+      }
+    },
+    "Your keys and settings in ~/.ssh": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Schlüssel und Einstellungen in ~/.ssh"
           }
         }
       }
@@ -3191,6 +4161,26 @@
         }
       }
     },
+    "macselect backs up your most important files into an encrypted disk image – on a drive, a folder or your NAS.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect sichert deine wichtigsten Dateien in ein verschlüsseltes Disk-Image – auf ein Laufwerk, in einen Ordner oder auf dein NAS."
+          }
+        }
+      }
+    },
+    "macselect has Full Disk Access.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect hat Festplattenvollzugriff."
+          }
+        }
+      }
+    },
     "matches the pattern": {
       "localizations": {
         "de": {
@@ -3217,6 +4207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "passenden Dateien"
+          }
+        }
+      }
+    },
+    "or click to choose": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "oder klicken zum Auswählen"
           }
         }
       }

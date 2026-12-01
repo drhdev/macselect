@@ -42,10 +42,14 @@ struct MenuBarTests {
         #expect(MenuBarStatus(runState: state) == .finished(.succeeded, at: finished.finishedAt))
     }
 
-    @Test func launcherRunsThroughTheRunnerAndRecordsTheResult() async {
+    @Test func launcherRunsThroughTheRunnerAndRecordsTheResult() async throws {
         let runner = StubRunExecutor()
+        // The real executor appends the record; the stub does not, so the history already holds it.
+        let history = InMemoryHistoryStore()
+        try await history.append(record(.succeeded, for: SampleCollections.enpass))
         var services = ServiceContainer.preview(collections: [])
         services.runner = runner
+        services.history = history
         let appModel = AppModel(services: services)
         appModel.replaceCollections([SampleCollections.enpass])
         let launcher = CollectionRunLauncher(appModel: appModel)
