@@ -52,6 +52,76 @@ import Testing
         }
     }
 
+    @Test func writeLeavesNoTemporaryItemsInTheFolderOrItsParents() async throws {
+        try await TestDirectory.with { directory in
+            let folder = try TestFiles.folder("Volume/Collection", in: directory)
+            let url = folder.appending(path: "manifest.json")
+            try TestFiles.file("Volume/Collection/manifest.json", in: directory, contents: "old")
+
+            try await writer.write(Data("new".utf8), to: url, ownerOnly: false)
+
+            #expect(try await writer.readData(at: url) == Data("new".utf8))
+            #expect(try contents(of: folder) == ["manifest.json"])
+            #expect(try contents(of: directory.appending(path: "Volume")) == ["Collection"])
+            #expect(try contents(of: directory) == ["Volume"])
+            #expect(try everything(below: directory).allSatisfy { !$0.contains(".TemporaryItems") })
+        }
+    }
+
+    @Test func writeWithoutOwnerOnlyUsesDefaultPermissions() async throws {
+        try await TestDirectory.with { directory in
+            let url = directory.appending(path: "README.txt")
+
+            // A file created the usual way shows the default permissions (0666 minus the umask).
+            let reference = try TestFiles.file("reference.txt", in: directory)
+
+            try await writer.write(Data("read me".utf8), to: url, ownerOnly: false)
+
+            #expect(try TestFiles.permissions(of: url) == TestFiles.permissions(of: reference))
+        }
+    }
+
+    @Test func writeOverAnOwnerOnlyFileKeepsOwnerOnlyPermissions() async throws {
+        try await TestDirectory.with { directory in
+            let url = try TestFiles.file("secret.json", in: directory, contents: "old")
+            try TestFiles.setPermissions(0o644, of: url)
+
+            try await writer.write(Data("new".utf8), to: url, ownerOnly: true)
+
+            #expect(try TestFiles.permissions(of: url) == 0o600)
+            #expect(try contents(of: directory) == ["secret.json"])
+        }
+    }
+
+    @Test func failedRenameLeavesNoTemporaryFile() async throws {
+        try await TestDirectory.with { directory in
+            let target = try TestFiles.folder("taken", in: directory)
+            try TestFiles.file("taken/inside.txt", in: directory)
+
+            let error = await #expect(throws: MacselectError.self) {
+                try await writer.write(Data("x".utf8), to: target, ownerOnly: true)
+            }
+            guard case .writeFailed = error else {
+                Issue.record("Unexpected error \(String(describing: error))")
+                return
+            }
+            #expect(try contents(of: directory) == ["taken"])
+            #expect(try contents(of: target) == ["inside.txt"])
+        }
+    }
+
+    @Test func temporaryNameIsHiddenUniqueAndShort() {
+        let url = URL(filePath: "/tmp/macselect-test/" + String(repeating: "ä", count: 300))
+        let first = LocalFileWriter.temporarySibling(of: url)
+        let second = LocalFileWriter.temporarySibling(of: url)
+
+        #expect(first.deletingLastPathComponent() == url.deletingLastPathComponent())
+        #expect(first.lastPathComponent.hasPrefix("."))
+        #expect(first.lastPathComponent.hasSuffix(".tmp"))
+        #expect(first != second)
+        #expect(first.lastPathComponent.utf8.count < 255)
+    }
+
     @Test func writeIntoMissingFolderFails() async throws {
         try await TestDirectory.with { directory in
             let error = await #expect(throws: MacselectError.self) {
@@ -140,6 +210,18 @@ import Testing
             try await writer.setExtendedAttribute("local.macselect.test", value: Data(), at: url)
             #expect(try await writer.extendedAttribute("local.macselect.test", at: url) == Data())
         }
+    }
+
+    // MARK: Helpers
+
+    /// Names in `folder`, hidden ones included, sorted.
+    private func contents(of folder: URL) throws -> [String] {
+        try FileManager.default.contentsOfDirectory(atPath: folder.path(percentEncoded: false)).sorted()
+    }
+
+    /// Relative paths of every item below `folder`, hidden ones included.
+    private func everything(below folder: URL) throws -> [String] {
+        try FileManager.default.subpathsOfDirectory(atPath: folder.path(percentEncoded: false))
     }
 
     @Test func extendedAttributesOnMissingItemsThrow() async throws {
