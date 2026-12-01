@@ -59,8 +59,8 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 
 | Step | Status | Note |
 |---|---|---|
-| T1 System integration | run 1 failed (01.12.2026) | 4 bugs, see test log; stale Launch Services records removed; fix package T1F (E30) |
-| T1F Fixes after T1 run 1 | in progress | branch ap/T1F |
+| T1 System integration | run 1 failed (01.12.2026); system verified clean afterwards | 4 bugs, see test log; stale Launch Services records removed; fixed by T1F; run 2 waits for approval |
+| T1F Fixes after T1 run 1 | merged | ap/T1F (c31aa75): attach + create instead of convert (E31), cleanup.sh tccutil/lsregister, shared TestLedger, Stage 2 tests for sparse bundle, copy with metadata, complete run, cancellation. Risks for run 2: `create -srcfolder` with `-anyowners`/`-noatomic` untested, `compact` may fail on battery, cancellation timing depends on copy speed |
 
 ## Gates
 

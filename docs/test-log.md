@@ -35,3 +35,11 @@ Failed:
 - **Launch Services**: 24 registrations of `macselect.app` dev builds in removed agent worktrees (`.claude/worktrees/agent-*/.build/xcode/...`). They were already in the snapshot, so they come from the Stage 0 builds of Waves 0–3, not from T1.
 
 Manual checkpoints: no login item and no notification entry expected (nothing was launched or registered).
+
+## 01.12.2026 – Cleanup after T1 run 1 and fix package T1F
+
+- 24 stale Launch Services records of dev builds in removed worktrees unregistered with `lsregister -u <path>` (user approved "Ja, aufräumen + beheben").
+- T1F merged: encrypted final image built with `attach -readonly` + `create -srcfolder` instead of `convert` (E31); `cleanup.sh` treats unregistered IDs in `tccutil` as nothing to reset and unregisters with `lsregister -u`; shared `TestLedger` with atomic appends; new Stage 2 tests for sparse bundles, copying with metadata and checksums, a complete run and cancellation. Not run yet.
+- `cleanup.sh` (fixed) processed and archived the kept ledger. Its warning "Could not unregister …/.build/xcode/…/macselect.app" (-10814) only means the build was not registered.
+
+**Proof of "clean" (verify-clean.sh):** CLEAN, every checkpoint passed: mounted images, network mounts, temporary files, keychain, launchd, dev app traces, Launch Services, privacy permissions, Xcode DerivedData, real data unchanged, ledger processed and archived. Manual: no login item and no notification entry expected, nothing was launched or registered.
