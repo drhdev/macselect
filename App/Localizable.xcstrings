@@ -1,0 +1,76 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Backup of “%@” failed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung von „%@“ fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Backup of “%@” finished": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung von „%@“ abgeschlossen"
+          }
+        }
+      }
+    },
+    "Backup of “%@” finished with warnings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung von „%@“ mit Warnungen abgeschlossen"
+          }
+        }
+      }
+    },
+    "Password needed for “%@”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort für „%@“ benötigt"
+          }
+        }
+      }
+    },
+    "Some entries were missing or outdated. The history shows which.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Einträge fehlten oder waren veraltet. Der Verlauf zeigt, welche."
+          }
+        }
+      }
+    },
+    "The disk image was written and verified.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Image wurde geschrieben und geprüft."
+          }
+        }
+      }
+    },
+    "This collection asks for its password on every run, so it can't back up automatically. Open macselect and choose Back Up Now.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Sammlung fragt bei jedem Lauf nach ihrem Passwort und kann deshalb nicht automatisch sichern. Öffne macselect und wähle „Jetzt sichern“."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
