@@ -1,0 +1,76 @@
+import AppKit
+import MacselectUI
+import UserNotifications
+
+/// Launch, window and termination behavior of the app (CLAUDE.md 3b "Lifecycle").
+///
+/// - Launch: removes orphaned temporary images (E24), loads the collections and starts the trigger coordinator.
+///   Runs requested earlier wait for the cleanup.
+/// - Closing the last window keeps the app in the menu bar; the Dock icon follows the open windows.
+/// - Quit: stops the triggers, cancels running runs and waits for their cleanup before the app ends.
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    /// How long quitting waits for cancelled runs to clean up (detach images, delete partial files).
+    static let shutdownTimeout: Duration = .seconds(30)
+
+    let composition: AppComposition
+    let appModel: AppModel
+    private let activationPolicy = ActivationPolicyController()
+    private let notificationResponder: NotificationResponder
+    private var launchTask: Task<Void, Never>?
+    private var isTerminating = false
+
+    override init() {
+        composition = CompositionRoot.makeComposition()
+        appModel = AppModel(services: composition.services)
+        notificationResponder = NotificationResponder(appModel: appModel)
+        super.init()
+    }
+
+    // MARK: Launch
+
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        // Set before launch completes, so a click on a notification that launched the app is delivered.
+        UNUserNotificationCenter.current().delegate = notificationResponder
+    }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        activationPolicy.start()
+        let composition = composition
+        let appModel = appModel
+        let mirror = AutomaticRunMirror(appModel: appModel)
+        composition.runner.observeAutomaticRuns { snapshot in
+            await mirror.show(snapshot)
+        }
+        launchTask = Task(priority: .utility) {
+            await composition.executor.removeOrphanedTemporaryImages()
+            composition.runner.markReady()
+            if !appModel.isLoaded { await appModel.load() }
+            guard !Task.isCancelled else { return }
+            await composition.triggers.start(with: appModel.collections)
+            AppLog.lifecycle.info("Launch finished with \(appModel.collections.count, privacy: .public) collections")
+        }
+    }
+
+    // MARK: Windows
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        false
+    }
+
+    // MARK: Termination
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard !isTerminating else { return .terminateLater }
+        isTerminating = true
+        launchTask?.cancel()
+        activationPolicy.stop()
+        let composition = composition
+        Task(priority: .userInitiated) {
+            await composition.triggers.stop()
+            await composition.runner.cancelAllAndWait(timeout: Self.shutdownTimeout)
+            AppLog.lifecycle.info("Ready to quit")
+            NSApplication.shared.reply(toApplicationShouldTerminate: true)
+        }
+        return .terminateLater
+    }
+}
