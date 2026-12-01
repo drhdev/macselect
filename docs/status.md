@@ -48,7 +48,7 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 
 | Package | Status | Branch | Note |
 |---|---|---|---|
-| W3b.0 Coordinator prep | open | main | `EditorModel.activePane` |
+| W3b.0 Coordinator prep | done | main | `EditorModel`: `activePane`, source search state, `unapprovedRootFiles` (all additive) |
 | D1 Collection options | open | ap/D1 | gaps 2, 3, 4, 14 |
 | D2 Sidebar, menu commands, errors | open | ap/D2 | gaps 6, 9, 10, 18 |
 | D3 Editor completion | open | ap/D3 | gaps 1, 13, 16, 17 |

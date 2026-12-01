@@ -12,6 +12,12 @@ public final class EditorModel {
         case columns
     }
 
+    /// The pane that has the keyboard focus; its header is tinted and `Tab` switches (concept 6.0, D3).
+    public enum Pane: Hashable, Sendable {
+        case source
+        case target
+    }
+
     // MARK: Collection being edited
     /// Working copy of the selected collection; saved through `CollectionStoring`.
     public var collection: BackupCollection?
@@ -50,6 +56,11 @@ public final class EditorModel {
     var sourceFilter = SourceFilter(text: "")
     public var isGoToFolderPresented = false
     public var sourceError: MacselectError?
+    /// Text of the source search field; empty means no search (D3).
+    public var sourceSearchText = ""
+    /// Matches of the running or finished search below the visible folder, capped by D3.
+    public var sourceSearchResults: [FileItem] = []
+    public var isSearchingSource = false
 
     // MARK: Target pane
     public var targetSelection: Set<NodeID> = []
@@ -58,8 +69,11 @@ public final class EditorModel {
     public var ruleSuggestion: RuleSuggestion?
     /// Node whose source is being reassigned ("Neu zuordnen…").
     public var reassigningNodeID: NodeID?
+    /// Dropped entries that need root and are not approved for the helper yet; shown once as a notice (D3).
+    public var unapprovedRootFiles: [URL]?
 
     // MARK: Shared
+    public var activePane: Pane = .source
     public var highlightedSourceURLs: Set<URL> = []
     public var highlightedNodeIDs: Set<NodeID> = []
     public var isInspectorPresented = false

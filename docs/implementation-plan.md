@@ -264,7 +264,7 @@ The four packages own separate folders and run in parallel.
 
 The G3 concept comparison found 18 features of concept phases 1–5 that no package covered (list in `status.md`, decision E29). Wave 3b closes them before G3 is checked again. The model already holds every needed field (`symbol`, `color`, `Action.mode`, `fullImageEveryWeeks`, `fileNameTemplate`, `compression`, `verification`, `Layout.rootDrop`, `defaultMaxAgeDays`, removable `subfolder`) and `SecretStoring` already addresses every password version, so no port or model change is planned.
 
-**W3b.0 (coordinator, on `main`, before D1–D5):** additive stored property `EditorModel.activePane` (source/target) in `UI/Shell/EditorModel.swift`; status rows for D1–D5. Afterwards the packages run in parallel. New catalog keys are entered by the coordinator after each merge (E13).
+**W3b.0 (coordinator, on `main`, before D1–D5):** additive stored properties `EditorModel.activePane` (source/target), `sourceSearchText`, `sourceSearchResults`, `isSearchingSource` and `unapprovedRootFiles` in `UI/Shell/EditorModel.swift`; status rows for D1–D5. Afterwards the packages run in parallel. New catalog keys are entered by the coordinator after each merge (E13).
 
 | ID | Package | Owns (writes only here) | Deliverables (gap numbers from `status.md`) |
 |---|---|---|---|
