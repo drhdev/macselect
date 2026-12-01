@@ -28,7 +28,7 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 | A6 Keychain | merged | ap/A6 | KeychainSecretStore (generic/internet passwords, prefix per E18) + PasswordAssistant; 46 Stage 1 tests, 2 Stage 2 disabled |
 | B1 Run pipeline | merged | ap/B1 | RunExecutor with per-collection queue, new-image and continuous modes, cleanup chain, manifest/README; 61 Stage 1 test cases. Integration notes in E24 |
 | B2 Destinations | in progress | ap/B2 | |
-| B3 Triggers | in progress | ap/B3 | |
+| B3 Triggers | merged | ap/B3 | ScheduleCalculator (DST, month end, catch-up), TriggerCoordinator (one timer, debouncing, observation only with matching trigger), WorkspaceEventObserver, LoginItemManager; 36 + 7 tests (2 Stage 2 disabled). See E25 |
 | B4 Editor: source | in progress | ap/B4 | |
 | B5 Editor: target and inspector | in progress | ap/B5 | |
 | B6 Window frame | in progress | ap/B6 | |
