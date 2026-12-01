@@ -53,10 +53,11 @@ macselect/
 ├── README.md
 ├── .gitignore  .swift-format
 ├── macselect.xcodeproj           nur Welle 0 ändert diese Datei
-├── App/                          Xcode-Target „macselect“: Composition Root, Info.plist,
-│                                 Entitlements, Assets, Localizable.xcstrings, App Intents
+├── App/                          Xcode-Target „macselect“: Composition Root, InfoPlist.xcstrings,
+│                                 Assets, Localizable.xcstrings, App Intents
 ├── CLI/                          Xcode-Target „macselect-cli“ (wird in die App eingebettet)
-├── Helper/                       Xcode-Target „macselect-helper“ + launchd-plist
+├── Helper/                       Xcode-Target „macselect-helper“
+├── Config/                       App-Info.plist, launchd-plists (Release/Dev); eingefroren wie das Projekt
 ├── Packages/MacselectKit/
 │   ├── Package.swift             nur Welle 0 ändert diese Datei
 │   ├── Sources/

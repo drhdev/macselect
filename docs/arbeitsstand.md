@@ -8,7 +8,7 @@ Pflege nur durch den Koordinator. Status: offen · in Arbeit · fertig · zusamm
 |---|---|---|---|
 | W0.1 | Repository & Werkzeuge | fertig | check.sh, clean.sh, .swift-format, Doku-Gerüst |
 | W0.2 | Swift-Paket `MacselectKit` | fertig | 12 Module + Test-Targets |
-| W0.3 | Xcode-Projekt | offen | |
+| W0.3 | Xcode-Projekt | fertig | 3 Targets, geteilte Schemata, Dev-/Release-Konfiguration, Info.plist mit UTType und Diensten, Einbettung von CLI und Helfer; alle drei bauen (`CODE_SIGNING_ALLOWED=NO`) |
 | W0.4 | Datenmodell | fertig | 18 Stufe-1-Tests grün |
 | W0.5 | Ports | fertig | 22 Ports + 9 Fassaden, Helfer-XPC-Vertrag, `SystemWallClock` |
 | W0.6 | Testhilfen | fertig | Fakes für alle Ports, Fassaden-Stubs, `SampleCollections`, 48 Tests grün |

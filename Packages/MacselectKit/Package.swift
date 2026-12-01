@@ -79,6 +79,11 @@ let package = Package(
             targets: ["MacselectModel", "MacselectPorts", "MacselectEngine", "MacselectHelperProtocol", "MacselectUI"]
                 + adapterModules
         ),
+        // Everything except UI and test support, for the command-line tool and the root helper.
+        .library(
+            name: "MacselectCore",
+            targets: ["MacselectModel", "MacselectPorts", "MacselectEngine", "MacselectHelperProtocol"] + adapterModules
+        ),
         .library(name: "MacselectTestSupport", targets: ["MacselectTestSupport"]),
     ],
     targets: targets

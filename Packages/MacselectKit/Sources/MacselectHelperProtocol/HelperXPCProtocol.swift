@@ -27,6 +27,7 @@ public enum HelperConstants {
     public static let allowlistPath = "/Library/Application Support/macselect/allowlist.json"
     public static let developmentAllowlistPath = "/Library/Application Support/macselect-dev/allowlist.json"
     public static let launchDaemonPlistName = "local.macselect.helper.plist"
+    public static let developmentLaunchDaemonPlistName = "local.macselect.helper.dev.plist"
     public static let errorDomain = "HelperErrorDomain"
 }
 

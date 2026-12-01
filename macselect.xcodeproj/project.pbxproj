@@ -1,0 +1,561 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		15F39D82AD3E27CB30EF8190 /* MacselectKit in Frameworks */ = {isa = PBXBuildFile; productRef = 579B03206C3003BB2B0274CA /* MacselectKit */; };
+		4D1466DCDCD2DBE9B7F511AB /* MacselectCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8E87ABF6A942FEC826D7C2E7 /* MacselectCore */; };
+		A4125F404E0DD31B29188C72 /* MacselectCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3EB44D74451559B773861A09 /* MacselectCore */; };
+		672BE9CF28C2CC7E03C883C2 /* macselect in Embed Command-Line Tool */ = {isa = PBXBuildFile; fileRef = DA01A652B84C75A5929E7429 /* macselect */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		9405A26A8EE6CB2F29081F9B /* macselect-helper in Embed Helper */ = {isa = PBXBuildFile; fileRef = 6CA79A485B47A5C150C40F9F /* macselect-helper */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1B372347ABF17ABDC5CEF5E0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4D33D192F6974471019D9AD1;
+			remoteInfo = "macselect-cli";
+		};
+		D29507E960B74F71940C0FC9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2762FF344E0478E6D869752F;
+			remoteInfo = "macselect-helper";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		FF9D87FB49998E9CE4A6B171 /* Embed Command-Line Tool */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Helpers;
+			dstSubfolderSpec = 1;
+			files = (
+				672BE9CF28C2CC7E03C883C2 /* macselect in Embed Command-Line Tool */,
+			);
+			name = "Embed Command-Line Tool";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		57E9026A59E35FB655C64745 /* Embed Helper */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Library/LaunchDaemons;
+			dstSubfolderSpec = 1;
+			files = (
+				9405A26A8EE6CB2F29081F9B /* macselect-helper in Embed Helper */,
+			);
+			name = "Embed Helper";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0CBA5C34985D65298407B811 /* macselect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = macselect.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA01A652B84C75A5929E7429 /* macselect */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = macselect; sourceTree = BUILT_PRODUCTS_DIR; };
+		6CA79A485B47A5C150C40F9F /* macselect-helper */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "macselect-helper"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		6CB77480E0F0214B7AC1764B /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		5F316E4BBE8EA518C872E024 /* CLI */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CLI;
+			sourceTree = "<group>";
+		};
+		A43BD426C2C428C9CB94E740 /* Helper */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Helper;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0248D6DB510EB0F7E9C05175 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				15F39D82AD3E27CB30EF8190 /* MacselectKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4A6BABE4B3B283A4D2E656B0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D1466DCDCD2DBE9B7F511AB /* MacselectCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4BD3299B94D7EBD50F3041CA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A4125F404E0DD31B29188C72 /* MacselectCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		8D3FC6DB5D0827F168A73277 = {
+			isa = PBXGroup;
+			children = (
+				6CB77480E0F0214B7AC1764B /* App */,
+				5F316E4BBE8EA518C872E024 /* CLI */,
+				A43BD426C2C428C9CB94E740 /* Helper */,
+				1BADDC1D73C1A20F347483E1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1BADDC1D73C1A20F347483E1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0CBA5C34985D65298407B811 /* macselect.app */,
+				DA01A652B84C75A5929E7429 /* macselect */,
+				6CA79A485B47A5C150C40F9F /* macselect-helper */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F495B914FDA58E598BF95849 /* macselect */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 66C62FC7E845FD1649778259 /* Build configuration list for PBXNativeTarget "macselect" */;
+			buildPhases = (
+				DA10D9DD089DF2AFEBC5ED5A /* Sources */,
+				0248D6DB510EB0F7E9C05175 /* Frameworks */,
+				82A968CB662751220D4DFE2D /* Resources */,
+				FF9D87FB49998E9CE4A6B171 /* Embed Command-Line Tool */,
+				57E9026A59E35FB655C64745 /* Embed Helper */,
+				2DDFC44A648E8C20B43DD54E /* Embed LaunchDaemon plist */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5BF8993994DBF222FFB9B88C /* PBXTargetDependency */,
+				59BE4939CD0C72F00218733E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				6CB77480E0F0214B7AC1764B /* App */,
+			);
+			name = "macselect";
+			packageProductDependencies = (
+				579B03206C3003BB2B0274CA /* MacselectKit */,
+			);
+			productName = "macselect";
+			productReference = 0CBA5C34985D65298407B811;
+			productType = "com.apple.product-type.application";
+		};
+		4D33D192F6974471019D9AD1 /* macselect-cli */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7A89292F2B412D049800B1D4 /* Build configuration list for PBXNativeTarget "macselect-cli" */;
+			buildPhases = (
+				4D913E4E1386D1A02C01B043 /* Sources */,
+				4A6BABE4B3B283A4D2E656B0 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5F316E4BBE8EA518C872E024 /* CLI */,
+			);
+			name = "macselect-cli";
+			packageProductDependencies = (
+				8E87ABF6A942FEC826D7C2E7 /* MacselectCore */,
+			);
+			productName = "macselect-cli";
+			productReference = DA01A652B84C75A5929E7429;
+			productType = "com.apple.product-type.tool";
+		};
+		2762FF344E0478E6D869752F /* macselect-helper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3CFE057642B72634BD4466AB /* Build configuration list for PBXNativeTarget "macselect-helper" */;
+			buildPhases = (
+				DE3E03A14431BB797D7E6AC8 /* Sources */,
+				4BD3299B94D7EBD50F3041CA /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A43BD426C2C428C9CB94E740 /* Helper */,
+			);
+			name = "macselect-helper";
+			packageProductDependencies = (
+				3EB44D74451559B773861A09 /* MacselectCore */,
+			);
+			productName = "macselect-helper";
+			productReference = 6CA79A485B47A5C150C40F9F;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					F495B914FDA58E598BF95849 = { CreatedOnToolsVersion = 27.2; };
+					4D33D192F6974471019D9AD1 = { CreatedOnToolsVersion = 27.2; };
+					2762FF344E0478E6D869752F = { CreatedOnToolsVersion = 27.2; };
+				};
+			};
+			buildConfigurationList = 75C562121A4C6FD5AB3BB6C9 /* Build configuration list for PBXProject "macselect" */;
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				en,
+				Base,
+			);
+			mainGroup = 8D3FC6DB5D0827F168A73277;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				DCE6DCD9CBEDFFC71950EF11 /* XCLocalSwiftPackageReference "Packages/MacselectKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 1BADDC1D73C1A20F347483E1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F495B914FDA58E598BF95849 /* macselect */,
+				4D33D192F6974471019D9AD1 /* macselect-cli */,
+				2762FF344E0478E6D869752F /* macselect-helper */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		82A968CB662751220D4DFE2D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		2DDFC44A648E8C20B43DD54E /* Embed LaunchDaemon plist */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Config/$(HELPER_LAUNCHD_PLIST)",
+			);
+			name = "Embed LaunchDaemon plist";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Library/LaunchDaemons/$(HELPER_LAUNCHD_PLIST)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\n/bin/mkdir -p \"$(/usr/bin/dirname \"$SCRIPT_OUTPUT_FILE_0\")\"\n/bin/cp \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_OUTPUT_FILE_0\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DA10D9DD089DF2AFEBC5ED5A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D913E4E1386D1A02C01B043 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE3E03A14431BB797D7E6AC8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5BF8993994DBF222FFB9B88C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4D33D192F6974471019D9AD1;
+			targetProxy = 1B372347ABF17ABDC5CEF5E0 /* PBXContainerItemProxy */;
+		};
+		59BE4939CD0C72F00218733E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2762FF344E0478E6D869752F;
+			targetProxy = D29507E960B74F71940C0FC9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		34C4193929ED6345A39CFEFC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = "27.0";
+				MARKETING_VERSION = "1.0";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = "6.0";
+			};
+			name = Debug;
+		};
+		5AB67FFA503C3D3FFD914471 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_IDENTITY = "macselect Local Signing";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = "27.0";
+				MARKETING_VERSION = "1.0";
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = "6.0";
+			};
+			name = Release;
+		};
+		109721CBC11E700D14AFB85D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				HELPER_LAUNCHD_PLIST = "local.macselect.helper.dev.plist";
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "macselect Dev";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSDesktopFolderUsageDescription = "macselect liest Dateien vom Schreibtisch, die du einer Sammlung hinzufügst, um sie zu sichern.";
+				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "macselect liest Dateien aus „Dokumente“, die du einer Sammlung hinzufügst, um sie zu sichern.";
+				INFOPLIST_KEY_NSDownloadsFolderUsageDescription = "macselect liest Dateien aus „Downloads“, die du einer Sammlung hinzufügst, um sie zu sichern.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "GPL-3.0";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "macselect sucht im lokalen Netzwerk nach NAS-Freigaben, auf denen du Sicherungen ablegen kannst.";
+				INFOPLIST_KEY_NSNetworkVolumesUsageDescription = "macselect schreibt Sicherungen auf die Netzwerkfreigabe, die du als Ziel gewählt hast.";
+				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "macselect schreibt Sicherungen auf das Laufwerk, das du als Ziel gewählt hast.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "local.macselect.app.dev";
+				PRODUCT_MODULE_NAME = MacselectApp;
+				PRODUCT_NAME = macselect;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Debug;
+		};
+		C8945872FF001E7274512289 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				HELPER_LAUNCHD_PLIST = "local.macselect.helper.plist";
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = macselect;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSDesktopFolderUsageDescription = "macselect liest Dateien vom Schreibtisch, die du einer Sammlung hinzufügst, um sie zu sichern.";
+				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "macselect liest Dateien aus „Dokumente“, die du einer Sammlung hinzufügst, um sie zu sichern.";
+				INFOPLIST_KEY_NSDownloadsFolderUsageDescription = "macselect liest Dateien aus „Downloads“, die du einer Sammlung hinzufügst, um sie zu sichern.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "GPL-3.0";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "macselect sucht im lokalen Netzwerk nach NAS-Freigaben, auf denen du Sicherungen ablegen kannst.";
+				INFOPLIST_KEY_NSNetworkVolumesUsageDescription = "macselect schreibt Sicherungen auf die Netzwerkfreigabe, die du als Ziel gewählt hast.";
+				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "macselect schreibt Sicherungen auf das Laufwerk, das du als Ziel gewählt hast.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "local.macselect.app";
+				PRODUCT_MODULE_NAME = MacselectApp;
+				PRODUCT_NAME = macselect;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Release;
+		};
+		727EE2958C693D5F810FF559 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "local.macselect.cli.dev";
+				PRODUCT_MODULE_NAME = MacselectCLI;
+				PRODUCT_NAME = macselect;
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+			};
+			name = Debug;
+		};
+		74D6915CF1449449C262BB35 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "local.macselect.cli";
+				PRODUCT_MODULE_NAME = MacselectCLI;
+				PRODUCT_NAME = macselect;
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+			};
+			name = Release;
+		};
+		9D8057EB73F21A2F30C656FB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "local.macselect.helper.dev";
+				PRODUCT_MODULE_NAME = MacselectHelperTool;
+				PRODUCT_NAME = "macselect-helper";
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+			};
+			name = Debug;
+		};
+		A52E5C8BDD03DAB164D73158 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "local.macselect.helper";
+				PRODUCT_MODULE_NAME = MacselectHelperTool;
+				PRODUCT_NAME = "macselect-helper";
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		75C562121A4C6FD5AB3BB6C9 /* Build configuration list for PBXProject "macselect" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				34C4193929ED6345A39CFEFC /* Debug */,
+				5AB67FFA503C3D3FFD914471 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		66C62FC7E845FD1649778259 /* Build configuration list for PBXNativeTarget "macselect" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				109721CBC11E700D14AFB85D /* Debug */,
+				C8945872FF001E7274512289 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7A89292F2B412D049800B1D4 /* Build configuration list for PBXNativeTarget "macselect-cli" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				727EE2958C693D5F810FF559 /* Debug */,
+				74D6915CF1449449C262BB35 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3CFE057642B72634BD4466AB /* Build configuration list for PBXNativeTarget "macselect-helper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9D8057EB73F21A2F30C656FB /* Debug */,
+				A52E5C8BDD03DAB164D73158 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		DCE6DCD9CBEDFFC71950EF11 /* XCLocalSwiftPackageReference "Packages/MacselectKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/MacselectKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		579B03206C3003BB2B0274CA /* MacselectKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MacselectKit;
+		};
+		8E87ABF6A942FEC826D7C2E7 /* MacselectCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MacselectCore;
+		};
+		3EB44D74451559B773861A09 /* MacselectCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MacselectCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

@@ -1,0 +1,108 @@
+{
+  "sourceLanguage": "de",
+  "strings": {
+    "NSDesktopFolderUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "new",
+            "value": "macselect liest Dateien vom Schreibtisch, die du einer Sammlung hinzufügst, um sie zu sichern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect reads files on your Desktop that you add to a collection, to back them up."
+          }
+        }
+      }
+    },
+    "NSDocumentsFolderUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "new",
+            "value": "macselect liest Dateien aus „Dokumente“, die du einer Sammlung hinzufügst, um sie zu sichern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect reads files in Documents that you add to a collection, to back them up."
+          }
+        }
+      }
+    },
+    "NSDownloadsFolderUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "new",
+            "value": "macselect liest Dateien aus „Downloads“, die du einer Sammlung hinzufügst, um sie zu sichern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect reads files in Downloads that you add to a collection, to back them up."
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "new",
+            "value": "macselect sucht im lokalen Netzwerk nach NAS-Freigaben, auf denen du Sicherungen ablegen kannst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect looks for NAS shares on your local network where you can store backups."
+          }
+        }
+      }
+    },
+    "NSNetworkVolumesUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "new",
+            "value": "macselect schreibt Sicherungen auf die Netzwerkfreigabe, die du als Ziel gewählt hast."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect writes backups to the network share you chose as a destination."
+          }
+        }
+      }
+    },
+    "NSRemovableVolumesUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "new",
+            "value": "macselect schreibt Sicherungen auf das Laufwerk, das du als Ziel gewählt hast."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect writes backups to the drive you chose as a destination."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
