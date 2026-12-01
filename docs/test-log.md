@@ -1,0 +1,37 @@
+# Test log
+
+Results of Phase T (CLAUDE.md §7). One entry per run: date, step, result, bugs found, proof of "clean".
+
+## 01.12.2026 – T1 system integration, run 1
+
+**Approval:** user, 01.12.2026 ("Ja, T1 starten").
+**Sequence:** `snapshot.sh` → `run-system-tests.sh` (cleanup.sh ran automatically) → `verify-clean.sh`.
+
+### Result: failed, testing stopped
+
+Stage 1: all suites green. Stage 2:
+
+| Test | Result |
+|---|---|
+| Keychain: image password round trip, network credential round trip (prefix `local.macselect.test.<UUID>`) | passed |
+| SystemProcessRunner: stdin reaches the process | passed |
+| Volume observer, workspace observer, volume info, permission check, login item status (read only) | passed |
+| Helper: refuses a plain folder, mount inspector refuses the boot volume | passed |
+| Helper: installed helper answers with the current version | failed, expected: belongs to T3, no helper installed |
+| hdiutil: create → attach → write → detach → convert → verify → change password | **failed at `convert`**: `hdiutil: convert canceled (exit code 1)`, plus a deprecation warning for `hdiutil convert -format` |
+
+### Bugs found
+
+1. **Convert of an encrypted image fails** (`HdiutilArguments.convert`). Likely cause: the encrypted source and the encrypted destination each need the passphrase, but stdin carries it only once. This blocks every new-image run (final compressed DMG). macOS 27 also marks `hdiutil convert -format` as deprecated in favor of `diskutil image create from`.
+2. **cleanup.sh reports a false failure**: `tccutil reset All <id>` exits with OSStatus -10814 when the bundle ID was never registered, and the script counts that as a failure. The ledger is therefore kept.
+3. **Ledger entries can be lost**: the two keychain tests append concurrently (`seekToEnd` + `write` without a lock); the entry of the generic image password is missing from the ledger. The item itself was deleted by the test (keychain checkpoint passed).
+4. **T1 coverage incomplete**: there are no Stage 2 tests for sparsebundle sync, copying with metadata and checksums, a complete run into a local test destination, and cancellation in the middle of a run (implementation plan §10, T1).
+
+### Proof of "clean" (verify-clean.sh)
+
+Passed: mounted images, network mounts, temporary files, keychain, launchd, dev app traces, privacy permissions, Xcode DerivedData, real data unchanged.
+Failed:
+- **Ledger**: unprocessed ledger kept because of bug 2. All its entries (test home, two image files, the image, one keychain item) are verifiably gone.
+- **Launch Services**: 24 registrations of `macselect.app` dev builds in removed agent worktrees (`.claude/worktrees/agent-*/.build/xcode/...`). They were already in the snapshot, so they come from the Stage 0 builds of Waves 0–3, not from T1.
+
+Manual checkpoints: no login item and no notification entry expected (nothing was launched or registered).
