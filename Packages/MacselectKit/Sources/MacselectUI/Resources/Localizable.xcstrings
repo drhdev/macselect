@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@ can only be read with administrator rights.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kann nur mit Administratorrechten gelesen werden."
+          }
+        }
+      }
+    },
     "%@ in %@": {
       "localizations": {
         "de": {
@@ -67,6 +77,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld Dateien · %2$@"
+          }
+        }
+      }
+    },
+    "%lld more": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld weitere"
           }
         }
       }
@@ -147,6 +167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Neuen Ort übernehmen"
+          }
+        }
+      }
+    },
+    "Active pane": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiver Bereich"
           }
         }
       }
@@ -321,6 +351,16 @@
         }
       }
     },
+    "Administrator approval needed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freigabe durch einen Administrator nötig"
+          }
+        }
+      }
+    },
     "After each backup, the image and every file in it are checked.": {
       "localizations": {
         "de": {
@@ -457,6 +497,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Root-Dateien freigeben …"
+          }
+        }
+      }
+    },
+    "Approve once in Settings → Privileges. Until then, macselect cannot back up files that only root can read.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal in Einstellungen → Berechtigungen freigeben. Bis dahin kann macselect Dateien, die nur root lesen kann, nicht sichern."
           }
         }
       }
@@ -1031,6 +1081,26 @@
         }
       }
     },
+    "Clear Search": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche löschen"
+          }
+        }
+      }
+    },
+    "Clear Search (Esc)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche löschen (Esc)"
+          }
+        }
+      }
+    },
     "Click to rename": {
       "localizations": {
         "de": {
@@ -1391,6 +1461,16 @@
         }
       }
     },
+    "Create Rules": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regeln erstellen"
+          }
+        }
+      }
+    },
     "Create a collection in macselect first, then add files to it.": {
       "localizations": {
         "de": {
@@ -1577,6 +1657,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ziel"
+          }
+        }
+      }
+    },
+    "Destination – contents of the image": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel – Inhalt des Images"
           }
         }
       }
@@ -2471,12 +2561,32 @@
         }
       }
     },
+    "In %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %@"
+          }
+        }
+      }
+    },
     "In this collection": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "In dieser Sammlung"
+          }
+        }
+      }
+    },
+    "Inactive pane": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inaktiver Bereich"
           }
         }
       }
@@ -3021,6 +3131,16 @@
         }
       }
     },
+    "Newest file in %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neueste Datei in %@"
+          }
+        }
+      }
+    },
     "Next backup: %@": {
       "localizations": {
         "de": {
@@ -3421,6 +3541,16 @@
         }
       }
     },
+    "Open Settings…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen öffnen …"
+          }
+        }
+      }
+    },
     "Open System Settings": {
       "localizations": {
         "de": {
@@ -3497,6 +3627,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öffnet Datenschutz & Sicherheit, Festplattenvollzugriff."
+          }
+        }
+      }
+    },
+    "Opens Settings; approve the files under Privileges": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet die Einstellungen; die Dateien unter „Berechtigungen“ freigeben"
           }
         }
       }
@@ -4181,12 +4321,52 @@
         }
       }
     },
+    "Search": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suchen"
+          }
+        }
+      }
+    },
     "Search files": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Dateien durchsuchen"
+          }
+        }
+      }
+    },
+    "Search in this folder and its subfolders": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In diesem Ordner und seinen Unterordnern suchen"
+          }
+        }
+      }
+    },
+    "Search results": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suchergebnisse"
+          }
+        }
+      }
+    },
+    "Searching…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche läuft …"
           }
         }
       }
@@ -4441,6 +4621,16 @@
         }
       }
     },
+    "Show in Enclosing Folder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im übergeordneten Ordner zeigen"
+          }
+        }
+      }
+    },
     "Show in Finder": {
       "localizations": {
         "de": {
@@ -4487,6 +4677,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Informationen ein- oder ausblenden"
+          }
+        }
+      }
+    },
+    "Showing the first %lld matches": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ersten %lld Treffer werden angezeigt"
           }
         }
       }
@@ -4807,6 +5007,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die beiden Passwörter stimmen nicht überein."
+          }
+        }
+      }
+    },
+    "These files can only be read with administrator rights: %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Dateien können nur mit Administratorrechten gelesen werden: %@."
           }
         }
       }
