@@ -23,6 +23,21 @@ struct RunPreflightTests {
         #expect(await harness.records(collection).first?.outcome == .failed(.passwordMissing))
     }
 
+    @Test("An own collection password is read in the version the collection records")
+    func ownPasswordVersion() async throws {
+        let harness = RunHarness()
+        var collection = RunHarness.collection(destinations: [await harness.destination("Local")])
+        collection.action.password = .collection(collection.id, version: 3)
+        try await harness.secrets.store(RunHarness.password, for: .collectionPassword(collection.id, version: 3))
+        let resolved = await harness.resolution(for: collection, files: ["a.txt": "alpha"])
+
+        let snapshots = await RunHarness.run(harness.executor(resolved: resolved), RunHarness.request(collection))
+
+        #expect(snapshots.outcome == .succeeded)
+        let stamp = PasswordStamp(ref: .collection(collection.id, version: 3), version: 3)
+        #expect(await harness.records(collection).first?.password == stamp)
+    }
+
     @Test("Ask every run: the entered password is used, without it the run fails")
     func askEveryRun() async throws {
         let harness = RunHarness()

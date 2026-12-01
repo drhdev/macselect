@@ -1,7 +1,6 @@
 /// Keeps the system from sleeping while a run is active (CLAUDE.md 3a, `ProcessInfo.beginActivity`).
 ///
-/// There is no port for this in `MacselectPorts` yet, so the engine defines the abstraction itself.
-/// The composition root wraps `ProcessInfo` in an implementation; the engine never calls it directly.
+/// The composition root wraps `ProcessInfo` in an implementation (C1); the engine never calls it directly.
 public protocol RunActivityAsserting: Sendable {
     /// Begins an activity for one run.
     /// - Parameters:

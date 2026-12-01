@@ -103,8 +103,7 @@ struct RunPipeline: Sendable {
         let version: Int
         switch ref {
         case .default: version = try await dependencies.settings.load().defaultPasswordVersion
-        // The model has no version for own collection passwords yet (open point in the B1 report).
-        case .collection: version = 0
+        case .collection(_, let collectionVersion): version = collectionVersion
         }
         let stamp = PasswordStamp(ref: ref, version: version)
         if let entered = request.password, !entered.isEmpty { return (entered, stamp) }

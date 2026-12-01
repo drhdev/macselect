@@ -23,6 +23,19 @@ struct PasswordSettingsTab: View {
             } header: {
                 Text("Default Password", bundle: .module)
             }
+            if !model.ownPasswordCollections.isEmpty {
+                Section {
+                    ForEach(model.ownPasswordCollections) { item in
+                        LabeledContent {
+                            Text("Version \(item.version)", bundle: .module)
+                        } label: {
+                            Text(item.name)
+                        }
+                    }
+                } header: {
+                    Text("Collections With Their Own Password", bundle: .module)
+                }
+            }
             Section {
                 NewPasswordFields(
                     password: $model.newPassword, confirmation: $model.confirmation, strength: model.strength,

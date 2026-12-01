@@ -23,6 +23,20 @@ struct ValueCodingTests {
         #expect(try roundTrip(PasswordRef.default) == .default)
         let own = PasswordRef.collection(CollectionID())
         #expect(try roundTrip(own) == own)
+        #expect(own.collectionVersion == 1)
+        let newer = PasswordRef.collection(CollectionID(), version: 4)
+        #expect(try roundTrip(newer) == newer)
+        #expect(PasswordRef.default.collectionVersion == nil)
+    }
+
+    @Test("An own password ref without a version (older files) decodes as version 1")
+    func passwordRefWithoutVersion() throws {
+        let uuid = "6F1C2D3E-4A5B-4C6D-8E9F-0A1B2C3D4E5F"
+        let old = try JSONDecoder().decode(PasswordRef.self, from: Data(#"{"collection":"\#(uuid)"}"#.utf8))
+        let id = try #require(CollectionID(string: uuid))
+        #expect(old == .collection(id, version: 1))
+        let data = try JSONEncoder().encode(PasswordRef.collection(id, version: 2))
+        #expect(String(decoding: data, as: UTF8.self).contains(#""version":2"#))
     }
 
     @Test(arguments: [

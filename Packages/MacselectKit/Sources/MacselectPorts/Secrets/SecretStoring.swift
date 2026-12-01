@@ -7,6 +7,12 @@ public enum SecretKey: Hashable, Sendable {
     case imagePassword(PasswordRef, version: Int)
     /// Password for a network share.
     case networkCredential(url: URL, username: String)
+
+    /// The key of a collection's own password in version `version`. Ref and key carry the same version, so
+    /// every caller builds the same key (keychain account `collection.<UUID>.v<n>`, E18).
+    public static func collectionPassword(_ id: CollectionID, version: Int) -> SecretKey {
+        .imagePassword(.collection(id, version: version), version: version)
+    }
 }
 
 /// Reads and writes secrets in the keychain. Implemented by A6. The service prefix is configurable,

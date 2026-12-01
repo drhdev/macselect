@@ -113,12 +113,12 @@ struct HdiutilDiskImageServiceTests {
         _ = try await service.convert(
             ConvertImageRequest(source: Self.image, destination: URL(filePath: "/tmp/o.dmg"), format: .readOnly),
             password: SecretData("pw"))
-        try await service.verify(Self.image)
+        try await service.verify(Self.image, password: SecretData("check"))
 
         let inputs = await runner.inputs
         #expect(inputs[0] == Array("old\0new\0".utf8))
         #expect(inputs[1] == Array("pw\0pw\0".utf8))
-        #expect(inputs[2] == [0])
+        #expect(inputs[2] == Array("check\0".utf8))
     }
 
     // MARK: attach / detach
@@ -225,7 +225,6 @@ struct HdiutilDiskImageServiceTests {
         let runner = RecordingProcessRunner()
         await runner.respond(toVerb: "info", output: HdiutilFixtures.infoOutput)
         let service = makeService(runner)
-        try await service.verify(Self.image)
         try await service.verify(Self.image, password: Self.password)
         try await service.changePassword(of: Self.image, from: Self.password, to: SecretData("other"))
         try await service.compact(Self.image, password: Self.password)
@@ -234,7 +233,6 @@ struct HdiutilDiskImageServiceTests {
         let path = Self.image.path(percentEncoded: false)
         #expect(
             await runner.calls.map(\.arguments) == [
-                ["verify", "-stdinpass", path],
                 ["verify", "-stdinpass", path],
                 ["chpass", "-oldstdinpass", "-newstdinpass", path],
                 ["compact", path, "-stdinpass"],

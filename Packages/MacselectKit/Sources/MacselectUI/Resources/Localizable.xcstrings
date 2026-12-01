@@ -751,6 +751,16 @@
         }
       }
     },
+    "Collections With Their Own Password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammlungen mit eigenem Passwort"
+          }
+        }
+      }
+    },
     "Columns": {
       "localizations": {
         "de": {
@@ -2661,6 +2671,16 @@
         }
       }
     },
+    "Own password, version %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigenes Passwort, Version %lld"
+          }
+        }
+      }
+    },
     "Pane Layout": {
       "localizations": {
         "de": {
@@ -3787,6 +3807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wird überprüft …"
+          }
+        }
+      }
+    },
+    "Version %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %lld"
           }
         }
       }
