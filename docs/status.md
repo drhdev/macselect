@@ -42,7 +42,7 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 | C1 Composition root | merged | main | All real adapters wired; run resolver without cache; mount root below AppPaths; keychain prefix by bundle ID, test prefix with MACSELECT_HOME; ObservedRunExecutor (waits for launch cleanup, notifications incl. passwordMissing, automatic runs mirrored into RunState, cancel on quit, max 30 s); pre-mounted volume filter for triggers (E26); activation policy follows windows. Coordinator added `App/Localizable.xcstrings` (7 notification keys). Open: C3 helper client (stand-in in CompositionRoot), openWindow hook for a notification click without a window, no test target for App logic |
 | C2 CLI, Shortcuts, Services | in progress | ap/C2 | |
 | C3 Root helper | in progress | ap/C3 | |
-| C4 Scripts | in progress | ap/C4 | |
+| C4 Scripts | merged | main | build.sh, create-signing-cert.sh, install.sh, uninstall.sh, test-env (snapshot, run-system-tests, cleanup, verify-clean), shared lib; all with --help/--dry-run, only dry-run executed; snapshot/verify-clean never run. Open: C3 helper scripts must accept `--dev`/`--dry-run`; signing identifiers vs. C3 caller requirement; login item via SMAppService and notification entry are MANUAL checkpoints; parsers (lsregister, dump-keychain) verified only in T1 |
 
 ## Gates
 

@@ -21,7 +21,7 @@ Builds only into `.build/` inside the project folder. `scripts/clean.sh` removes
 
 ## Install and uninstall
 
-Follows in Phase I (`scripts/install.sh`, `scripts/uninstall.sh`). The complete list of what `uninstall.sh` removes will be added here.
+Done in Phase I with `scripts/build.sh`, `scripts/install.sh` and `scripts/uninstall.sh`, only at your explicit request. Every script supports `--help` and `--dry-run`. See [scripts/README.md](scripts/README.md) for the full list of what `uninstall.sh` removes and how the test environment (`scripts/test-env/`) works.
 
 ## License
 
