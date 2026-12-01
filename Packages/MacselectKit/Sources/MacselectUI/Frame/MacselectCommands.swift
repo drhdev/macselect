@@ -1,13 +1,15 @@
 import MacselectModel
 import SwiftUI
 
-/// Menu bar commands of the main window. Every action of the frame is in a menu with its shortcut (HIG);
-/// standard shortcuts (⌘N, ⌘W, ⌘Z, ⌘,, ⌘F, ⌘?) keep their meaning. The window publishes its models
-/// through focused values, so the commands act on the frontmost window.
+/// Menu bar commands of the main window. Every action of the frame and the editor is in a menu with its
+/// shortcut (HIG, concept §6.2); standard shortcuts (⌘N, ⌘W, ⌘Z, ⌘,, ⌘F, ⌘?) keep their meaning. The window
+/// publishes its models through focused values, so the commands act on the frontmost window. Editor
+/// availability and forwarding live in `EditorCommandActions`.
 struct MacselectCommands: Commands {
     @FocusedValue(\.macselectAppModel) private var appModel
     @FocusedValue(\.macselectEditor) private var editor
     @FocusedValue(\.headerModel) private var header
+    @FocusedValue(\.sourceQuickLookURL) private var quickLookURL
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
@@ -23,6 +25,22 @@ struct MacselectCommands: Commands {
             }
             .keyboardShortcut("n", modifiers: [.command, .option])
             .disabled(appModel == nil)
+
+            Button {
+                actions?.createFolder()
+            } label: {
+                Text("New Folder", bundle: .module)
+            }
+            .keyboardShortcut("n", modifiers: [.command, .shift])
+            .disabled(actions?.canCreateFolder != true)
+
+            Button {
+                actions?.newTab()
+            } label: {
+                Text("New Tab", bundle: .module)
+            }
+            .keyboardShortcut("t", modifiers: .command)
+            .disabled(actions?.canUseSourcePane != true)
 
             Button {
                 if let appModel, let id = appModel.selectedCollectionID {
@@ -60,6 +78,10 @@ struct MacselectCommands: Commands {
 
             Divider()
 
+            editorItemCommands
+
+            Divider()
+
             Button {
                 if let appModel, let id = appModel.selectedCollectionID {
                     appModel.deleteCollection(id, undoManager: editor?.undoManager, editor: editor)
@@ -82,15 +104,13 @@ struct MacselectCommands: Commands {
             Toggle(isOn: showHiddenFiles) {
                 Text("Show Hidden Files", bundle: .module)
             }
-            .disabled(editor == nil)
-
-            Button {
-                editor?.isGoToFolderPresented = true
-            } label: {
-                Text("Go to Folder…", bundle: .module)
-            }
-            .disabled(editor?.collection == nil)
+            .keyboardShortcut(".", modifiers: [.command, .shift])
+            .disabled(actions?.canUseSourcePane != true)
             Divider()
+        }
+
+        CommandMenu(Text("Go", bundle: .module)) {
+            goCommands
         }
 
         CommandMenu(Text("Backup", bundle: .module)) {
@@ -135,11 +155,107 @@ struct MacselectCommands: Commands {
             } label: {
                 Text("Show History", bundle: .module)
             }
-            .keyboardShortcut("y", modifiers: .command)
+            // ⌘Y is Quick Look, as in the Finder.
+            .keyboardShortcut("h", modifiers: [.command, .shift])
         }
     }
 
+    // MARK: Editor
+
+    /// Quick Look and the commands for the selected entry of the tree (File menu, as in the Finder).
+    @ViewBuilder private var editorItemCommands: some View {
+        Button {
+            actions?.toggleQuickLook(quickLookURL)
+        } label: {
+            Text("Quick Look", bundle: .module)
+        }
+        .keyboardShortcut("y", modifiers: .command)
+        .disabled(actions?.canQuickLook(quickLookURL) != true)
+
+        Button {
+            actions?.addSelection()
+        } label: {
+            Text("Add to Collection", bundle: .module)
+        }
+        .keyboardShortcut(.rightArrow, modifiers: .command)
+        .disabled(actions?.canAddSelection != true)
+
+        Button {
+            actions?.rename()
+        } label: {
+            Text("Rename", bundle: .module)
+        }
+        .disabled(actions?.canRename != true)
+
+        Button {
+            actions?.reassign()
+        } label: {
+            Text("Reassign…", bundle: .module)
+        }
+        .disabled(actions?.canReassign != true)
+    }
+
+    /// The Go menu: navigation in the source pane and between the panes.
+    @ViewBuilder private var goCommands: some View {
+        Button {
+            editor?.goBackInSource()
+        } label: {
+            Text("Back", bundle: .module)
+        }
+        .keyboardShortcut("[", modifiers: .command)
+        .disabled(actions?.canGoBack != true)
+
+        Button {
+            editor?.goForwardInSource()
+        } label: {
+            Text("Forward", bundle: .module)
+        }
+        .keyboardShortcut("]", modifiers: .command)
+        .disabled(actions?.canGoForward != true)
+
+        Button {
+            editor?.goToEnclosingSourceFolder()
+        } label: {
+            Text("Enclosing Folder", bundle: .module)
+        }
+        .keyboardShortcut(.upArrow, modifiers: .command)
+        .disabled(actions?.canGoToEnclosingFolder != true)
+
+        Divider()
+
+        Button {
+            actions?.showInSource()
+        } label: {
+            Text("Show in Source", bundle: .module)
+        }
+        .keyboardShortcut(.leftArrow, modifiers: .command)
+        .disabled(actions?.canShowInSource != true)
+
+        Button {
+            actions?.showInTarget()
+        } label: {
+            Text("Show in Target", bundle: .module)
+        }
+        .keyboardShortcut(.rightArrow, modifiers: [.command, .option])
+        .disabled(actions?.canShowInTarget != true)
+
+        Divider()
+
+        Button {
+            actions?.goToFolder()
+        } label: {
+            Text("Go to Folder…", bundle: .module)
+        }
+        .keyboardShortcut("g", modifiers: [.command, .shift])
+        .disabled(actions?.canUseSourcePane != true)
+    }
+
     // MARK: State
+
+    private var actions: EditorCommandActions? {
+        guard let editor, let appModel else { return nil }
+        return EditorCommandActions(editor: editor, appModel: appModel)
+    }
 
     private var selectedCollection: BackupCollection? { appModel?.selectedCollection }
 

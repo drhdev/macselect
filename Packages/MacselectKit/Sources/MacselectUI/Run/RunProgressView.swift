@@ -12,6 +12,8 @@ struct RunProgressView: View {
     @Environment(AppModel.self) private var appModel
     @Environment(\.services) private var services
     @State private var destinationName: String?
+    /// Collection waiting for its password after "Try Again".
+    @State private var passwordPromptCollection: BackupCollection?
 
     var body: some View {
         if let progress = runState.progress {
@@ -99,6 +101,15 @@ struct RunProgressView: View {
                     .lineLimit(2)
                     .help(Text(error.recovery ?? error.message))
             }
+            if RunRetry.offersRetry(after: outcome) {
+                Button {
+                    tryAgain()
+                } label: {
+                    Text("Try Again", bundle: .module)
+                }
+                .disabled(!RunRetry(appModel: appModel).canRetry(runState.collectionID))
+                .help(Text("Start this backup again", bundle: .module))
+            }
             Button {
                 appModel.dismissRunResult(for: runState.collectionID)
             } label: {
@@ -110,6 +121,15 @@ struct RunProgressView: View {
                 .labelStyle(.iconOnly)
             }
             .buttonStyle(.borderless)
+        }
+        .sheet(item: $passwordPromptCollection) { collection in
+            RunPasswordPrompt(collection: collection)
+        }
+    }
+
+    private func tryAgain() {
+        if case .needsPassword(let collection) = RunRetry(appModel: appModel).retry(runState.collectionID) {
+            passwordPromptCollection = collection
         }
     }
 

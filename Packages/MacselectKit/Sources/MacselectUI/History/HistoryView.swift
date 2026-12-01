@@ -11,6 +11,8 @@ struct HistoryView: View {
     @State private var model = HistoryModel()
     @State private var collectionID: CollectionID?
     @State private var selection: RunID?
+    /// Collection waiting for its password after "Try Again".
+    @State private var passwordPromptCollection: BackupCollection?
 
     var body: some View {
         HSplitView {
@@ -31,6 +33,9 @@ struct HistoryView: View {
         }
         .task(id: reloadKey) {
             await model.load(collectionID, from: services.history)
+        }
+        .sheet(item: $passwordPromptCollection) { collection in
+            RunPasswordPrompt(collection: collection)
         }
     }
 
@@ -126,11 +131,36 @@ struct HistoryView: View {
                     .monospacedDigit()
             }
         }
+        .contextMenu(forSelectionType: RunID.self) { ids in
+            if let id = ids.first, ids.count == 1, let record = model.record(id), let tryAgain = tryAgain(for: record) {
+                Button(action: tryAgain.action) {
+                    Text("Try Again", bundle: .module)
+                }
+                .disabled(!tryAgain.isEnabled)
+            }
+        }
+    }
+
+    // MARK: Try Again
+
+    /// "Try Again" for a failed run of a collection that still exists.
+    private func tryAgain(for record: RunRecord) -> RunRecordDetail.TryAgain? {
+        guard RunRetry.offersRetry(after: record.outcome),
+            appModel.collections.contains(where: { $0.id == record.collectionID })
+        else { return nil }
+        let retry = RunRetry(appModel: appModel)
+        let id = record.collectionID
+        return RunRecordDetail.TryAgain(isEnabled: retry.canRetry(id)) {
+            if case .needsPassword(let collection) = retry.retry(id) {
+                passwordPromptCollection = collection
+            }
+        }
     }
 
     @ViewBuilder private var detail: some View {
         if let record = model.record(selection) {
-            RunRecordDetail(record: record, collection: collection, home: services.paths.userHome)
+            RunRecordDetail(
+                record: record, collection: collection, home: services.paths.userHome, tryAgain: tryAgain(for: record))
         } else {
             ContentUnavailableView {
                 Text("No Run Selected", bundle: .module)
