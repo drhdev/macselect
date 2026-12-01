@@ -48,5 +48,5 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 | Gate | Status |
 |---|---|
 | G0 Contracts frozen | reached (01.12.2026) |
-| G2 Everything built, Stage 1 green | open |
+| G2 Everything built, Stage 1 green | reached (01.12.2026): all 13 packages merged, check.sh green |
 | G3 App complete, never launched | open |
