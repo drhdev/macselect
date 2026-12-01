@@ -29,7 +29,7 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 | B1 Run pipeline | merged | ap/B1 | RunExecutor with per-collection queue, new-image and continuous modes, cleanup chain, manifest/README; 61 Stage 1 test cases. Integration notes in E24 |
 | B2 Destinations | merged | main | Local, removable and network destinations; see E26 |
 | B3 Triggers | merged | ap/B3 | ScheduleCalculator (DST, month end, catch-up), TriggerCoordinator (one timer, debouncing, observation only with matching trigger), WorkspaceEventObserver, LoginItemManager; 36 + 7 tests (2 Stage 2 disabled). See E25 |
-| B4 Editor: source | in progress | ap/B4 | |
+| B4 Editor: source | merged | main | Source browser, tabs, filter, Go to Folder; 66 catalog keys added. Open: tab order/history per tab and filter scope need EditorModel props, multi-row drag, glob case sensitivity vs. A1 |
 | B5 Editor: target and inspector | in progress | ap/B5 | |
 | B6 Window frame | in progress | ap/B6 | |
 | B7 Assistant and secondary windows | in progress | ap/B7 | |
