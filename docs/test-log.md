@@ -43,3 +43,20 @@ Manual checkpoints: no login item and no notification entry expected (nothing wa
 - `cleanup.sh` (fixed) processed and archived the kept ledger. Its warning "Could not unregister …/.build/xcode/…/macselect.app" (-10814) only means the build was not registered.
 
 **Proof of "clean" (verify-clean.sh):** CLEAN, every checkpoint passed: mounted images, network mounts, temporary files, keychain, launchd, dev app traces, Launch Services, privacy permissions, Xcode DerivedData, real data unchanged, ledger processed and archived. Manual: no login item and no notification entry expected, nothing was launched or registered.
+
+## 01.12.2026 – T1 system integration, run 2
+
+**Approval:** user, 01.12.2026 ("Ja, T1 erneut"). Mac on AC power. Fresh snapshot (`snapshot.sh --force`).
+
+### Result: failed (2 bugs), system clean
+
+Passed (Stage 2): keychain round trips, process stdin, read-only observers, helper refusals, hdiutil create → attach → detach → final image (attach + `create -srcfolder`) → verify → change password → verify with the new password, sparse bundle across attachments with compact, copying 9 MiB into an encrypted image with permissions/dates/xattrs and SHA-256, continuous sparse bundle runs, cancellation in the middle of a run leaves nothing behind. Stage 1 all green.
+
+Failed:
+1. **Complete new-image run** (`RunSystemTests.newImageRunLandsVerifiedAtTheDestination`): the run ends with `diskImageFailed(operation: "convert", detail: "hdiutil: create failed - Vorgang abgebrochen (exit code 1)")`. The same `create -srcfolder` call succeeds in the hdiutil test with one small file; in the run the volume also holds the copied tree and the manifest. "Abgebrochen" (user canceled) suggests hdiutil asked for something interactively (likely authorization for files it cannot read, e.g. root-owned volume metadata such as `.fseventsd`). Cause not yet confirmed.
+2. **Wrong password not recognized on a German system**: `verify` with a wrong passphrase ends as `verificationFailed` instead of `passwordIncorrect`, because `HdiutilErrorMapping` matches English hdiutil messages ("authentication error") and hdiutil prints localized text. The same affects every message-based mapping (no space, file exists, no such file).
+3. Expected: helper version test (T3, no helper installed).
+
+### Proof of "clean" (verify-clean.sh)
+
+CLEAN, every checkpoint passed: mounted images, network mounts, temporary files, keychain (2 ledger items checked individually), launchd, dev app traces, Launch Services, privacy permissions, Xcode DerivedData, real data unchanged, ledger processed and archived. Manual: no login item and no notification entry expected.
