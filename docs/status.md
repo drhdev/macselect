@@ -27,12 +27,12 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 | A5 File system adapter | merged | ap/A5 | Reader, Writer, Copier (copyfile + streaming SHA-256), bookmarks, volumes, FDA check (E23); 57 Stage 1 tests, 2 Stage 2 disabled |
 | A6 Keychain | merged | ap/A6 | KeychainSecretStore (generic/internet passwords, prefix per E18) + PasswordAssistant; 46 Stage 1 tests, 2 Stage 2 disabled |
 | B1 Run pipeline | in progress | ap/B1 | |
-| B2 Destinations | open | | |
-| B3 Triggers | open | | |
-| B4 Editor: source | open | | |
-| B5 Editor: target and inspector | open | | |
-| B6 Window frame | open | | |
-| B7 Assistant and secondary windows | open | | |
+| B2 Destinations | in progress | ap/B2 | |
+| B3 Triggers | in progress | ap/B3 | |
+| B4 Editor: source | in progress | ap/B4 | |
+| B5 Editor: target and inspector | in progress | ap/B5 | |
+| B6 Window frame | in progress | ap/B6 | |
+| B7 Assistant and secondary windows | in progress | ap/B7 | |
 
 ## Wave 3
 
