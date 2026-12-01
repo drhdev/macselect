@@ -7,7 +7,7 @@ struct RunProgressView: View {
     var body: some View {
         if let progress = runState.progress {
             ProgressView(value: progress.fractionCompleted)
-                .accessibilityLabel(Text("Sicherung läuft", bundle: .module))
+                .accessibilityLabel(Text("Backup in progress", bundle: .module))
         }
     }
 }

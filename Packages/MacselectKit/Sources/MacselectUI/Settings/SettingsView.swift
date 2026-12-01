@@ -5,12 +5,12 @@ struct SettingsView: View {
     var body: some View {
         ContentUnavailableView {
             Label {
-                Text("Einstellungen", bundle: .module)
+                Text("Settings", bundle: .module)
             } icon: {
                 Image(systemName: "gearshape")
             }
         } description: {
-            Text("Folgt in einem späteren Arbeitsschritt.", bundle: .module)
+            Text("Coming in a later step.", bundle: .module)
         }
     }
 }

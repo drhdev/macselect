@@ -3,7 +3,7 @@ import MacselectModel
 import MacselectTestSupport
 import Testing
 
-@Suite("ManualClock und EventSource")
+@Suite("ManualClock and EventSource")
 struct TimingTests {
     @Test func sleeperWakesWhenClockAdvances() async throws {
         let clock = ManualClock()

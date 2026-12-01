@@ -51,12 +51,12 @@ public struct MainWindow: View {
         } else {
             ContentUnavailableView {
                 Label {
-                    Text("Keine Sammlung ausgewählt", bundle: .module)
+                    Text("No Collection Selected", bundle: .module)
                 } icon: {
                     Image(systemName: "archivebox")
                 }
             } description: {
-                Text("Wähle links eine Sammlung oder lege eine neue an.", bundle: .module)
+                Text("Choose a collection on the left or create a new one.", bundle: .module)
             }
         }
     }

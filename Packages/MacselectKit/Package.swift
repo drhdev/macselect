@@ -1,5 +1,5 @@
 // swift-tools-version: 6.2
-// Frozen after Welle 0 (Gate G0). Changes only by the coordinator, see docs/umsetzungsplan.md §8.
+// Frozen after Wave 0 (Gate G0). Changes only by the coordinator, see docs/implementation-plan.md §8.
 
 import PackageDescription
 
@@ -71,7 +71,7 @@ targets += allModules.map { name in
 
 let package = Package(
     name: "MacselectKit",
-    defaultLocalization: "de",
+    defaultLocalization: "en",
     platforms: [.macOS("27.0")],
     products: [
         .library(

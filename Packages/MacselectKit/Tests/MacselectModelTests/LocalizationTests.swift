@@ -3,17 +3,17 @@ import Testing
 
 @testable import MacselectModel
 
-@Suite("Lokalisierung Fehlermeldungen")
+@Suite("Error message localization")
 struct LocalizationTests {
-    @Test func germanIsSourceLanguage() {
+    @Test func englishIsSourceLanguage() {
         var message = MacselectError.sourceMissing(path: "~/a.txt").message
-        message.locale = Locale(identifier: "de")
-        #expect(String(localized: message) == "„~/a.txt“ wurde nicht gefunden.")
+        message.locale = Locale(identifier: "en")
+        #expect(String(localized: message) == "“~/a.txt” was not found.")
     }
 
-    @Test func englishUsesPositionalArguments() {
+    @Test func germanUsesPositionalArguments() {
         var message = MacselectError.processFailed(executable: "hdiutil", exitCode: 1, detail: "").message
-        message.locale = Locale(identifier: "en")
-        #expect(String(localized: message) == "hdiutil exited with error 1.")
+        message.locale = Locale(identifier: "de")
+        #expect(String(localized: message) == "hdiutil ist mit Fehler 1 beendet worden.")
     }
 }

@@ -55,102 +55,104 @@ extension MacselectError {
         switch self {
         case .sourceMissing(let path):
             LocalizedStringResource(
-                "error.sourceMissing", defaultValue: "„\(path)“ wurde nicht gefunden.", bundle: Self.bundle)
+                "error.sourceMissing", defaultValue: "“\(path)” was not found.", bundle: Self.bundle)
         case .accessDenied(let path):
             LocalizedStringResource(
-                "error.accessDenied", defaultValue: "Kein Zugriff auf „\(path)“.", bundle: Self.bundle)
+                "error.accessDenied", defaultValue: "No access to “\(path)”.", bundle: Self.bundle)
         case .fullDiskAccessRequired(let path):
             LocalizedStringResource(
-                "error.fullDiskAccessRequired", defaultValue: "Für „\(path)“ braucht macselect Festplattenvollzugriff.",
+                "error.fullDiskAccessRequired", defaultValue: "macselect needs Full Disk Access for “\(path)”.",
                 bundle: Self.bundle)
         case .systemProtected(let path):
             LocalizedStringResource(
                 "error.systemProtected",
-                defaultValue: "„\(path)“ ist vom System geschützt und kann nicht gesichert werden.",
+                defaultValue: "“\(path)” is protected by the system and can’t be backed up.",
                 bundle: Self.bundle)
         case .invalidRule(let reason):
             LocalizedStringResource(
-                "error.invalidRule", defaultValue: "Die Regel ist ungültig: \(reason)", bundle: Self.bundle)
+                "error.invalidRule", defaultValue: "The rule is invalid: \(reason)", bundle: Self.bundle)
         case .destinationUnreachable(let name):
             LocalizedStringResource(
-                "error.destinationUnreachable", defaultValue: "Das Ziel „\(name)“ ist nicht erreichbar.",
+                "error.destinationUnreachable", defaultValue: "The destination “\(name)” can’t be reached.",
                 bundle: Self.bundle)
         case .volumeNotFound(let name):
             LocalizedStringResource(
-                "error.volumeNotFound", defaultValue: "Das Laufwerk „\(name)“ ist nicht angeschlossen.",
+                "error.volumeNotFound", defaultValue: "The drive “\(name)” isn’t connected.",
                 bundle: Self.bundle)
         case .networkMountFailed(let url, _):
             LocalizedStringResource(
-                "error.networkMountFailed", defaultValue: "Die Freigabe \(url) konnte nicht verbunden werden.",
+                "error.networkMountFailed", defaultValue: "Couldn’t connect to the share \(url).",
                 bundle: Self.bundle)
         case .insufficientSpace(let volume, let missingBytes):
             LocalizedStringResource(
                 "error.insufficientSpace",
-                defaultValue: "Es fehlen \(missingBytes.formatted(.byteCount(style: .file))) auf „\(volume)“.",
+                defaultValue:
+                    "\(missingBytes.formatted(.byteCount(style: .file))) more space is needed on “\(volume)”.",
                 bundle: Self.bundle)
         case .fileTooLargeForFileSystem(let fileName, let fileSystem):
             LocalizedStringResource(
-                "error.fileTooLarge", defaultValue: "„\(fileName)“ ist zu groß für ein Laufwerk mit \(fileSystem).",
+                "error.fileTooLarge",
+                defaultValue: "“\(fileName)” is too large for a drive formatted as \(fileSystem).",
                 bundle: Self.bundle)
         case .passwordMissing:
             LocalizedStringResource(
-                "error.passwordMissing", defaultValue: "Es ist kein Passwort hinterlegt.", bundle: Self.bundle)
+                "error.passwordMissing", defaultValue: "No password is stored.", bundle: Self.bundle)
         case .passwordIncorrect:
             LocalizedStringResource(
-                "error.passwordIncorrect", defaultValue: "Das Passwort ist falsch.", bundle: Self.bundle)
+                "error.passwordIncorrect", defaultValue: "The password is incorrect.", bundle: Self.bundle)
         case .keychainFailed:
             LocalizedStringResource(
-                "error.keychainFailed", defaultValue: "Der Schlüsselbund hat die Anfrage abgelehnt.",
+                "error.keychainFailed", defaultValue: "The keychain refused the request.",
                 bundle: Self.bundle)
         case .diskImageFailed(let operation, _):
             LocalizedStringResource(
-                "error.diskImageFailed", defaultValue: "Das Disk-Image konnte nicht verarbeitet werden (\(operation)).",
+                "error.diskImageFailed", defaultValue: "The disk image couldn’t be processed (\(operation)).",
                 bundle: Self.bundle)
         case .verificationFailed(let fileName):
             LocalizedStringResource(
-                "error.verificationFailed", defaultValue: "Die Prüfung von „\(fileName)“ ist fehlgeschlagen.",
+                "error.verificationFailed", defaultValue: "Verifying “\(fileName)” failed.",
                 bundle: Self.bundle)
         case .checksumMismatch(let fileName):
             LocalizedStringResource(
-                "error.checksumMismatch", defaultValue: "„\(fileName)“ ist beim Übertragen beschädigt worden.",
+                "error.checksumMismatch", defaultValue: "“\(fileName)” was damaged during transfer.",
                 bundle: Self.bundle)
         case .collectionFileCorrupt(let fileName):
             LocalizedStringResource(
-                "error.collectionFileCorrupt", defaultValue: "Die Sammlungsdatei „\(fileName)“ ist beschädigt.",
+                "error.collectionFileCorrupt", defaultValue: "The collection file “\(fileName)” is damaged.",
                 bundle: Self.bundle)
         case .unsupportedSchemaVersion(let version):
             LocalizedStringResource(
                 "error.unsupportedSchemaVersion",
-                defaultValue: "Diese Datei stammt aus einer neueren macselect-Version (Format \(version)).",
+                defaultValue: "This file comes from a newer version of macselect (format \(version)).",
                 bundle: Self.bundle)
         case .writeFailed(let path, _):
             LocalizedStringResource(
-                "error.writeFailed", defaultValue: "„\(path)“ konnte nicht geschrieben werden.", bundle: Self.bundle)
+                "error.writeFailed", defaultValue: "Couldn’t write “\(path)”.", bundle: Self.bundle)
         case .readFailed(let path, _):
             LocalizedStringResource(
-                "error.readFailed", defaultValue: "„\(path)“ konnte nicht gelesen werden.", bundle: Self.bundle)
+                "error.readFailed", defaultValue: "Couldn’t read “\(path)”.", bundle: Self.bundle)
         case .processFailed(let executable, let exitCode, _):
             LocalizedStringResource(
-                "error.processFailed", defaultValue: "\(executable) ist mit Fehler \(exitCode) beendet worden.",
+                "error.processFailed", defaultValue: "\(executable) exited with error \(exitCode).",
                 bundle: Self.bundle)
         case .helperNotInstalled:
             LocalizedStringResource(
-                "error.helperNotInstalled", defaultValue: "Der Helfer für Administratordateien ist nicht eingerichtet.",
+                "error.helperNotInstalled", defaultValue: "The helper for administrator files isn’t set up.",
                 bundle: Self.bundle)
         case .helperRejected(let path):
             LocalizedStringResource(
-                "error.helperRejected", defaultValue: "„\(path)“ ist nicht für den Helfer freigegeben.",
+                "error.helperRejected", defaultValue: "“\(path)” isn’t allowed for the helper.",
                 bundle: Self.bundle)
         case .loginItemFailed:
             LocalizedStringResource(
-                "error.loginItemFailed", defaultValue: "Das Anmeldeobjekt konnte nicht geändert werden.",
+                "error.loginItemFailed", defaultValue: "Couldn’t change the login item.",
                 bundle: Self.bundle)
         case .alreadyRunning(let collectionName):
             LocalizedStringResource(
-                "error.alreadyRunning", defaultValue: "„\(collectionName)“ wird gerade schon gesichert.",
+                "error.alreadyRunning", defaultValue: "“\(collectionName)” is already being backed up.",
                 bundle: Self.bundle)
         case .cancelled:
-            LocalizedStringResource("error.cancelled", defaultValue: "Abgebrochen.", bundle: Self.bundle)
+            LocalizedStringResource("error.cancelled", defaultValue: "Cancelled.", bundle: Self.bundle)
         }
     }
 
@@ -159,58 +161,58 @@ extension MacselectError {
         switch self {
         case .sourceMissing:
             LocalizedStringResource(
-                "recovery.sourceMissing", defaultValue: "Prüfe, ob die Datei verschoben wurde, und ordne sie neu zu.",
+                "recovery.sourceMissing", defaultValue: "Check whether the file was moved, and reassign it.",
                 bundle: Self.bundle)
         case .accessDenied, .fullDiskAccessRequired:
             LocalizedStringResource(
                 "recovery.fullDiskAccess",
                 defaultValue:
-                    "Erteile macselect in Systemeinstellungen → Datenschutz & Sicherheit → Festplattenvollzugriff den Zugriff.",
+                    "Allow macselect in System Settings → Privacy & Security → Full Disk Access.",
                 bundle: Self.bundle)
         case .invalidRule:
             LocalizedStringResource(
-                "recovery.invalidRule", defaultValue: "Korrigiere das Muster im Inspektor.", bundle: Self.bundle)
+                "recovery.invalidRule", defaultValue: "Correct the pattern in the inspector.", bundle: Self.bundle)
         case .destinationUnreachable, .networkMountFailed:
             LocalizedStringResource(
                 "recovery.destinationUnreachable",
-                defaultValue: "Prüfe Netzwerk und Zugangsdaten und versuche es erneut.",
+                defaultValue: "Check the network and credentials, then try again.",
                 bundle: Self.bundle)
         case .volumeNotFound:
             LocalizedStringResource(
-                "recovery.volumeNotFound", defaultValue: "Schließe das Laufwerk an; der Lauf startet dann von selbst.",
+                "recovery.volumeNotFound", defaultValue: "Connect the drive; the backup then starts on its own.",
                 bundle: Self.bundle)
         case .insufficientSpace:
             LocalizedStringResource(
                 "recovery.insufficientSpace",
-                defaultValue: "Gib Platz frei oder behalte am Ziel weniger alte Sicherungen.",
+                defaultValue: "Free up space or keep fewer old backups at the destination.",
                 bundle: Self.bundle)
         case .fileTooLargeForFileSystem:
             LocalizedStringResource(
-                "recovery.fileTooLarge", defaultValue: "Formatiere den Stick als exFAT oder APFS.", bundle: Self.bundle)
+                "recovery.fileTooLarge", defaultValue: "Format the drive as exFAT or APFS.", bundle: Self.bundle)
         case .passwordMissing, .passwordIncorrect:
             LocalizedStringResource(
-                "recovery.password", defaultValue: "Lege das Passwort in den Einstellungen neu fest.",
+                "recovery.password", defaultValue: "Set the password again in Settings.",
                 bundle: Self.bundle)
         case .checksumMismatch, .verificationFailed:
             LocalizedStringResource(
                 "recovery.checksum",
-                defaultValue: "Starte die Sicherung erneut; prüfe bei Wiederholung das Ziellaufwerk.",
+                defaultValue: "Run the backup again; if it happens again, check the destination drive.",
                 bundle: Self.bundle)
         case .collectionFileCorrupt:
             LocalizedStringResource(
                 "recovery.collectionFileCorrupt",
-                defaultValue: "macselect hat eine Sicherheitskopie angelegt. Importiere die Sammlung erneut.",
+                defaultValue: "macselect kept a copy of the damaged file. Import the collection again.",
                 bundle: Self.bundle)
         case .unsupportedSchemaVersion:
             LocalizedStringResource(
-                "recovery.unsupportedSchemaVersion", defaultValue: "Aktualisiere macselect auf diesem Mac.",
+                "recovery.unsupportedSchemaVersion", defaultValue: "Update macselect on this Mac.",
                 bundle: Self.bundle)
         case .helperNotInstalled, .helperRejected:
             LocalizedStringResource(
-                "recovery.helper", defaultValue: "Richte den Helfer in den Einstellungen ein.", bundle: Self.bundle)
+                "recovery.helper", defaultValue: "Set up the helper in Settings.", bundle: Self.bundle)
         case .alreadyRunning:
             LocalizedStringResource(
-                "recovery.alreadyRunning", defaultValue: "Warte, bis die laufende Sicherung fertig ist.",
+                "recovery.alreadyRunning", defaultValue: "Wait until the running backup has finished.",
                 bundle: Self.bundle)
         case .systemProtected, .keychainFailed, .diskImageFailed, .writeFailed, .readFailed, .processFailed,
             .loginItemFailed, .cancelled:

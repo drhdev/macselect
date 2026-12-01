@@ -5,12 +5,12 @@ struct HistoryView: View {
     var body: some View {
         ContentUnavailableView {
             Label {
-                Text("Verlauf", bundle: .module)
+                Text("History", bundle: .module)
             } icon: {
                 Image(systemName: "clock.arrow.circlepath")
             }
         } description: {
-            Text("Folgt in einem späteren Arbeitsschritt.", bundle: .module)
+            Text("Coming in a later step.", bundle: .module)
         }
     }
 }

@@ -4,22 +4,22 @@ enum ConceptExampleFixture {
         {
           "schemaVersion": 1,
           "id": "6F1C2B3A-0000-4000-8000-000000000001",
-          "name": "Passwörter & Schlüssel",
+          "name": "Passwords & Keys",
           "layout": { "rootDrop": "flat" },
           "tree": [
-            { "kind": "folder", "name": "Passwortmanager", "children": [
-              { "kind": "rule", "label": "Enpass-Export",
+            { "kind": "folder", "name": "Password Manager", "children": [
+              { "kind": "rule", "label": "Enpass Export",
                 "source": { "folder": "~/Documents/Enpass Exports", "bookmark": "AAEC" },
                 "patterns": ["*.json", "*.csv"], "select": { "newest": 1 },
                 "recursive": false, "maxAgeDays": 30 }
             ]},
-            { "kind": "folder", "name": "Schlüssel", "children": [
+            { "kind": "folder", "name": "Keys", "children": [
               { "kind": "item", "source": { "path": "~/.ssh", "bookmark": "AAEC" },
                 "exclude": ["known_hosts.old"] },
               { "kind": "item", "source": { "path": "~/.gnupg/pubring.kbx", "bookmark": "AAEC" },
                 "rename": null }
             ]},
-            { "kind": "folder", "name": "Lizenzen", "children": [] }
+            { "kind": "folder", "name": "Licenses", "children": [] }
           ],
           "action": {
             "type": "encryptedDMG",

@@ -4,8 +4,8 @@ set -euo pipefail
 
 ROOT="${0:A:h:h}"
 if [[ "${1:-}" == "--dry-run" ]]; then
-    print "Würde löschen: $ROOT/.build"
+    print "Would delete: $ROOT/.build"
     exit 0
 fi
 rm -rf -- "$ROOT/.build"
-print "Gelöscht: $ROOT/.build"
+print "Deleted: $ROOT/.build"

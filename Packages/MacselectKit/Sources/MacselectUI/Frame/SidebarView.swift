@@ -18,7 +18,7 @@ struct SidebarView: View {
                     .tag(collection.id)
                 }
             } header: {
-                Text("Sammlungen", bundle: .module)
+                Text("Collections", bundle: .module)
             }
         }
     }

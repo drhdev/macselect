@@ -5,12 +5,12 @@ struct InspectorView: View {
     var body: some View {
         ContentUnavailableView {
             Label {
-                Text("Inspektor", bundle: .module)
+                Text("Inspector", bundle: .module)
             } icon: {
                 Image(systemName: "info.circle")
             }
         } description: {
-            Text("Folgt in einem späteren Arbeitsschritt.", bundle: .module)
+            Text("Coming in a later step.", bundle: .module)
         }
     }
 }

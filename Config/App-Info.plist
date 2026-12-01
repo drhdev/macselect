@@ -6,7 +6,7 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>macselect-Sammlung</string>
+			<string>macselect Collection</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -23,7 +23,7 @@
 			<key>UTTypeIdentifier</key>
 			<string>local.macselect.collection</string>
 			<key>UTTypeDescription</key>
-			<string>macselect-Sammlung</string>
+			<string>macselect Collection</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.json</string>
@@ -45,7 +45,7 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>Zu macselect hinzufügen</string>
+				<string>Add to macselect</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>addToMacselect</string>

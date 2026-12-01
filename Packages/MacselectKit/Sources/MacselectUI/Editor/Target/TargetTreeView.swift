@@ -5,12 +5,12 @@ struct TargetTreeView: View {
     var body: some View {
         ContentUnavailableView {
             Label {
-                Text("Inhalt des Images", bundle: .module)
+                Text("Image Contents", bundle: .module)
             } icon: {
                 Image(systemName: "shippingbox")
             }
         } description: {
-            Text("Folgt in einem späteren Arbeitsschritt.", bundle: .module)
+            Text("Coming in a later step.", bundle: .module)
         }
     }
 }

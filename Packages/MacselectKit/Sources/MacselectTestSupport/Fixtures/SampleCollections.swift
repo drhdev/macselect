@@ -11,7 +11,7 @@ public enum SampleCollections {
         tree: [
             .rule(
                 RuleNode(
-                    label: "Neueste 3 Tresor-Sicherungen",
+                    label: "Newest 3 vault backups",
                     rule: Rule(
                         source: SourceRef(path: "~/Documents/Enpass/Backups"),
                         patterns: ["*.enpassbackup"],
@@ -51,10 +51,10 @@ public enum SampleCollections {
     /// A collection with many items, for list performance.
     public static func large(itemCount: Int = 500) -> BackupCollection {
         BackupCollection(
-            name: "Groß",
-            tree: (0..<itemCount).map { .item(ItemNode(source: SourceRef(path: "~/Documents/Datei-\($0).txt"))) },
+            name: "Large",
+            tree: (0..<itemCount).map { .item(ItemNode(source: SourceRef(path: "~/Documents/File-\($0).txt"))) },
             destinations: [
-                Destination(kind: .localFolder(SourceRef(path: "~/Backups/Groß")), retention: .keepAll)
+                Destination(kind: .localFolder(SourceRef(path: "~/Backups/Large")), retention: .keepAll)
             ]
         )
     }

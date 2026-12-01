@@ -33,11 +33,11 @@ public enum StatusLevel: Hashable, Sendable, CaseIterable {
     /// Short default text for the level.
     public var label: LocalizedStringResource {
         switch self {
-        case .ok: LocalizedStringResource("In Ordnung", bundle: .macselectUI)
-        case .info: LocalizedStringResource("Hinweis", bundle: .macselectUI)
-        case .warning: LocalizedStringResource("Warnung", bundle: .macselectUI)
-        case .error: LocalizedStringResource("Fehler", bundle: .macselectUI)
-        case .running: LocalizedStringResource("Läuft", bundle: .macselectUI)
+        case .ok: LocalizedStringResource("OK", bundle: .macselectUI)
+        case .info: LocalizedStringResource("Note", bundle: .macselectUI)
+        case .warning: LocalizedStringResource("Warning", bundle: .macselectUI)
+        case .error: LocalizedStringResource("Error", bundle: .macselectUI)
+        case .running: LocalizedStringResource("Running", bundle: .macselectUI)
         }
     }
 }
@@ -57,14 +57,14 @@ extension EntryStatus {
     /// Text shown next to an entry in the target tree.
     public var label: LocalizedStringResource {
         switch self {
-        case .ok: LocalizedStringResource("In Ordnung", bundle: .macselectUI)
-        case .missing: LocalizedStringResource("Nicht gefunden", bundle: .macselectUI)
-        case .noMatches: LocalizedStringResource("Keine Treffer", bundle: .macselectUI)
-        case .noAccess: LocalizedStringResource("Kein Zugriff", bundle: .macselectUI)
-        case .needsFullDiskAccess: LocalizedStringResource("Festplattenvollzugriff nötig", bundle: .macselectUI)
-        case .needsRoot: LocalizedStringResource("Braucht Administratorrechte", bundle: .macselectUI)
-        case .systemProtected: LocalizedStringResource("Vom System geschützt", bundle: .macselectUI)
-        case .stale(let days): LocalizedStringResource("Seit \(days) Tagen unverändert", bundle: .macselectUI)
+        case .ok: LocalizedStringResource("OK", bundle: .macselectUI)
+        case .missing: LocalizedStringResource("Not found", bundle: .macselectUI)
+        case .noMatches: LocalizedStringResource("No matches", bundle: .macselectUI)
+        case .noAccess: LocalizedStringResource("No access", bundle: .macselectUI)
+        case .needsFullDiskAccess: LocalizedStringResource("Full Disk Access required", bundle: .macselectUI)
+        case .needsRoot: LocalizedStringResource("Needs administrator rights", bundle: .macselectUI)
+        case .systemProtected: LocalizedStringResource("Protected by the system", bundle: .macselectUI)
+        case .stale(let days): LocalizedStringResource("Unchanged for \(days) days", bundle: .macselectUI)
         }
     }
 }
@@ -81,10 +81,10 @@ extension RunOutcome {
 
     public var label: LocalizedStringResource {
         switch self {
-        case .succeeded: LocalizedStringResource("Erfolgreich", bundle: .macselectUI)
-        case .succeededWithWarnings: LocalizedStringResource("Mit Warnungen", bundle: .macselectUI)
-        case .failed: LocalizedStringResource("Fehlgeschlagen", bundle: .macselectUI)
-        case .cancelled: LocalizedStringResource("Abgebrochen", bundle: .macselectUI)
+        case .succeeded: LocalizedStringResource("Succeeded", bundle: .macselectUI)
+        case .succeededWithWarnings: LocalizedStringResource("With warnings", bundle: .macselectUI)
+        case .failed: LocalizedStringResource("Failed", bundle: .macselectUI)
+        case .cancelled: LocalizedStringResource("Cancelled", bundle: .macselectUI)
         }
     }
 }

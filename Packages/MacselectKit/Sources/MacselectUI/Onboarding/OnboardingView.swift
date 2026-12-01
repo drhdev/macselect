@@ -5,12 +5,12 @@ struct OnboardingView: View {
     var body: some View {
         ContentUnavailableView {
             Label {
-                Text("Einrichtung", bundle: .module)
+                Text("Setup", bundle: .module)
             } icon: {
                 Image(systemName: "sparkles")
             }
         } description: {
-            Text("Folgt in einem späteren Arbeitsschritt.", bundle: .module)
+            Text("Coming in a later step.", bundle: .module)
         }
     }
 }

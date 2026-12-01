@@ -1,372 +1,372 @@
-# macselect – Konzept
+# macselect – Concept
 
-Stand: 01.12.2026 · Zielplattform: aktuelles macOS (27.x, Apple Silicon)
+As of: 2026-12-01 · Target platform: current macOS (27.x, Apple Silicon)
 
 ---
 
-## 1. Idee in einem Satz
+## 1. The idea in one sentence
 
-**macselect merkt sich, *was* du sichern willst – egal wo es auf dem Mac liegt – und packt es auf Knopfdruck, nach Zeitplan oder beim Einstecken eines bestimmten USB-Sticks in ein neues, verschlüsseltes DMG an einem Ziel deiner Wahl (lokal, NAS, USB).**
+**macselect remembers *what* you want to back up – no matter where it lives on the Mac – and packs it, at the push of a button, on a schedule or when a specific USB drive is plugged in, into a new, encrypted DMG at a destination of your choice (local, NAS, USB).**
 
-Das Problem, das gelöst wird:
+The problem it solves:
 
-- Wichtige Dateien liegen verstreut (Home, `~/Library/...`, Unterordner von Systemordnern, App-Exportordner).
-- Man vergisst beim manuellen Sichern Dinge oder weiß den Pfad nicht mehr.
-- Manche Dateien entstehen immer wieder neu mit **anderem Namen** (z. B. Enpass-Export `Enpass_2026-11-30.json`). Gesichert werden soll *die aktuelle*, nicht die vom letzten Mal.
-- Das Ergebnis soll **ein einzelnes, verschlüsseltes, portables Archiv** sein, das man auf NAS/USB ablegt und das sich auf jedem Mac ohne Zusatzsoftware öffnen lässt (Doppelklick → Passwort).
+- Important files are scattered (home folder, `~/Library/...`, subfolders of system folders, app export folders).
+- When backing up by hand, you forget things or no longer remember the path.
+- Some files are created again and again with a **different name** (e.g. Enpass export `Enpass_2026-11-30.json`). What should be backed up is *the current one*, not the one from last time.
+- The result should be **a single, encrypted, portable archive** that you put on a NAS/USB drive and that opens on any Mac without additional software (double-click → password).
 
-## 2. Begriffe
+## 2. Terms
 
-| Begriff | Bedeutung |
+| Term | Meaning |
 |---|---|
-| **Sammlung** (Collection) | Benannte Liste von Einträgen + zugehörige Aktion. Wird als Datei gespeichert (`*.macselect`), Name und Ort frei wählbar. |
-| **Eintrag** | Etwas, das gesichert werden soll: feste Datei, fester Ordner oder **Regel** (dynamisch). |
-| **Regel** | Beschreibt Dateien statt sie fest zu benennen, z. B. „neueste Datei in `~/Documents/Enpass/` passend zu `*.json`“. Wird bei jedem Lauf neu ausgewertet. |
-| **Aktion** | Was mit der aufgelösten Sammlung passiert. Standard: *Verschlüsseltes DMG erstellen*. |
-| **Ziel** | Wohin das Ergebnis geschrieben wird: lokaler Ordner, Netzwerkfreigabe (SMB/NFS/AFP), bestimmtes Wechsellaufwerk. |
-| **Auslöser** | Wann eine Aktion läuft: manuell, Zeitplan, beim Anschließen eines bestimmten Laufwerks, beim Login. |
-| **Lauf** (Run) | Eine konkrete Ausführung mit Protokoll (was wurde gesichert, was fehlte, Größe, Dauer, Prüfsumme). |
+| **Collection** | Named list of entries + associated action. Saved as a file (`*.macselect`); name and location can be chosen freely. |
+| **Entry** | Something that should be backed up: fixed file, fixed folder or **rule** (dynamic). |
+| **Rule** | Describes files instead of naming them explicitly, e.g. “newest file in `~/Documents/Enpass/` matching `*.json`”. Re-evaluated on every run. |
+| **Action** | What happens with the resolved collection. Default: *Create encrypted DMG*. |
+| **Destination** | Where the result is written: local folder, network share (SMB/NFS/AFP), specific removable drive. |
+| **Trigger** | When an action runs: manually, on a schedule, when a specific drive is connected, at login. |
+| **Run** | One concrete execution with a log (what was backed up, what was missing, size, duration, checksum). |
 
-## 3. Recherche: Gibt es das schon?
+## 3. Research: Does this already exist?
 
-Kurzfassung: **Teile davon ja, die Kombination nein.**
+Short version: **Parts of it yes, the combination no.**
 
-| Werkzeug | Was es kann | Was fehlt für diesen Zweck |
+| Tool | What it can do | What is missing for this purpose |
 |---|---|---|
-| **Time Machine** | Automatisch, versioniert, startet bei Anschluss des Backup-Laufwerks | Ganzer Mac statt kuratierter Liste; kein portables Einzel-Archiv; nicht „mal eben auf irgendeinen Stick“ |
-| **Carbon Copy Cloner** | Zeitpläne, Filter, Ziel auch Disk-Image, Passwort im Schlüsselbund | Volume-/Ordner-orientiert; Hersteller rät selbst von beschreibbaren Disk-Image-Zielen ab; keine „neueste Datei“-Regeln über viele Orte |
-| **ChronoSync** | Sehr flexible Sync-/Backup-Tasks, NAS, Filter | Sync-Denke (Spiegel), kein frisches verschlüsseltes Archiv je Lauf; komplex |
-| **Arq** | Versionierte, verschlüsselte Backups auf NAS/Cloud | Eigenes Format, Wiederherstellung nur mit Arq; kein simples DMG |
-| **Hazel / Forel** | Regelbasiert auf Ordner reagieren („neue Datei → tu etwas“) | Kein Sammel-/Archiv-Konzept, kein DMG |
-| **DropDMG** | Komfortabel (verschlüsselte) DMGs erzeugen, Passwort im Schlüsselbund | Kein Listen-/Regel-/Zeitplan-Konzept |
-| **CreateEncryptedImage** (GitHub-Skript), Automator/Folder-Actions-Gists | Verschlüsseltes DMG per `hdiutil`, Start bei Laufwerks-Mount | Bastellösungen ohne UI, Pfade hart codiert, fehleranfällig |
-| Kleine App-Store-Tools (*Backup*, *Ultimate Backup*, *CLONE*) | Dateien/Ordner zusammenklicken und kopieren, teils mit Zeitplan | Keine verschlüsselten DMGs bzw. keine dynamischen Regeln |
+| **Time Machine** | Automatic, versioned, starts when the backup drive is connected | Whole Mac instead of a curated list; no portable single archive; not “quickly onto any USB drive” |
+| **Carbon Copy Cloner** | Schedules, filters, destination can also be a disk image, password in keychain | Volume/folder-oriented; the vendor itself advises against writable disk image destinations; no “newest file” rules across many locations |
+| **ChronoSync** | Very flexible sync/backup tasks, NAS, filters | Sync mindset (mirror), no fresh encrypted archive per run; complex |
+| **Arq** | Versioned, encrypted backups to NAS/cloud | Proprietary format, restore only with Arq; no simple DMG |
+| **Hazel / Forel** | React to folders based on rules (“new file → do something”) | No collection/archive concept, no DMG |
+| **DropDMG** | Convenient creation of (encrypted) DMGs, password in keychain | No list/rule/schedule concept |
+| **CreateEncryptedImage** (GitHub script), Automator/Folder Actions gists | Encrypted DMG via `hdiutil`, start on drive mount | Homemade solutions without UI, hard-coded paths, error-prone |
+| Small App Store tools (*Backup*, *Ultimate Backup*, *CLONE*) | Click files/folders together and copy them, some with a schedule | No encrypted DMGs or no dynamic rules |
 
-Erkenntnis: Die Lücke ist genau **„kuratierte Liste über viele Orte + dynamische Regeln + jedes Mal ein frisches, verschlüsseltes, standardkonformes DMG + Laufwerks-Auslöser“**. macselect sollte bewusst *kein* weiteres Voll-Backup-Tool werden, sondern ein **Ergänzungswerkzeug für die „besonderen Dateien“**, das neben Time Machine läuft.
+Finding: The gap is exactly **“curated list across many locations + dynamic rules + a fresh, encrypted, standards-compliant DMG every time + drive triggers”**. macselect should deliberately *not* become yet another full backup tool, but a **complementary tool for the “special files”** that runs alongside Time Machine.
 
-Quellen: siehe Abschnitt 14.
+Sources: see section 14.
 
-## 4. Kernfunktionen (Was die App können muss)
+## 4. Core features (what the app must be able to do)
 
-### 4.1 Sammlungen verwalten
-- Mehrere Sammlungen anlegen, umbenennen, duplizieren, löschen.
-- Jede Sammlung ist eine eigenständige Datei (`Passwörter & Schlüssel.macselect`), standardmäßig lokal in der App-Bibliothek (`~/Library/Application Support/macselect/Collections/`). Über „Sichern unter …“ lässt sie sich zusätzlich unter eigenem Namen an einem frei gewählten Ort speichern bzw. exportieren und importieren (siehe 12.1).
-- Format: lesbares JSON (versioniert, `"schemaVersion": 1`), damit man es auch mal von Hand prüfen oder in Git legen kann.
+### 4.1 Managing collections
+- Create, rename, duplicate and delete multiple collections.
+- Each collection is a standalone file (`Passwords & Keys.macselect`), by default stored locally in the app library (`~/Library/Application Support/macselect/Collections/`). Via “Save As…” it can additionally be saved or exported under its own name at a freely chosen location, and imported (see 12.1).
+- Format: readable JSON (versioned, `"schemaVersion": 1`), so that you can check it by hand or put it in Git.
 
-### 4.2 Einträge hinzufügen – so einfach wie möglich
-- **Drag & Drop** aus dem Finder in die Liste.
-- „+“-Knopf mit Datei-/Ordner-Dialog, **inklusive versteckter Dateien** (`⌘⇧.`) und „Gehe zu Ordner“ (`⌘⇧G`) für Pfade wie `~/Library/Application Support/...`.
-- **Finder-Integration**: Rechtsklick → *Zu macselect-Sammlung hinzufügen ▸ [Sammlung]* (über das Dienste-Menü; eine echte Finder-Erweiterung ist ohne Apple-Signatur unzuverlässig, siehe 7.1.1). Alternativ Dateien auf das Menüleisten-Symbol ziehen.
-- **Vorlagen** für typische „vergessene“ Orte (optional anklickbar): `~/.ssh`, `~/.gnupg`, `~/.zshrc` & Dotfiles, Enpass-Exportordner, Shell-History, VPN-Profile, Lizenzdateien, `~/Library/Preferences/<App>.plist` ausgewählter Apps.
+### 4.2 Adding entries – as simple as possible
+- **Drag & drop** from the Finder into the list.
+- “+” button with a file/folder dialog, **including hidden files** (`⌘⇧.`) and “Go to Folder” (`⌘⇧G`) for paths like `~/Library/Application Support/...`.
+- **Finder integration**: right-click → *Add to macselect Collection ▸ [Collection]* (via the Services menu; a real Finder extension is unreliable without an Apple signature, see 7.1.1). Alternatively, drag files onto the menu bar icon.
+- **Templates** for typical “forgotten” locations (optional, one click each): `~/.ssh`, `~/.gnupg`, `~/.zshrc` & dotfiles, Enpass export folder, shell history, VPN profiles, license files, `~/Library/Preferences/<App>.plist` of selected apps.
 
-### 4.3 Eintragstypen
+### 4.3 Entry types
 
-1. **Feste Datei** – genau diese Datei.
-2. **Fester Ordner** – rekursiv, optional mit Ausschlussmustern (`*.tmp`, `node_modules`, `.DS_Store`, Caches).
-3. **Regel (dynamisch)** – Ordner + Bedingungen, bei jedem Lauf neu ausgewertet:
-   - Namensmuster (Glob, optional Regex): `Enpass*.json`
-   - Auswahl: **neueste n Dateien** / alle passenden / nur geändert in den letzten X Tagen
-   - Sortierung nach Änderungs- oder Erstellungsdatum
-   - Optional rekursiv in Unterordnern
+1. **Fixed file** – exactly this file.
+2. **Fixed folder** – recursive, optionally with exclusion patterns (`*.tmp`, `node_modules`, `.DS_Store`, caches).
+3. **Rule (dynamic)** – folder + conditions, re-evaluated on every run:
+   - Name pattern (glob, optionally regex): `Enpass*.json`
+   - Selection: **newest n files** / all matching / only modified in the last X days
+   - Sorting by modification or creation date
+   - Optionally recursive into subfolders
 
-   Beispiel Enpass:
-   > Ordner `~/Documents/Enpass Exports`, Muster `*.json` oder `*.csv`, **neueste 1 Datei** → bei jedem Lauf landet automatisch der aktuellste Export im DMG, egal wie er heißt.
+   Enpass example:
+   > Folder `~/Documents/Enpass Exports`, pattern `*.json` or `*.csv`, **newest 1 file** → on every run the most recent export automatically ends up in the DMG, no matter what it is called.
 
-4. **(Später) Befehlsausgabe** – z. B. `brew bundle dump` oder `crontab -l` vor dem Lauf ausführen und die Ausgabe als Datei mitsichern.
+4. **(Later) Command output** – e.g. run `brew bundle dump` or `crontab -l` before the run and back up the output as a file.
 
-### 4.4 Vorschau („Was würde jetzt gesichert?“)
-Wichtigstes Usability-Element: Für jede Sammlung eine **Live-Vorschau** der aufgelösten Dateien mit Anzahl, Gesamtgröße und Status:
-- ✅ gefunden
-- ⚠️ Regel trifft nichts / Datei fehlt / kein Zugriff
-- 🕒 **Frische-Warnung**: „Neueste Datei für Regel *Enpass* ist 47 Tage alt“ (konfigurierbares Höchstalter). Das erinnert daran, mal wieder einen Export zu machen – genau das Problem „nicht vergessen“.
+### 4.4 Preview (“What would be backed up right now?”)
+The most important usability element: for each collection a **live preview** of the resolved files with count, total size and status:
+- ✅ found
+- ⚠️ rule matches nothing / file missing / no access
+- 🕒 **Freshness warning**: “Newest file for rule *Enpass* is 47 days old” (configurable maximum age). This reminds you to make an export again – exactly the “don't forget” problem.
 
-### 4.5 Aktion „Verschlüsseltes DMG“ (Standard)
-Einstellungen pro Sammlung:
-- **Dateiname-Vorlage**: `{Sammlung}_{yyyy-MM-dd_HH-mm}.dmg` (Platzhalter: Sammlung, Datum, Uhrzeit, laufende Nummer, optional Rechnername).
-- **Ziel(e)**: ein oder mehrere (z. B. NAS *und* USB-Stick).
-- **Verschlüsselung**: AES-256 (fest; AES-128 nicht anbieten – weniger Optionen = einfacher).
-- **Passwort**: einmal festlegen, sicher im **macOS-Schlüsselbund** gespeichert (nötig für unbeaufsichtigte Läufe), Option „bei jedem Lauf fragen“. Passwortstärke-Anzeige, Hinweis: *Ohne Passwort ist das Archiv verloren – im Passwortmanager hinterlegen.*
-- **Aufbewahrung** am Ziel: „letzte N behalten“, „nur aktuelles behalten (überschreiben)“ oder „alle behalten“.
-- **Struktur im DMG**: legt der Nutzer im Zwei-Fenster-Editor selbst fest (eigene Ordner, siehe 6.0). Wahlweise wird der Originalpfad nachgebildet. Das Manifest merkt sich immer den Originalpfad, damit man beim Wiederherstellen weiß, wohin etwas gehört:
+### 4.5 Action “Encrypted DMG” (default)
+Settings per collection:
+- **File name template**: `{Collection}_{yyyy-MM-dd_HH-mm}.dmg` (placeholders: collection, date, time, sequence number, optionally computer name).
+- **Destination(s)**: one or more (e.g. NAS *and* USB drive).
+- **Encryption**: AES-256 (fixed; do not offer AES-128 – fewer options = simpler).
+- **Password**: set once, stored securely in the **macOS keychain** (required for unattended runs), option “ask on every run”. Password strength indicator, note: *Without the password the archive is lost – store it in your password manager.*
+- **Retention** at the destination: “keep last N”, “keep only the current one (overwrite)” or “keep all”.
+- **Structure inside the DMG**: defined by the user in the two-pane editor (own folders, see 6.0). Optionally the original path is recreated. The manifest always records the original path, so that when restoring you know where something belongs:
   ```
-  Passwörter & Schlüssel/            ← Volume-Name des DMG
-  ├── Passwortmanager/
-  │   └── Enpass_2026-11-30.json     ← aus Regel „neueste *.json“
-  ├── Schlüssel/
+  Passwords & Keys/                  ← volume name of the DMG
+  ├── Password Manager/
+  │   └── Enpass_2026-11-30.json     ← from rule “newest *.json”
+  ├── Keys/
   │   ├── .ssh/…
   │   └── pubring.kbx
-  ├── Lizenzen/
+  ├── Licenses/
   └── _macselect/
-      ├── README.txt                 ← was ist das, wann erstellt, wie wiederherstellen
-      └── manifest.json              ← jede Datei: Zielpfad, Originalpfad, Größe, SHA-256, Datum
+      ├── README.txt                 ← what this is, when it was created, how to restore
+      └── manifest.json              ← each file: destination path, original path, size, SHA-256, date
   ```
-- Metadaten (Rechte, Datum, erweiterte Attribute, Tags) bleiben erhalten.
+- Metadata (permissions, dates, extended attributes, tags) is preserved.
 
-### 4.6 Auslöser (Automatisierung)
-- **Manuell**: Knopf „Jetzt sichern“ im Fenster und im Menüleisten-Symbol.
-- **Zeitplan**: täglich/wöchentlich/monatlich zu Uhrzeit; verpasste Läufe (Mac war aus) werden beim nächsten Aufwachen nachgeholt.
-- **Beim Anschließen eines bestimmten Laufwerks**: Laufwerk wird über seine **Volume-UUID** erkannt (nicht über den Namen – „USB-Stick“ heißen viele). Optional: danach automatisch auswerfen.
-- **Beim Erreichen des NAS**: wenn die Freigabe erreichbar ist (z. B. im Heimnetz), Lauf starten, wenn der letzte erfolgreiche Lauf älter als X Tage ist. („Spätestens alle 7 Tage, sobald das NAS da ist.“)
-- **Kurzbefehle/Shortcuts & CLI**: `macselect run "Passwörter & Schlüssel"` – damit lässt sich alles auch aus eigenen Skripten heraus anstoßen.
+### 4.6 Triggers (automation)
+- **Manual**: “Back Up Now” button in the window and in the menu bar icon.
+- **Schedule**: daily/weekly/monthly at a time; missed runs (Mac was off) are caught up at the next wake.
+- **When a specific drive is connected**: the drive is recognized by its **volume UUID** (not by its name – many drives are called “USB Stick”). Optional: eject automatically afterwards.
+- **When the NAS becomes reachable**: when the share is reachable (e.g. on the home network), start a run if the last successful run is older than X days. (“At least every 7 days, as soon as the NAS is there.”)
+- **Shortcuts & CLI**: `macselect run "Passwords & Keys"` – so everything can also be triggered from your own scripts.
 
-### 4.7 Protokoll & Benachrichtigungen
-- Verlauf je Sammlung: Zeitpunkt, Auslöser, Ziel, Dateien, Größe, Dauer, Ergebnis, fehlende Einträge.
-- Mitteilungen: Erfolg (unaufdringlich), Warnung (Einträge fehlten), Fehler (Ziel nicht erreichbar, Passwort fehlt, zu wenig Platz).
-- Menüleisten-Symbol zeigt Status (letzter Lauf ok / Warnung / läuft gerade).
+### 4.7 Log & notifications
+- History per collection: time, trigger, destination, files, size, duration, result, missing entries.
+- Notifications: success (unobtrusive), warning (entries were missing), error (destination not reachable, password missing, not enough space).
+- The menu bar icon shows the status (last run OK / warning / currently running).
 
-## 5. Verbesserungsvorschläge gegenüber der Ursprungsidee
+## 5. Improvements over the original idea
 
-1. **Dynamische Regeln statt nur fester Pfade** (Enpass-Fall) – Kernmehrwert.
-2. **Frische-Warnungen**: Nicht nur „Datei fehlt“, sondern „Datei ist veraltet“ → erinnert an den manuellen Export.
-3. **Vorschau/Trockenlauf** vor dem ersten echten Lauf: Vertrauen schaffen, dass wirklich alles drin ist.
-4. **Manifest + Prüfsummen + Verifikation**: Nach dem Erstellen wird das DMG geprüft (`hdiutil verify`) und optional testweise eingehängt und gegen das Manifest verglichen. Ein Backup, das nicht geprüft ist, ist keins.
-5. **Mehrere Ziele pro Sammlung** (3-2-1-Gedanke: NAS + USB).
-6. **Aufbewahrungsregeln** statt manuellem Löschen alter DMGs.
-7. **Laufwerk nach UUID statt Name** und Prüfung des Dateisystems: Bei FAT32-Sticks Warnung, wenn das DMG > 4 GB würde (exFAT/APFS empfehlen).
-8. **Erst lokal bauen, dann kopieren**: DMG wird im lokalen Temp-Ordner erzeugt und dann aufs Ziel kopiert (temporärer Name → nach erfolgreicher Prüfung umbenennen). Dadurch bleiben keine halben Archive auf dem NAS, und SMB-Abbrüche zerstören nichts.
-9. **Wiederherstellungs-Hilfe**: In der App ein DMG öffnen → Manifest anzeigen → einzelne Dateien an den Originalort oder woandershin zurückkopieren.
-10. **Sammlungsdatei unabhängig vom Passwort**: Die `.macselect`-Datei enthält **nie** das Passwort, nur einen Verweis auf den Schlüsselbund-Eintrag. So kann man Sammlungen gefahrlos teilen/synchronisieren.
-11. **Optionale Zertifikats-Verschlüsselung (Experten)**: `hdiutil` kann Images zusätzlich mit einem öffentlichen Schlüssel/Zertifikat schützen. Dann braucht der automatische Lauf gar kein Passwort, geöffnet wird mit dem privaten Schlüssel oder einem Wiederherstellungspasswort. Später, nicht im MVP.
-12. **Weitere Aktionen später** (Architektur offen halten): unverschlüsselt kopieren, ZIP, `rsync` auf NAS. Das verschlüsselte, fortlaufende Sparsebundle für große Sammlungen ist bereits fest eingeplant (12.2).
+1. **Dynamic rules instead of only fixed paths** (Enpass case) – the core added value.
+2. **Freshness warnings**: not only “file missing” but “file is outdated” → reminds you of the manual export.
+3. **Preview/dry run** before the first real run: builds trust that everything is really included.
+4. **Manifest + checksums + verification**: after creation the DMG is checked (`hdiutil verify`) and optionally mounted as a test and compared against the manifest. A backup that has not been verified is not a backup.
+5. **Multiple destinations per collection** (3-2-1 idea: NAS + USB).
+6. **Retention rules** instead of deleting old DMGs by hand.
+7. **Drive by UUID instead of name** and file system check: for FAT32 drives, a warning if the DMG would be > 4 GB (recommend exFAT/APFS).
+8. **Build locally first, then copy**: the DMG is created in the local temp folder and then copied to the destination (temporary name → rename after successful verification). This way no half-written archives remain on the NAS, and SMB interruptions destroy nothing.
+9. **Restore helper**: open a DMG in the app → show the manifest → copy individual files back to their original location or elsewhere.
+10. **Collection file independent of the password**: the `.macselect` file **never** contains the password, only a reference to the keychain item. This makes it safe to share/sync collections.
+11. **Optional certificate encryption (experts)**: `hdiutil` can additionally protect images with a public key/certificate. Then the automatic run needs no password at all; the image is opened with the private key or a recovery password. Later, not in the MVP.
+12. **More actions later** (keep the architecture open): copy unencrypted, ZIP, `rsync` to NAS. The encrypted, continuous sparse bundle for large collections is already firmly planned (12.2).
 
-## 6. Bedienkonzept (UI)
+## 6. Interaction concept (UI)
 
-Leitlinie: **Drei Schritte bis zum ersten Backup – Was? Wohin? Wann?**
-Das *Was* ist das Herzstück und wird in einem **Zwei-Fenster-Editor** (Two-Pane, wie klassische Dateimanager) festgelegt: **links die Quelle (der Mac), rechts das Ziel (der Inhalt des DMG)**. Alles, was im DMG landet, hat einen sichtbaren, logischen Weg von links nach rechts.
+Guiding principle: **Three steps to the first backup – What? Where? When?**
+The *What* is the heart of the app and is defined in a **two-pane editor** (like classic file managers): **the source (the Mac) on the left, the destination (the contents of the DMG) on the right**. Everything that ends up in the DMG has a visible, logical path from left to right.
 
-### 6.0 Der Sammlungs-Editor: Quelle ⇄ DMG
+### 6.0 The collection editor: source ⇄ DMG
 
 ```
 ┌──────────────┬──────────────────────────────────────────────────────────────────────────────┐
-│ SAMMLUNGEN   │ 🔐 Passwörter & Schlüssel   Wohin: 🖧 NAS · 💾 KEY-01   Wann: ⏰ So 20:00  [▶ Jetzt sichern]
+│ COLLECTIONS  │ 🔐 Passwords & Keys   Where: 🖧 NAS · 💾 KEY-01   When: ⏰ Sun 20:00  [▶ Back Up Now]
 │              ├─────────────────────────────────────┬──┬────────────────────────────────────┤
-│ 🔐 Passwörter│ QUELLE – dieser Mac                  │  │ ZIEL – Inhalt des DMG               │
-│ 📄 Dokumente │ ◀ ▶  ~ › Documents › Enpass Exports  │  │ 💿 Passwörter & Schlüssel           │
-│ ⚙️ Dotfiles  │ 🔍 Suchen   👁 versteckte  ⌘⇧G        │  │ ├─ 📁 Passwortmanager               │
-│              │ ─────────────────────────────────── │→ │ │   └─ ✨ Neueste *.json            │
-│ + Neue       │ Favoriten     │ 📄 Enpass_2026-10-01 │  │ │        aus ~/Documents/Enpass…    │
-│              │  🏠 Privat    │ 📄 Enpass_2026-11-15 │← │ │        → Enpass_2026-11-30.json ⚠ │
-│              │  📚 Library   │ 📄 Enpass_2026-11-30 ●│  │ ├─ 📁 Schlüssel                     │
-│              │  ⚙️ Dotfiles  │                      │  │ │   ├─ 📁 .ssh      aus ~/.ssh  ✓   │
-│              │  💾 Volumes   │                      │  │ │   └─ 📄 pubring.kbx aus ~/.gnupg ✓│
-│              │ ───────────────────────────────────  │  │ └─ 📁 Lizenzen  (leer)              │
-│              │ Filter: Name endet auf [.json]        │  │ [+ Ordner]  [Optionen…]             │
-│              │         nur [neueste ▾] [1]           │  │                                     │
-│              │         [Filter als Regel übernehmen →]│ │ 12 Dateien · 3,4 MB · 1 Warnung     │
+│ 🔐 Passwords │ SOURCE – this Mac                    │  │ DESTINATION – contents of the DMG   │
+│ 📄 Documents │ ◀ ▶  ~ › Documents › Enpass Exports  │  │ 💿 Passwords & Keys                 │
+│ ⚙️ Dotfiles  │ 🔍 Search   👁 hidden   ⌘⇧G           │  │ ├─ 📁 Password Manager              │
+│              │ ─────────────────────────────────── │→ │ │   └─ ✨ Newest *.json             │
+│ + New        │ Favorites     │ 📄 Enpass_2026-10-01 │  │ │        from ~/Documents/Enpass…   │
+│              │  🏠 Home      │ 📄 Enpass_2026-11-15 │← │ │        → Enpass_2026-11-30.json ⚠ │
+│              │  📚 Library   │ 📄 Enpass_2026-11-30 ●│  │ ├─ 📁 Keys                          │
+│              │  ⚙️ Dotfiles  │                      │  │ │   ├─ 📁 .ssh      from ~/.ssh ✓   │
+│              │  💾 Volumes   │                      │  │ │   └─ 📄 pubring.kbx from ~/.gnupg ✓│
+│              │ ───────────────────────────────────  │  │ └─ 📁 Licenses  (empty)             │
+│              │ Filter: Name ends with [.json]        │  │ [+ Folder]  [Options…]              │
+│              │         only [newest ▾] [1]           │  │                                     │
+│              │         [Turn Filter into Rule →]     │  │ 12 files · 3.4 MB · 1 warning       │
 │              ├─────────────────────────────────────┴──┴────────────────────────────────────┤
-│              │ Inspektor: ✨ Regel „Enpass-Export“ – Sichere die [neueste▾][1] Datei(en) in │
-│              │ [Enpass Exports▾], Name [endet auf▾][.json], warne wenn älter als [30] Tage  │
+│              │ Inspector: ✨ Rule “Enpass Export” – Back up the [newest▾][1] file(s) in     │
+│              │ [Enpass Exports▾], name [ends with▾][.json], warn if older than [30] days    │
 └──────────────┴──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Linke Seite – Quelle (eingebauter Mini-Finder)**
-- Spalten- oder Listenansicht wie im Finder, mit Pfadleiste, Vor/Zurück, Suche und **Quick Look** (Leertaste).
-- **Versteckte Dateien** per Knopf/`⌘⇧.` einblendbar, **„Gehe zu Ordner“** (`⌘⇧G`) mit Autovervollständigung für Pfade wie `~/Library/Application Support/…`.
-- Eigene **Favoriten** für typische Orte: Privat, `~/Library`, Dotfiles (`~/.ssh`, `~/.config`, …), Volumes, plus zuletzt benutzte Ordner.
-- Was bereits in der Sammlung ist, trägt eine **Markierung** (●), Ordner mit enthaltenen Einträgen ein kleineres Zeichen. So sieht man auf einen Blick, was schon abgedeckt ist und was nicht.
-- **Filterleiste** unten: Namensmuster, „nur neueste n“, „geändert in den letzten X Tagen“. Passende Dateien werden **live hervorgehoben**. Mit *„Filter als Regel übernehmen →“* (oder durch Ziehen des Ordners bei gedrückter ⌥-Taste) wird daraus eine dynamische Regel. So legt man Regeln an, indem man sieht, *was* sie heute treffen würden, statt sie abstrakt zu formulieren.
+**Left side – source (built-in mini Finder)**
+- Column or list view like in the Finder, with path bar, back/forward, search and **Quick Look** (space bar).
+- **Hidden files** can be shown via button/`⌘⇧.`, **“Go to Folder”** (`⌘⇧G`) with autocompletion for paths like `~/Library/Application Support/…`.
+- Own **favorites** for typical locations: Home, `~/Library`, dotfiles (`~/.ssh`, `~/.config`, …), Volumes, plus recently used folders.
+- Whatever is already in the collection carries a **marker** (●); folders containing entries carry a smaller mark. This shows at a glance what is already covered and what is not.
+- **Filter bar** at the bottom: name pattern, “only newest n”, “modified in the last X days”. Matching files are **highlighted live**. With *“Turn Filter into Rule →”* (or by dragging the folder while holding ⌥) this becomes a dynamic rule. This way you create rules by seeing *what* they would match today, instead of formulating them abstractly.
 
-**Rechte Seite – Ziel (Inhalt des DMG)**
-- Baumansicht mit dem DMG als Wurzel. **Eigene Ordner anlegen** (`⌘⇧N`, „+ Ordner“), umbenennen, verschachteln, per Drag & Drop umsortieren.
-- Jeder Eintrag zeigt grau seine **Herkunft** („aus ~/.ssh“). Regeln (✨) zeigen zusätzlich ihr **aktuelles Ergebnis** („→ Enpass_2026-11-30.json“) samt Status ✓/⚠.
-- Ablegen auf einen Ordner legt dort ab, Ablegen auf die Wurzel legt oben ab. Eine Einstellung pro Sammlung bestimmt, was beim Ablegen auf die Wurzel passiert: „flach“ (nur der Name) oder **„Originalpfad nachbilden“** (`Users/enrico/.ssh/…`).
-- **Namenskonflikte** (zwei `config`-Dateien im selben Zielordner) werden beim Ablegen sofort angezeigt, mit Vorschlag „umbenennen in `config (ssh)`“.
-- Fußzeile mit Live-Summe: Dateien, Größe, Warnungen.
+**Right side – destination (contents of the DMG)**
+- Tree view with the DMG as the root. **Create your own folders** (`⌘⇧N`, “+ Folder”), rename, nest, reorder via drag & drop.
+- Each entry shows its **origin** in gray (“from ~/.ssh”). Rules (✨) additionally show their **current result** (“→ Enpass_2026-11-30.json”) together with the status ✓/⚠.
+- Dropping onto a folder places the item there; dropping onto the root places it at the top level. A setting per collection determines what happens when dropping onto the root: “flat” (name only) or **“recreate original path”** (`Users/enrico/.ssh/…`).
+- **Name conflicts** (two `config` files in the same destination folder) are shown immediately when dropping, with the suggestion “rename to `config (ssh)`”.
+- Footer with a live total: files, size, warnings.
 
-**Der logische Weg zwischen beiden Seiten**
-- **Ziehen** von links nach rechts (einzeln oder Mehrfachauswahl), alternativ Auswahl + Pfeiltaste **„→ Hinzufügen“** in den gewählten Zielordner (ohne Maus: `⌘→`).
-- **Verbindung in beide Richtungen**: Wird rechts ein Eintrag ausgewählt, springt die linke Seite zur Quelle und hebt sie hervor (`⌘←` „In Quelle zeigen“). Wird links etwas ausgewählt, das schon in der Sammlung ist, wird rechts das Ziel hervorgehoben.
-- **Entfernen** nur rechts (Entf-Taste); links wird nie etwas verändert. Die Quelle ist strikt nur lesbar.
-- Fehlt eine Quelle (gelöscht/verschoben), wird der Eintrag rechts orange und bietet „Neu zuordnen…“ an: links den neuen Ort wählen, fertig.
+**The logical path between both sides**
+- **Drag** from left to right (single items or multiple selection), alternatively selection + arrow button **“→ Add”** into the selected destination folder (without a mouse: `⌘→`).
+- **Link in both directions**: when an entry is selected on the right, the left side jumps to its source and highlights it (`⌘←` “Show in Source”). When something is selected on the left that is already in the collection, its destination is highlighted on the right.
+- **Removing** only on the right (Delete key); nothing is ever changed on the left. The source is strictly read-only.
+- If a source is missing (deleted/moved), the entry on the right turns orange and offers “Reassign…”: choose the new location on the left, done.
 
-**Inspektor (unten oder als Seitenleiste rechts, ein-/ausblendbar)**
-Zeigt Details zum rechts gewählten Eintrag: Herkunft, Größe, letzte Änderung, Ausschlussmuster bei Ordnern und bei Regeln den Regel-Satz (siehe 6.3). Hier werden Regeln nachträglich bearbeitet.
+**Inspector (at the bottom or as a sidebar on the right, can be shown/hidden)**
+Shows details for the entry selected on the right: origin, size, last modification, exclusion patterns for folders, and for rules the rule sentence (see 6.3). Rules are edited here afterwards.
 
-**Wohin / Wann / Verlauf** stehen als kompakte, anklickbare Chips in der Kopfzeile und öffnen jeweils ein Popover. Der Verlauf ist ein eigener Bereich, erreichbar über die Kopfzeile.
+**Where / When / History** appear as compact, clickable chips in the header and each open a popover. History is a separate area, reachable from the header.
 
-### 6.1 Gestaltungsprinzipien
+### 6.1 Design principles
 
-Ziel: **einfach, modern, „fühlt sich an wie von Apple“** – man soll die App ohne Anleitung verstehen.
+Goal: **simple, modern, “feels like it's from Apple”** – you should understand the app without instructions.
 
-1. **Eine Sache pro Bildschirm.** Eine Sammlung ist ein Fenster: groß der Quelle-⇄-DMG-Editor (*Was*), klein in der Kopfzeile *Wohin*, *Wann* und *Verlauf*. Keine Tabs, keine verschachtelten Dialoge.
-2. **Direkt bearbeiten statt Dialoge.** Name per Klick umbenennen, Einträge per Drag & Drop hinzufügen/umsortieren, Entf-Taste entfernt, ⌘Z macht alles rückgängig. Änderungen werden sofort gespeichert – es gibt keinen „Speichern“-Knopf, den man vergessen könnte.
-3. **Sinnvolle Vorgaben, null Pflichtfelder außer dem Passwort.** Dateiname, Verschlüsselung, Komprimierung, Prüfung und Aufbewahrung sind vorbelegt. Wer nichts einstellt, bekommt ein gutes Ergebnis.
-4. **Fortgeschrittenes versteckt, nicht entfernt.** Ausschlussmuster, Dateinamen-Vorlage, Prüfungsstufe usw. liegen hinter einem „Optionen…“-Aufklapper pro Bereich.
-5. **Status immer sichtbar, in Alltagssprache.** „Zuletzt gesichert: gestern 20:00 auf NAS ✓“ statt Logdateien. Fehler sagen, *was zu tun ist*: „NAS nicht erreichbar – bist du im Heimnetz?“ mit Knopf „Erneut versuchen“.
-6. **Nie Fachbegriffe im Normalmodus**: kein `hdiutil`, `UDZO`, `ULFO`, `SMB`-URL-Syntax. Ziele wählt man aus einer Liste („Im Netzwerk gefunden: DiskStation“ per Bonjour), Laufwerke per Klick („Aktuell angeschlossen: KEY-01“).
-7. **Ruhig im Hintergrund.** Nach der Einrichtung lebt die App in der Menüleiste; Mitteilungen nur, wenn etwas Aufmerksamkeit braucht (konfigurierbar).
+1. **One thing per screen.** A collection is one window: large, the source ⇄ DMG editor (*What*); small, in the header, *Where*, *When* and *History*. No tabs, no nested dialogs.
+2. **Edit directly instead of dialogs.** Rename by clicking the name, add/reorder entries via drag & drop, the Delete key removes, ⌘Z undoes everything. Changes are saved immediately – there is no “Save” button that you could forget.
+3. **Sensible defaults, zero required fields except the password.** File name, encryption, compression, verification and retention are preset. If you configure nothing, you get a good result.
+4. **Advanced options hidden, not removed.** Exclusion patterns, file name template, verification level etc. sit behind an “Options…” disclosure per area.
+5. **Status always visible, in everyday language.** “Last backed up: yesterday 20:00 to NAS ✓” instead of log files. Errors say *what to do*: “NAS not reachable – are you on your home network?” with a “Try Again” button.
+6. **Never technical terms in normal mode**: no `hdiutil`, `UDZO`, `ULFO`, `SMB` URL syntax. Destinations are chosen from a list (“Found on the network: DiskStation” via Bonjour), drives with a click (“Currently connected: KEY-01”).
+7. **Quiet in the background.** After setup the app lives in the menu bar; notifications only when something needs attention (configurable).
 
-### 6.2 Visueller Stil
+### 6.2 Visual style
 
-**Designreferenz: ForkLift 4** (Dual-Pane-Dateimanager für macOS). Übernommen wird die *Anmutung*, nicht das Programm: aufgeräumt, kompakt, sehr Mac-typisch, für Leute, die viel mit Dateien arbeiten.
+**Design reference: ForkLift 4** (dual-pane file manager for macOS). What is adopted is the *look and feel*, not the program: tidy, compact, very Mac-like, for people who work with files a lot.
 
-| ForkLift-Element | Umsetzung in macselect |
+| ForkLift element | Implementation in macselect |
 |---|---|
-| Seitenleiste mit Favoriten, Laufwerken, Netzwerkzielen | Linke Spalte zweigeteilt: oben **Sammlungen**, darunter **Orte** (Favoriten, `~/Library`, Dotfiles, Volumes, erkannte NAS-Freigaben). Klick auf einen Ort öffnet ihn in der Quelle. |
-| Zwei gleichwertige Fenster nebeneinander, aktives Fenster deutlich markiert | Quelle links, DMG rechts. Das aktive Fenster hat einen dezent farbigen Kopf, `Tab` wechselt zwischen beiden. |
-| Teilung wahlweise vertikal oder horizontal | Umschaltbar (nebeneinander / untereinander) für kleine Bildschirme. |
-| Pfadleiste, Vor/Zurück, Tabs pro Fenster | Pfadleiste + Vor/Zurück in der Quelle; **Tabs in der Quelle**, um zwischen mehreren Orten zu springen (z. B. `~/.ssh` und Enpass-Ordner). |
-| Vorschau-Spalte rechts | Ausblendbare Vorschau-/Inspektorspalte ganz rechts: Quick-Look-Vorschau der gewählten Datei, darunter Herkunft, Größe und Regel-Details. |
-| Kompakte Symbolleiste, Tastaturkürzel für alles | Schmale Symbolleiste (Ansicht, versteckte Dateien, neuer Ordner, Filter, „Jetzt sichern“); jede Aktion auch per Kürzel, Kürzel stehen in den Menüs. |
-| Workspaces (zwei Orte gespeichert) | Entspricht einer **Sammlung**: Sie merkt sich auch, welcher Ort zuletzt in der Quelle offen war. |
+| Sidebar with favorites, drives, network destinations | Left column split in two: at the top **Collections**, below it **Locations** (favorites, `~/Library`, dotfiles, Volumes, discovered NAS shares). Clicking a location opens it in the source. |
+| Two equal panes side by side, active pane clearly marked | Source on the left, DMG on the right. The active pane has a subtly colored header; `Tab` switches between the two. |
+| Split either vertical or horizontal | Switchable (side by side / one above the other) for small screens. |
+| Path bar, back/forward, tabs per pane | Path bar + back/forward in the source; **tabs in the source** to jump between several locations (e.g. `~/.ssh` and the Enpass folder). |
+| Preview column on the right | Hideable preview/inspector column at the far right: Quick Look preview of the selected file, below it origin, size and rule details. |
+| Compact toolbar, keyboard shortcuts for everything | Narrow toolbar (view, hidden files, new folder, filter, “Back Up Now”); every action also via shortcut, shortcuts are shown in the menus. |
+| Workspaces (two saved locations) | Corresponds to a **collection**: it also remembers which location was last open in the source. |
 
-Abgrenzung: macselect bekommt **keine** Dateimanager-Funktionen wie Umbenennen, Löschen oder Verschieben auf der Quellseite, keine FTP/SFTP-Verbindungen und keinen Dateivergleich. Die Quelle bleibt nur lesbar, damit man beim Zusammenstellen nichts kaputt machen kann.
+Scope boundary: macselect gets **no** file manager functions such as renaming, deleting or moving on the source side, no FTP/SFTP connections and no file comparison. The source remains read-only, so that you cannot break anything while assembling a collection.
 
-Allgemein:
-- Native **SwiftUI** mit aktuellem macOS-Look: `NavigationSplitView` (Seitenleiste + Inhalt), durchscheinende Seitenleiste, aktuelle Materialien/„Glass“-Elemente der Systemversion, SF Symbols, System-Akzentfarbe.
-- **Hell/Dunkel** automatisch, Unterstützung für größere Schrift, VoiceOver-Beschriftungen, volle Tastaturbedienung.
-- Pro Sammlung ein wählbares **Symbol + Farbe** (wie Erinnerungen-Listen) → schnell wiedererkennbar in Seitenleiste und Menüleiste.
-- Dezente Animationen: Einträge „fliegen“ beim Hineinziehen in die Liste, Fortschrittsring beim Sichern, Häkchen-Animation bei Erfolg.
-- Statusfarben sparsam: grün = ok, orange = Warnung, rot = Fehler – immer zusätzlich mit Symbol und Text (nicht nur Farbe).
+General:
+- Native **SwiftUI** with the current macOS look: `NavigationSplitView` (sidebar + content), translucent sidebar, current materials/“Glass” elements of the system version, SF Symbols, system accent color.
+- **Light/Dark** automatically, support for larger text, VoiceOver labels, full keyboard control.
+- Per collection a selectable **symbol + color** (like Reminders lists) → quickly recognizable in the sidebar and menu bar.
+- Subtle animations: entries “fly” into the list when dragged in, progress ring while backing up, checkmark animation on success.
+- Status colors used sparingly: green = OK, orange = warning, red = error – always with an additional symbol and text (not color alone).
 
-### 6.3 Kernabläufe (Usability-Ziele)
+### 6.3 Core workflows (usability goals)
 
-| Ablauf | Ziel |
+| Workflow | Goal |
 |---|---|
-| Erste Sammlung inkl. erstem Backup | **unter 1 Minute**, ohne Handbuch |
-| Datei zu bestehender Sammlung hinzufügen | 1 Geste (auf Fenster, Seitenleisten-Eintrag oder Menüleisten-Symbol ziehen) |
-| Backup manuell starten | 1 Klick (Menüleiste → Sammlung) |
-| „Ist mein Backup aktuell?“ | 0 Klicks – Menüleisten-Symbol zeigt es |
-| Datei aus Backup wiederfinden | DMG in macselect öffnen → Suchfeld → „Im Finder zeigen“/„Wiederherstellen“ |
+| First collection including first backup | **under 1 minute**, without a manual |
+| Add a file to an existing collection | 1 gesture (drag onto window, sidebar entry or menu bar icon) |
+| Start a backup manually | 1 click (menu bar → collection) |
+| “Is my backup up to date?” | 0 clicks – the menu bar icon shows it |
+| Find a file from a backup | Open DMG in macselect → search field → “Show in Finder”/“Restore” |
 
-**Erster Start (Assistent, 4 Schritte, jederzeit überspringbar):**
-1. *Willkommen* – ein Satz, was die App tut.
-2. *Was?* – große Ablagefläche „Dateien und Ordner hierher ziehen“ + Vorschläge als Kärtchen (🔑 SSH-Schlüssel, 🔐 Enpass-Export, ⚙️ Dotfiles) mit einem Klick hinzufügbar.
-3. *Wohin?* – erkannte Ziele als Kacheln: angeschlossene Laufwerke, NAS im Netzwerk, „Ordner wählen…“.
-4. *Passwort* – Eingabe 2×, Stärkeanzeige, Knopf „Starkes Passwort erzeugen“, Hinweis zum Speichern im Passwortmanager.
-   → „Jetzt erstes Backup erstellen“. Danach Hinweis auf Festplattenvollzugriff nur, *falls* ein Eintrag ihn braucht.
+**First launch (assistant, 4 steps, can be skipped at any time):**
+1. *Welcome* – one sentence on what the app does.
+2. *What?* – large drop area “Drag files and folders here” + suggestions as cards (🔑 SSH keys, 🔐 Enpass export, ⚙️ dotfiles), each addable with one click.
+3. *Where?* – discovered destinations as tiles: connected drives, NAS on the network, “Choose Folder…”.
+4. *Password* – enter twice, strength indicator, “Generate Strong Password” button, note about storing it in the password manager.
+   → “Create First Backup Now”. Afterwards a note about Full Disk Access only *if* an entry needs it.
 
-**Regeln anlegen ohne Fachwissen:** Wer einen Ordner hineinzieht, in dem viele ähnlich benannte Dateien liegen (z. B. `Enpass_2026-10-01.json`, `Enpass_2026-11-30.json`), bekommt den Vorschlag: *„Immer nur die neueste Datei dieser Art sichern?“* → Ein Klick erzeugt die Regel. Der Regel-Editor ist ein Satz mit Auswahlfeldern statt eines Formulars:
-> Sichere die **[neueste ▾]** **[1]** Datei(en) in **[Enpass Exports ▾]**, deren Name **[endet auf ▾]** **[.json]** – warne, wenn älter als **[30]** Tage.
+**Creating rules without expert knowledge:** If you drag in a folder containing many similarly named files (e.g. `Enpass_2026-10-01.json`, `Enpass_2026-11-30.json`), you get the suggestion: *“Always back up only the newest file of this kind?”* → One click creates the rule. The rule editor is a sentence with pop-up fields instead of a form:
+> Back up the **[newest ▾]** **[1]** file(s) in **[Enpass Exports ▾]** whose name **[ends with ▾]** **[.json]** – warn if older than **[30]** days.
 
-**Während eines Laufs:** Fortschritt im Fenster *und* im Menüleisten-Symbol (Ring), Abbrechen jederzeit möglich, verständliche Phasen („Sammle Dateien… · Verschlüssele… · Prüfe… · Kopiere auf NAS…“).
+**During a run:** progress in the window *and* in the menu bar icon (ring), can be cancelled at any time, understandable phases (“Collecting files… · Encrypting… · Verifying… · Copying to NAS…”).
 
-### 6.4 Menüleiste
+### 6.4 Menu bar
 ```
  ⛁ macselect
  ───────────────────────────────
- 🔐 Passwörter & Schlüssel   ✓ gestern 20:00    ▶
- 📄 Dokumente                ⚠ 1 Datei fehlt    ▶
- ⚙️ Dotfiles                 ✓ vor 3 Tagen      ▶
+ 🔐 Passwords & Keys         ✓ yesterday 20:00  ▶
+ 📄 Documents                ⚠ 1 file missing   ▶
+ ⚙️ Dotfiles                 ✓ 3 days ago       ▶
  ───────────────────────────────
- Alle jetzt sichern
- macselect öffnen…
+ Back Up All Now
+ Open macselect…
 ```
-Dateien auf das Menüleisten-Symbol ziehen → Auswahl, zu welcher Sammlung sie sollen.
+Drag files onto the menu bar icon → choose which collection they should go to.
 
-## 7. Technisches Konzept
+## 7. Technical concept
 
-### 7.1 Plattform & Verteilung
-- **Swift 6 + SwiftUI**, Deployment-Target: aktuelles macOS.
-- **Kein Mac App Store, keine App-Sandbox**: Laut Apple DTS lässt sich `hdiutil create` aus einer sandboxed App praktisch nicht nutzen, weil es dabei Images einhängen muss. Außerdem soll die App beliebige Orte lesen können.
-- **Keine Apple-Signatur, keine Notarisierung** (kein kostenpflichtiger Developer-Account). Siehe 7.1.1, was das bedeutet und wie man es sauber löst.
+### 7.1 Platform & distribution
+- **Swift 6 + SwiftUI**, deployment target: current macOS.
+- **No Mac App Store, no App Sandbox**: according to Apple DTS, `hdiutil create` is practically unusable from a sandboxed app because it has to mount images. In addition, the app should be able to read arbitrary locations.
+- **No Apple signature, no notarization** (no paid developer account). See 7.1.1 for what this means and how to solve it cleanly.
 
-#### 7.1.1 Betrieb ohne Apple-Signatur
+#### 7.1.1 Operating without an Apple signature
 
-macOS verlangt nicht, dass eine App von Apple signiert ist. Es gibt aber drei Stellen, an denen die Signatur eine Rolle spielt:
+macOS does not require an app to be signed by Apple. But there are three places where the signature matters:
 
-| Stelle | Problem ohne Apple-Signatur | Lösung |
+| Place | Problem without an Apple signature | Solution |
 |---|---|---|
-| **Gatekeeper** (erster Start) | Heruntergeladene Apps tragen das Quarantäne-Attribut; nicht notarisierte Apps werden blockiert. Rechtsklick → „Öffnen“ reicht seit macOS 15 nicht mehr. | **Selbst bauen**: Mit Xcode/`xcodebuild` lokal gebaute Apps haben kein Quarantäne-Attribut und starten ohne Rückfrage. Wird die App doch heruntergeladen/weitergegeben: einmalig *Systemeinstellungen → Datenschutz & Sicherheit → „Trotzdem öffnen“* oder `xattr -dr com.apple.quarantine macselect.app`. |
-| **Datenschutz-Rechte (TCC)**, v. a. *Festplattenvollzugriff* | Rechte hängen an der Code-Identität. Bei reiner **Ad-hoc-Signatur** ändert sich diese mit jedem Build → nach jedem Update ist der Festplattenvollzugriff weg bzw. muss neu erteilt werden. | **Eigenes, lokales Code-Signing-Zertifikat** („macselect Local Signing“, selbst erstellt in der Schlüsselbundverwaltung → Zertifikatsassistent → Typ *Codesignatur*). Damit bleibt die Identität über Updates stabil; Rechte bleiben erhalten. Ein Build-Skript (`scripts/build.sh`) signiert automatisch damit. |
-| **Schlüsselbund** (gespeichertes DMG-Passwort, SMB-Zugang) | Zugriffsrechte auf Einträge hängen ebenfalls an der Signatur. Ad-hoc → nach jedem Update erscheint „macselect möchte auf den Schlüsselbund zugreifen“. | Gleiche Lösung: stabiles selbst erstelltes Zertifikat. |
+| **Gatekeeper** (first launch) | Downloaded apps carry the quarantine attribute; non-notarized apps are blocked. Right-click → “Open” is no longer enough since macOS 15. | **Build it yourself**: apps built locally with Xcode/`xcodebuild` have no quarantine attribute and launch without a prompt. If the app is downloaded/passed on after all: once via *System Settings → Privacy & Security → “Open Anyway”* or `xattr -dr com.apple.quarantine macselect.app`. |
+| **Privacy permissions (TCC)**, especially *Full Disk Access* | Permissions are tied to the code identity. With a plain **ad-hoc signature** it changes with every build → after every update Full Disk Access is gone or has to be granted again. | **Own, local code signing certificate** (“macselect Local Signing”, created yourself in Keychain Access → Certificate Assistant → type *Code Signing*). This keeps the identity stable across updates; permissions are retained. A build script (`scripts/build.sh`) signs with it automatically. |
+| **Keychain** (stored DMG password, SMB credentials) | Access rights to items are also tied to the signature. Ad-hoc → after every update “macselect wants to access the keychain” appears. | Same solution: stable self-created certificate. |
 
-Weitere Folgen:
-- **Hardened Runtime** wird trotzdem aktiviert (kostet nichts, schützt vor Code-Injection).
-- **Login-Item** über `SMAppService.mainApp` funktioniert auch ohne Apple-Signatur; macOS zeigt ihn unter *Allgemein → Anmeldeobjekte* an.
-- **Automatische Updates** (Sparkle o. Ä.) fallen weg; Update = `git pull` + `scripts/build.sh` (kopiert die App nach `/Applications`). Die App kann optional auf GitHub nach neuen Releases schauen und darauf hinweisen.
-- **Finder-Erweiterung**: App-Extensions sind ohne gültige Signatur heikel (sie müssen sandboxed sein und werden teils nicht geladen). → Statt Finder-Sync-Extension zunächst den **Dienste-Menü-Eintrag** (*Dienste → Zu macselect hinzufügen*) und **Drag & Drop aufs Menüleisten-Symbol**; beides braucht keine Extension.
-- Der erste Start erklärt diese Schritte im Einrichtungsassistenten (Festplattenvollzugriff mit Direktlink, ggf. „Trotzdem öffnen“).
-- **Festplattenvollzugriff (Full Disk Access)** wird für geschützte Orte (`~/Library/Mail`, Messages, Teile von `~/Library/Containers` …) benötigt. Die App erkennt fehlende Rechte und zeigt sie pro Eintrag an.
-- **Root-only-Dateien** (z. B. Teile von `/private/etc`, `/Library/Keychains`) werden über einen eng begrenzten privilegierten Helfer gelesen, siehe 12.5 (ab Phase 5).
+Further consequences:
+- **Hardened Runtime** is enabled anyway (costs nothing, protects against code injection).
+- **Login item** via `SMAppService.mainApp` works even without an Apple signature; macOS shows it under *General → Login Items*.
+- **Automatic updates** (Sparkle or similar) are not available; update = `git pull` + `scripts/build.sh` (copies the app to `/Applications`). Optionally, the app can check GitHub for new releases and point them out.
+- **Finder extension**: app extensions are tricky without a valid signature (they must be sandboxed and are sometimes not loaded). → Instead of a Finder Sync extension, initially the **Services menu item** (*Services → Add to macselect*) and **drag & drop onto the menu bar icon**; neither needs an extension.
+- The first launch explains these steps in the setup assistant (Full Disk Access with a direct link, “Open Anyway” if necessary).
+- **Full Disk Access** is required for protected locations (`~/Library/Mail`, Messages, parts of `~/Library/Containers` …). The app detects missing permissions and shows them per entry.
+- **Root-only files** (e.g. parts of `/private/etc`, `/Library/Keychains`) are read via a narrowly scoped privileged helper, see 12.5 (from phase 5).
 
-### 7.2 Komponenten
+### 7.2 Components
 
 ```
 macselect.app
-├── UI (SwiftUI)               Fenster, Assistent, Einstellungen, Wiederherstellung
-├── Menüleiste (MenuBarExtra)  derselbe App-Prozess, Login-Item via SMAppService.mainApp,
-│                               bleibt nach Schließen der Fenster aktiv: Zeitpläne,
-│                               Laufwerks-Erkennung, Benachrichtigungen
-├── MacselectCore (Swift-Package, UI-frei, testbar)
-│   ├── CollectionStore        Laden/Speichern der .macselect-Dateien (Codable/JSON)
-│   ├── Resolver               Einträge + Regeln → konkrete Dateiliste (+ Warnungen)
-│   ├── Actions/               Protokoll `BackupAction`; `EncryptedDMGAction` als erste
+├── UI (SwiftUI)               windows, assistant, settings, restore
+├── Menu bar (MenuBarExtra)    same app process, login item via SMAppService.mainApp,
+│                               stays active after the windows are closed: schedules,
+│                               drive detection, notifications
+├── MacselectCore (Swift package, UI-free, testable)
+│   ├── CollectionStore        loading/saving the .macselect files (Codable/JSON)
+│   ├── Resolver               entries + rules → concrete file list (+ warnings)
+│   ├── Actions/               protocol `BackupAction`; `EncryptedDMGAction` as the first
 │   ├── Destinations/          LocalFolder, NetworkShare, RemovableVolume
 │   ├── Triggers/              Manual, Schedule, VolumeMount, ShareReachable
-│   ├── DiskImageService       kapselt hdiutil (Process, Passwort via stdin)
-│   ├── KeychainService        Passwörter, SMB-Zugangsdaten
-│   └── RunLog                 Verlauf (SQLite/SwiftData oder JSON-Lines)
-└── macselect (CLI)            `macselect run|list|preview <Sammlung>` – nutzt Core
+│   ├── DiskImageService       wraps hdiutil (Process, password via stdin)
+│   ├── KeychainService        passwords, SMB credentials
+│   └── RunLog                 history (SQLite/SwiftData or JSON Lines)
+└── macselect (CLI)            `macselect run|list|preview <Collection>` – uses Core
 ```
 
-App Intents stellen „Sammlung sichern“ zusätzlich in der Kurzbefehle-App bereit.
+App Intents additionally provide “Back Up Collection” in the Shortcuts app.
 
-### 7.3 Ablauf eines Laufs „Verschlüsseltes DMG“
+### 7.3 Sequence of an “Encrypted DMG” run
 
-1. **Auflösen**: Resolver wertet alle Einträge aus → Dateiliste + Warnungen + Gesamtgröße.
-2. **Vorprüfung**: Ziel erreichbar? Genug Platz (Ziel und lokal temp)? Dateisystem-Limits (FAT32)? Passwort im Schlüsselbund?
-3. **Leeres verschlüsseltes Image anlegen** (lokal, temp):
-   `hdiutil create -size <Größe+Reserve> -fs APFS -type SPARSE -encryption AES-256 -stdinpass -volname "<Sammlung>" tmp.sparseimage`
-4. **Einhängen ohne Finder-Anzeige**: `hdiutil attach -nobrowse -mountrandom <tmp> -stdinpass`
-5. **Kopieren** mit Erhalt der Metadaten (`FileManager`/`copyfile(3)` bzw. `ditto`) entlang des im Editor festgelegten Zielbaums (virtuelle Ordner werden angelegt, Einträge an ihren Zielpfad kopiert), dabei `_macselect/manifest.json` mit SHA-256 schreiben, `README.txt` erzeugen.
-6. **Aushängen**, dann **komprimieren & finalisieren**: `hdiutil convert … -format ULFO (LZFSE) -encryption AES-256 -stdinpass` → schreibgeschütztes, kompaktes, verschlüsseltes DMG.
-7. **Prüfen**: `hdiutil verify`; optional erneut einhängen und Manifest stichprobenartig/vollständig vergleichen.
-8. **Übertragen**: auf jedes Ziel als `name.dmg.partial` kopieren → Größe/Prüfsumme vergleichen → in `name.dmg` umbenennen.
-9. **Aufbewahrung** am Ziel anwenden (nur Dateien, die macselect selbst erzeugt hat – erkennbar am Namensschema + Begleitdatei/xattr).
-10. **Aufräumen**: temporäre Images sicher löschen, Protokoll schreiben, Mitteilung senden, ggf. Laufwerk auswerfen.
+1. **Resolve**: the resolver evaluates all entries → file list + warnings + total size.
+2. **Pre-check**: destination reachable? Enough space (destination and local temp)? File system limits (FAT32)? Password in keychain?
+3. **Create an empty encrypted image** (local, temp):
+   `hdiutil create -size <size+reserve> -fs APFS -type SPARSE -encryption AES-256 -stdinpass -volname "<collection>" tmp.sparseimage`
+4. **Mount without showing it in the Finder**: `hdiutil attach -nobrowse -mountrandom <tmp> -stdinpass`
+5. **Copy** while preserving metadata (`FileManager`/`copyfile(3)` or `ditto`) along the destination tree defined in the editor (virtual folders are created, entries are copied to their destination path), writing `_macselect/manifest.json` with SHA-256 along the way and generating `README.txt`.
+6. **Unmount**, then **compress & finalize**: `hdiutil convert … -format ULFO (LZFSE) -encryption AES-256 -stdinpass` → read-only, compact, encrypted DMG.
+7. **Verify**: `hdiutil verify`; optionally mount again and compare against the manifest by sampling or completely.
+8. **Transfer**: copy to each destination as `name.dmg.partial` → compare size/checksum → rename to `name.dmg`.
+9. Apply **retention** at the destination (only files that macselect created itself – recognizable by the naming scheme + companion file/xattr).
+10. **Clean up**: securely delete temporary images, write the log, send a notification, eject the drive if applicable.
 
-Warum nicht einfach `hdiutil create -srcfolder`? Das geht (auch mehrfach `-srcfolder`), braucht für Einzeldateien und die Pfadstruktur aber einen **unverschlüsselten Zwischenordner** auf der Platte. Der Weg über das sofort verschlüsselte Sparse-Image vermeidet, dass sensible Daten (Passwort-Exporte!) je unverschlüsselt kopiert werden.
+Why not simply `hdiutil create -srcfolder`? It works (even with multiple `-srcfolder`), but for single files and the path structure it needs an **unencrypted intermediate folder** on disk. The route via the immediately encrypted sparse image avoids sensitive data (password exports!) ever being copied unencrypted.
 
-Passwörter werden **nie** als Kommandozeilen-Argument übergeben (in der Prozessliste sichtbar), sondern ausschließlich über `-stdinpass` per Pipe.
+Passwords are **never** passed as a command-line argument (visible in the process list), but exclusively via `-stdinpass` through a pipe.
 
-### 7.4 Dateien zuverlässig wiederfinden
-- Feste Einträge speichern **Pfad + Bookmark-Daten** (`URL.bookmarkData`). Wird ein Ordner umbenannt/verschoben, findet das Bookmark ihn trotzdem; die App zeigt dann „verschoben nach … – übernehmen?“.
-- Regeln speichern bewusst **nur Pfad + Muster**, weil sie Dinge finden sollen, die es beim Anlegen noch nicht gab.
-- `~` wird als Platzhalter für den Benutzerordner gespeichert, damit eine exportierte Sammlung auch nach einem Umzug auf einen neuen Mac oder Benutzer wieder passt.
+### 7.4 Reliably finding files again
+- Fixed entries store **path + bookmark data** (`URL.bookmarkData`). If a folder is renamed/moved, the bookmark still finds it; the app then shows “moved to … – accept?”.
+- Rules deliberately store **only path + pattern**, because they are meant to find things that did not yet exist when the rule was created.
+- `~` is stored as a placeholder for the home folder, so that an exported collection still fits after moving to a new Mac or user.
 
-### 7.5 Ziele
-- **Lokaler Ordner / beliebiges Volume**: einfacher Pfad + Bookmark.
-- **Netzwerkfreigabe (Synology SMB/NFS)**: gespeichert als URL (`smb://nas.local/backup/mac`); Zugangsdaten im Schlüsselbund. Ist die Freigabe nicht eingehängt, hängt macselect sie selbst ein (NetFS `NetFSMountURLSync`) und danach wieder aus. NFS ebenfalls über NetFS (`nfs://…`), Details und Synology-Einstellungen siehe 12.4.
-- **Wechsellaufwerk**: identifiziert über Volume-UUID (DiskArbitration), Unterordner frei wählbar.
+### 7.5 Destinations
+- **Local folder / any volume**: simple path + bookmark.
+- **Network share (Synology SMB/NFS)**: stored as a URL (`smb://nas.local/backup/mac`); credentials in the keychain. If the share is not mounted, macselect mounts it itself (NetFS `NetFSMountURLSync`) and unmounts it afterwards. NFS also via NetFS (`nfs://…`); for details and Synology settings see 12.4.
+- **Removable drive**: identified via volume UUID (DiskArbitration), subfolder freely selectable.
 
-### 7.6 Auslöser technisch
-- **Ein App-Prozess** mit Menüleisten-Symbol als Login-Item (`SMAppService.mainApp`); keine separate Agent-App.
-- **Laufwerks-Erkennung**: `NSWorkspace.didMountNotification` / DiskArbitration-Callbacks im App-Prozess – zuverlässiger und gezielter als launchd `StartOnMount`, das bei *jedem* Mount feuert.
-- **Zeitplan**: im App-Prozess per Timer + Nachhol-Logik beim Aufwachen/Start.
-- **Netzwerk-Erreichbarkeit**: `NWPathMonitor` + Erreichbarkeitsprüfung des NAS-Hosts.
+### 7.6 Triggers, technically
+- **One app process** with a menu bar icon as a login item (`SMAppService.mainApp`); no separate agent app.
+- **Drive detection**: `NSWorkspace.didMountNotification` / DiskArbitration callbacks in the app process – more reliable and more targeted than launchd `StartOnMount`, which fires on *every* mount.
+- **Schedule**: in the app process via a timer + catch-up logic on wake/launch.
+- **Network reachability**: `NWPathMonitor` + reachability check of the NAS host.
 
-### 7.7 Sicherheit
-- AES-256 durch macOS selbst (kein eigenes Krypto!).
-- Passwort im Schlüsselbund, Zugriff nur für macselect (ACL über die Code-Signatur des selbst erstellten Zertifikats, siehe 7.1.1).
-- Temporäre Daten nur in verschlüsselten Images; Temp-Ordner im Benutzerbereich.
-- Images werden mit `-nobrowse` eingehängt (nicht im Finder sichtbar, nicht von Spotlight indexiert).
-- Keine Netzwerkkommunikation außer zu den konfigurierten Zielen, keine Telemetrie.
+### 7.7 Security
+- AES-256 by macOS itself (no custom crypto!).
+- Password in the keychain, access only for macselect (ACL via the code signature of the self-created certificate, see 7.1.1).
+- Temporary data only in encrypted images; temp folder in the user area.
+- Images are mounted with `-nobrowse` (not visible in the Finder, not indexed by Spotlight).
+- No network communication except to the configured destinations, no telemetry.
 
-## 8. Datenmodell (Entwurf)
+## 8. Data model (draft)
 
-Die Sammlung speichert den **Zielbaum** des DMG (`tree`). Ordner sind virtuell und existieren nur im DMG. Jeder Eintrag verweist auf seine Quelle auf dem Mac. Das entspricht 1:1 der rechten Seite des Editors.
+The collection stores the **destination tree** of the DMG (`tree`). Folders are virtual and exist only in the DMG. Each entry refers to its source on the Mac. This corresponds 1:1 to the right side of the editor.
 
 ```json
 {
   "schemaVersion": 1,
   "id": "6F1C…",
-  "name": "Passwörter & Schlüssel",
+  "name": "Passwords & Keys",
   "layout": { "rootDrop": "flat" },
   "tree": [
-    { "kind": "folder", "name": "Passwortmanager", "children": [
-      { "kind": "rule", "label": "Enpass-Export",
+    { "kind": "folder", "name": "Password Manager", "children": [
+      { "kind": "rule", "label": "Enpass Export",
         "source": { "folder": "~/Documents/Enpass Exports", "bookmark": "base64…" },
         "patterns": ["*.json", "*.csv"], "select": { "newest": 1 },
         "recursive": false, "maxAgeDays": 30 }
     ]},
-    { "kind": "folder", "name": "Schlüssel", "children": [
+    { "kind": "folder", "name": "Keys", "children": [
       { "kind": "item", "source": { "path": "~/.ssh", "bookmark": "base64…" },
         "exclude": ["known_hosts.old"] },
       { "kind": "item", "source": { "path": "~/.gnupg/pubring.kbx", "bookmark": "base64…" },
         "rename": null }
     ]},
-    { "kind": "folder", "name": "Lizenzen", "children": [] }
+    { "kind": "folder", "name": "Licenses", "children": [] }
   ],
   "action": {
     "type": "encryptedDMG",
@@ -388,106 +388,106 @@ Die Sammlung speichert den **Zielbaum** des DMG (`tree`). Ordner sind virtuell u
 }
 ```
 
-## 9. Umsetzungsplan
+## 9. Implementation plan
 
-Der verbindliche Umsetzungsplan steht in [umsetzungsplan.md](umsetzungsplan.md): Welle 0 legt die Verträge fest (Datenmodell, Schnittstellen, Projektgerüst). Danach entstehen die Arbeitspakete parallel. Getestet wird am Mac erst in Phase T, nach Freigabe und mit vollständigem Aufräumen. Ein vorgezogener Spike entfällt: Offene Punkte (z. B. `SMAppService.daemon` mit selbst signierter App) werden in beiden Varianten umgesetzt und in Phase T entschieden. Version 1.0 umfasst die Funktionen der früheren Phasen 1–5; Zertifikats-Verschlüsselung, ZIP und rsync bleiben optional für später.
+The binding implementation plan is in [implementation-plan.md](implementation-plan.md): wave 0 defines the contracts (data model, interfaces, project scaffold). After that, the work packages are built in parallel. Testing on the Mac only happens in phase T, after approval and with complete cleanup. An upfront spike is dropped: open points (e.g. `SMAppService.daemon` with a self-signed app) are implemented in both variants and decided in phase T. Version 1.0 comprises the features of the former phases 1–5; certificate encryption, ZIP and rsync remain optional for later.
 
-## 10. Risiken & offene Punkte
+## 10. Risks & open points
 
-- **Apple ändert `hdiutil`** (Teile sind seit Jahren „deprecated“ zugunsten von `diskutil image`). → Alles hinter `DiskImageService` kapseln, damit man den Unterbau tauschen kann.
-- **Ohne Apple-Signatur**: Weitergabe an andere ist umständlich (Gatekeeper), und ein Wechsel des lokalen Zertifikats setzt Festplattenvollzugriff und Schlüsselbund-Freigaben zurück. → Zertifikat sichern (am besten gleich in eine macselect-Sammlung 😉).
-- **Festplattenvollzugriff** ist für Nutzer eine Hürde → gut erklären, pro Eintrag anzeigen, was ohne ihn nicht geht.
-- **Passwort im Schlüsselbund** ist ein Kompromiss zwischen Automatik und Sicherheit; wer das nicht will, wählt „jedes Mal fragen“ (dann keine unbeaufsichtigten Läufe).
-- **Große Sammlungen** (> 20 GB): „jedes Mal ein neues DMG“ wird langsam → Modus „fortlaufendes Sparsebundle“ (12.2), Platz-Vorprüfung, Größenanzeige in der Vorschau.
-- **Privilegierter Helfer**: größtes Sicherheitsrisiko der App → minimaler Funktionsumfang, Freigabeliste, Aufruferprüfung (12.5); ob `SMAppService.daemon` mit selbst signierter App geht, klärt Test T3 (beide Wege werden umgesetzt).
-- **Gleichzeitige Läufe** (Zeitplan + Stick gleichzeitig) → Warteschlange pro Sammlung.
-- **Mac im Ruhezustand** bei Zeitplan → Nachholen statt Aufwecken (Power Nap nicht zuverlässig).
+- **Apple changes `hdiutil`** (parts have been “deprecated” for years in favor of `diskutil image`). → Wrap everything behind `DiskImageService` so the underlying implementation can be swapped.
+- **Without an Apple signature**: passing the app on to others is cumbersome (Gatekeeper), and changing the local certificate resets Full Disk Access and keychain access grants. → Back up the certificate (ideally right away in a macselect collection 😉).
+- **Full Disk Access** is a hurdle for users → explain it well, show per entry what does not work without it.
+- **Password in the keychain** is a compromise between automation and security; anyone who does not want that chooses “ask every time” (then no unattended runs).
+- **Large collections** (> 20 GB): “a new DMG every time” becomes slow → “continuous sparse bundle” mode (12.2), space pre-check, size display in the preview.
+- **Privileged helper**: the biggest security risk of the app → minimal functionality, allowlist, caller verification (12.5); whether `SMAppService.daemon` works with a self-signed app is clarified by test T3 (both routes are implemented).
+- **Concurrent runs** (schedule + drive at the same time) → queue per collection.
+- **Mac asleep** at scheduled time → catch up instead of waking (Power Nap is not reliable).
 
-## 11. Bewusst nicht im Umfang
+## 11. Deliberately out of scope
 
-- Kein Vollsystem-Backup, kein bootfähiger Klon (dafür gibt es Time Machine / CCC).
-- Keine Cloud-Anbieter-Integration im MVP (ein iCloud-/Dropbox-Ordner funktioniert aber als normales Ziel).
-- Keine eigene Kryptografie, kein eigenes Archivformat.
+- No full system backup, no bootable clone (Time Machine / CCC exist for that).
+- No cloud provider integration in the MVP (an iCloud/Dropbox folder does work as a normal destination, though).
+- No custom cryptography, no custom archive format.
 
-## 12. Entscheidungen (geklärt am 01.12.2026)
+## 12. Decisions (settled on 2026-12-01)
 
-| Frage | Entscheidung |
+| Question | Decision |
 |---|---|
-| Mehrere Macs? | **Nein.** Jede Installation ist eigenständig und lokal, mit eigenen Sammlungen und Einstellungen; keine Synchronisation. |
-| Größe pro Backup? | **Über 20 GB** möglich. |
-| Passwort? | **Ein globales Standardpasswort**, einzelne Sammlungen können ein eigenes bekommen. |
-| NAS-Protokoll? | **SMB und NFS.** |
-| Root-geschützte Dateien? | **Ja**, sollen gesichert werden können. |
+| Multiple Macs? | **No.** Each installation is standalone and local, with its own collections and settings; no synchronization. |
+| Size per backup? | **Over 20 GB** possible. |
+| Password? | **One global default password**; individual collections can get their own. |
+| NAS protocol? | **SMB and NFS.** |
+| Root-protected files? | **Yes**, it should be possible to back them up. |
 
-### 12.1 Jede Installation für sich (lokal)
-- Jede Installation von macselect ist **eigenständig und lokal**. Es gibt keine Synchronisation zwischen Macs, keinen iCloud-Speicherort und keine geteilten Einstellungen.
-- **Alles liegt lokal** unter `~/Library/Application Support/macselect/`:
-  - `Collections/` – die Sammlungen (eine JSON-Datei je Sammlung)
-  - `settings.json` – App-Einstellungen (Standardziel, Mitteilungen, Ansicht …)
-  - `history/` – Verlauf der Läufe
-  - Passwörter und NAS-Zugangsdaten im lokalen Schlüsselbund (Anmeldung), nicht im iCloud-Schlüsselbund
-- **„Sichern unter …“** bleibt möglich: Eine Sammlung lässt sich zusätzlich unter eigenem Namen an einem selbst gewählten Ort als `.macselect`-Datei speichern bzw. exportieren und wieder importieren (z. B. als Vorlage oder zur Sicherung der Konfiguration). Das ist eine bewusste Handlung, keine automatische Synchronisation.
-- Die **App-Konfiguration selbst** (Sammlungen + Einstellungen, ohne Passwörter) kann man mit einem Klick in eine macselect-Sammlung aufnehmen, damit sie im Backup enthalten ist.
-- Dateiname-Vorlage ohne Rechnernamen: `{Sammlung}_{Datum}.dmg`. Der Platzhalter `{Rechner}` bleibt optional verfügbar.
+### 12.1 Each installation on its own (local)
+- Each installation of macselect is **standalone and local**. There is no synchronization between Macs, no iCloud storage location and no shared settings.
+- **Everything is stored locally** under `~/Library/Application Support/macselect/`:
+  - `Collections/` – the collections (one JSON file per collection)
+  - `settings.json` – app settings (default destination, notifications, view …)
+  - `history/` – history of runs
+  - Passwords and NAS credentials in the local keychain (login), not in the iCloud keychain
+- **“Save As…”** remains possible: a collection can additionally be saved or exported under its own name at a self-chosen location as a `.macselect` file, and imported again (e.g. as a template or to back up the configuration). This is a deliberate action, not an automatic synchronization.
+- The **app configuration itself** (collections + settings, without passwords) can be added to a macselect collection with one click, so that it is included in the backup.
+- File name template without computer name: `{Collection}_{Date}.dmg`. The `{Computer}` placeholder remains optionally available.
 
-### 12.2 Große Sammlungen (> 20 GB)
-„Jedes Mal ein neues, komprimiertes DMG“ bleibt der Standard, wird bei dieser Größe aber langsam und braucht viel Platz (Sparse-Image + konvertiertes DMG = bis zu doppelte Größe lokal). Deshalb gibt es pro Sammlung zwei **Modi**:
+### 12.2 Large collections (> 20 GB)
+“A new, compressed DMG every time” remains the default, but at this size it becomes slow and needs a lot of space (sparse image + converted DMG = up to double the size locally). Therefore there are two **modes** per collection:
 
-| Modus | Wie | Wann sinnvoll |
+| Mode | How | When it makes sense |
 |---|---|---|
-| **Neues DMG pro Lauf** (Standard) | wie in 7.3 beschrieben | bis einige GB; Passwort-/Schlüssel-Sammlungen |
-| **Fortlaufendes verschlüsseltes Archiv** | Ein **verschlüsseltes Sparsebundle** (AES-256) liegt direkt am Ziel. Jeder Lauf hängt es ein und gleicht nur Änderungen ab (neue/geänderte Dateien kopieren, entfernte löschen). Sparsebundles bestehen aus vielen kleinen Teildateien und vertragen SMB/NFS gut, es werden nur geänderte Teile übertragen. | große Sammlungen, Dokumente, Fotos |
+| **New DMG per run** (default) | as described in 7.3 | up to a few GB; password/key collections |
+| **Continuous encrypted archive** | An **encrypted sparse bundle** (AES-256) sits directly at the destination. Each run mounts it and syncs only changes (copy new/changed files, delete removed ones). Sparse bundles consist of many small band files and work well over SMB/NFS; only changed parts are transferred. | large collections, documents, photos |
 
-Ergänzend:
-- Im fortlaufenden Modus optional **„zusätzlich alle N Wochen ein vollständiges DMG“** als unveränderlicher Stand.
-- **Platz-Vorprüfung** lokal und am Ziel vor jedem Lauf, mit klarer Meldung („Es fehlen 12 GB auf KEY-01“).
-- **Komprimierung abschaltbar** bzw. automatisch: bereits komprimierte Daten (Fotos, Videos, ZIPs) werden nicht nochmal komprimiert; Standard ist LZFSE (schnell).
-- Ist das Ziel ein schnelles lokales Laufwerk (USB-SSD), wird das DMG direkt dort als `*.partial` gebaut statt erst lokal – spart Platz und Zeit.
-- **USB-Sticks mit FAT32** (max. 4 GB pro Datei) werden bei großen Sammlungen abgelehnt, mit Hinweis „Stick als exFAT oder APFS formatieren“.
-- Fortschritt mit Restzeit-Schätzung; ein Lauf lässt sich abbrechen und hinterlässt nichts Halbes.
+In addition:
+- In continuous mode, optionally **“additionally a complete DMG every N weeks”** as an immutable snapshot.
+- **Space pre-check** locally and at the destination before every run, with a clear message (“12 GB missing on KEY-01”).
+- **Compression can be turned off** or is automatic: already compressed data (photos, videos, ZIPs) is not compressed again; the default is LZFSE (fast).
+- If the destination is a fast local drive (USB SSD), the DMG is built directly there as `*.partial` instead of locally first – saves space and time.
+- **USB drives with FAT32** (max. 4 GB per file) are rejected for large collections, with the note “Format the drive as exFAT or APFS”.
+- Progress with remaining-time estimate; a run can be cancelled and leaves nothing half-finished.
 
-### 12.3 Passwortmodell
-- **Globales Standardpasswort** in den Einstellungen (im lokalen Schlüsselbund).
-- Jede Sammlung: „Standardpasswort verwenden“ (Vorgabe) oder „eigenes Passwort“.
-- Wechsel des Standardpassworts gilt nur für **neue** DMGs. Alte Backups behalten ihr altes Passwort; die App merkt sich pro Lauf, welches Passwort (nicht dessen Wert, sondern Version/Kennung) benutzt wurde, und weist beim Wiederherstellen darauf hin. Bei fortlaufenden Sparsebundles wird das Passwort mit `hdiutil chpass` umgestellt.
+### 12.3 Password model
+- **Global default password** in the settings (in the local keychain).
+- Each collection: “Use default password” (default) or “Own password”.
+- Changing the default password applies only to **new** DMGs. Old backups keep their old password; the app records per run which password (not its value, but version/identifier) was used and points this out when restoring. For continuous sparse bundles the password is changed with `hdiutil chpass`.
 
-### 12.4 SMB und NFS
-- **SMB** (Standard): `smb://nas.local/backup` mit Benutzer/Passwort im Schlüsselbund, Einhängen über NetFS.
-- **NFS**: `nfs://nas.local/volume1/backup`, ebenfalls über NetFS als normaler Benutzer einhängbar (kein root nötig). Hinweise im Einrichtungsdialog für Synology:
-  - In der NFS-Regel der Freigabe **„Verbindungen von nicht privilegierten Ports zulassen“** aktivieren (macOS verbindet als Benutzer über Ports > 1024).
-  - **Squash/Benutzerzuordnung** passend wählen (z. B. „Alle Benutzer zu admin zuordnen“ oder UID des Mac-Benutzers), sonst fehlen Schreibrechte.
-  - NFS hat keine Benutzeranmeldung – der Schutz liegt allein in der IP-Freigabe am NAS. Da die DMGs ohnehin verschlüsselt sind, ist das vertretbar.
-- Beide werden in der Ziel-Auswahl per Bonjour gefunden (Synology meldet sich als `_smb._tcp`; NFS wird als Option zum gefundenen Gerät angeboten).
+### 12.4 SMB and NFS
+- **SMB** (default): `smb://nas.local/backup` with user/password in the keychain, mounted via NetFS.
+- **NFS**: `nfs://nas.local/volume1/backup`, also mountable via NetFS as a normal user (no root required). Notes in the setup dialog for Synology:
+  - In the share's NFS rule, enable **“Allow connections from non-privileged ports”** (macOS connects as a user via ports > 1024).
+  - Choose **squash/user mapping** appropriately (e.g. “Map all users to admin” or the UID of the Mac user), otherwise write permissions are missing.
+  - NFS has no user login – protection relies solely on the IP permission on the NAS. Since the DMGs are encrypted anyway, this is acceptable.
+- Both are discovered in the destination picker via Bonjour (Synology announces itself as `_smb._tcp`; NFS is offered as an option for the discovered device).
 
-### 12.5 Root-geschützte Dateien
-Wird jetzt Teil des Umfangs (Phase 5 statt optional). Umsetzung mit bewusst engem Sicherheitsrahmen:
-- **Privilegierter Helfer** (`macselect-helper`, LaunchDaemon) – erledigt nur eine einzige Aufgabe: **freigegebene root-Pfade lesen und in das bereits eingehängte macselect-Image kopieren.** Keine Shell, keine beliebigen Befehle.
-- **Freigabeliste**: Welche root-Pfade gelesen werden dürfen, legt man einmalig mit Admin-Passwort fest; die Liste liegt root-eigen unter `/Library/Application Support/macselect/allowlist.json`. Neue root-Einträge in einer Sammlung erfordern erneute Admin-Bestätigung.
-- **Aufruferprüfung**: Kommunikation per XPC; der Helfer akzeptiert nur Verbindungen von Programmen, die mit dem lokalen macselect-Zertifikat signiert sind (Code-Signing-Requirement). Das Ziel muss ein von macselect eingehängtes Image sein.
-- **Installation**: bevorzugt über `SMAppService.daemon` (Freigabe in *Systemeinstellungen → Allgemein → Anmeldeobjekte*). **Offener Punkt für Test T3:** ob das mit selbst signierter App zuverlässig funktioniert. Beide Wege werden umgesetzt, Fallback: einmaliges Installationsskript, das die LaunchDaemon-plist nach `/Library/LaunchDaemons` legt (mit Admin-Passwort).
-- Auch der Helfer braucht **Festplattenvollzugriff** (root ist von den macOS-Datenschutzregeln nicht ausgenommen).
-- In der UI: root-Dateien sind links in der Quelle mit 🔒 markiert; beim Hineinziehen erscheint einmalig „Für diese Datei werden Administratorrechte benötigt“.
-- Nicht unterstützt bleiben Dateien, die selbst root nicht lesen kann (SIP-geschützte Systembereiche); diese werden als „vom System geschützt“ angezeigt.
+### 12.5 Root-protected files
+Now becomes part of the scope (phase 5 instead of optional). Implementation within a deliberately narrow security framework:
+- **Privileged helper** (`macselect-helper`, LaunchDaemon) – performs only one single task: **read allowed root paths and copy them into the macselect image that is already mounted.** No shell, no arbitrary commands.
+- **Allowlist**: which root paths may be read is defined once with the admin password; the list is owned by root under `/Library/Application Support/macselect/allowlist.json`. New root entries in a collection require another admin confirmation.
+- **Caller verification**: communication via XPC; the helper only accepts connections from programs signed with the local macselect certificate (code signing requirement). The destination must be an image mounted by macselect.
+- **Installation**: preferably via `SMAppService.daemon` (approval in *System Settings → General → Login Items*). **Open point for test T3:** whether this works reliably with a self-signed app. Both routes are implemented; fallback: a one-time installation script that places the LaunchDaemon plist in `/Library/LaunchDaemons` (with admin password).
+- The helper also needs **Full Disk Access** (root is not exempt from the macOS privacy rules).
+- In the UI: root files are marked with 🔒 in the source on the left; when dragging one in, “Administrator privileges are required for this file” appears once.
+- Files that even root cannot read (SIP-protected system areas) remain unsupported; these are shown as “protected by the system”.
 
-## 13. Namensidee / Positionierung
+## 13. Name idea / positioning
 
-„macselect – Die wichtigen Dateien. Verschlüsselt. Überall hin.“
-Ein kleines Werkzeug, das Time Machine ergänzt: für Passwort-Exporte, Schlüssel, Lizenzen, Konfigurationen und alles, was man im Ernstfall *sofort* und *auf jedem Mac* wieder braucht.
+“macselect – The important files. Encrypted. Anywhere.”
+A small tool that complements Time Machine: for password exports, keys, licenses, configurations and everything you need back *immediately* and *on any Mac* in an emergency.
 
-## 14. Quellen
+## 14. Sources
 
-- Carbon Copy Cloner zu Disk-Image-Zielen: https://bombich.com/node/1300
-- Apple DTS zu `hdiutil` in sandboxed Apps: https://developer.apple.com/forums/thread/741722
-- `hdiutil`-Handbuch (u. a. `-stdinpass`, `-pubkey`, mehrfaches `-srcfolder`): https://keith.github.io/xcode-man-pages/hdiutil.1.html
-- CreateEncryptedImage (Skript-Ansatz): https://github.com/fraune/CreateEncryptedImage
-- DropDMG, verschlüsselte Images: https://c-command.com/dropdmg/help/protecting-your-files-w
-- Backup bei USB-Mount per Folder Action: https://gist.github.com/jstrobel/9756702
-- FreeFileSync-Forum, Start bei Laufwerks-Mount auf macOS: https://freefilesync.org/forum/viewtopic.php?p=50234
-- Apple Forums, LaunchDaemon & externe Laufwerke / `StartOnMount`: https://developer.apple.com/forums/thread/786316
+- Carbon Copy Cloner on disk image destinations: https://bombich.com/node/1300
+- Apple DTS on `hdiutil` in sandboxed apps: https://developer.apple.com/forums/thread/741722
+- `hdiutil` manual (including `-stdinpass`, `-pubkey`, multiple `-srcfolder`): https://keith.github.io/xcode-man-pages/hdiutil.1.html
+- CreateEncryptedImage (script approach): https://github.com/fraune/CreateEncryptedImage
+- DropDMG, encrypted images: https://c-command.com/dropdmg/help/protecting-your-files-w
+- Backup on USB mount via Folder Action: https://gist.github.com/jstrobel/9756702
+- FreeFileSync forum, start on drive mount on macOS: https://freefilesync.org/forum/viewtopic.php?p=50234
+- Apple Forums, LaunchDaemon & external drives / `StartOnMount`: https://developer.apple.com/forums/thread/786316
 - SMAppService: https://developer.apple.com/forums/thread/802443
-- Automatisierte verschlüsselte Passwortmanager-Backups (Erfahrungsbericht): https://levelup.gitconnected.com/how-i-automated-encrypted-proton-pass-backups-on-my-mac-before-i-forget-how-i-did-it-a33e70963a88
-- Arq-Review: https://www.macworld.com/article/3181431/arq-review-offers-an-archiving-alternative-to-time-machine-and-hosted-cloud-backup-services.html
+- Automated encrypted password manager backups (experience report): https://levelup.gitconnected.com/how-i-automated-encrypted-proton-pass-backups-on-my-mac-before-i-forget-how-i-did-it-a33e70963a88
+- Arq review: https://www.macworld.com/article/3181431/arq-review-offers-an-archiving-alternative-to-time-machine-and-hosted-cloud-backup-services.html
 - ChronoSync vs. CCC: https://www.sourceforge.net/software/compare/Carbon-Copy-Cloner-vs-ChronoSync
-- Forel (Hazel-Alternative): https://forel-app.github.io/
-- ForkLift 4 (Designreferenz): https://www.binarynights.com/ · Handbuch: https://binarynights.com/manual
-- App-Store-Beispiele: https://apps.apple.com/us/app/id1270635822 · https://apps.apple.com/app/clone-sync-folders-backup/id6754220372 · https://apps.apple.com/ai/app/backup/id599283805?mt=12
+- Forel (Hazel alternative): https://forel-app.github.io/
+- ForkLift 4 (design reference): https://www.binarynights.com/ · Manual: https://binarynights.com/manual
+- App Store examples: https://apps.apple.com/us/app/id1270635822 · https://apps.apple.com/app/clone-sync-folders-backup/id6754220372 · https://apps.apple.com/ai/app/backup/id599283805?mt=12

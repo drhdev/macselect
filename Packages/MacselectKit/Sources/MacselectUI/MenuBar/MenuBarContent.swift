@@ -10,7 +10,7 @@ struct MenuBarContent: View {
         }
         Divider()
         SettingsLink {
-            Text("Einstellungen …", bundle: .module)
+            Text("Settings…", bundle: .module)
         }
         .keyboardShortcut(",")
     }

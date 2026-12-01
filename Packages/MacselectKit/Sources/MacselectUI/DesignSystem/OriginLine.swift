@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Secondary line under a target entry that names where it comes from, e.g. "aus ~/Documents/Enpass".
+/// Secondary line under a target entry that names where it comes from, e.g. "from ~/Documents/Enpass".
 public struct OriginLine: View {
     private let path: String
 
@@ -11,7 +11,7 @@ public struct OriginLine: View {
 
     public var body: some View {
         Label {
-            Text("aus \(path)", bundle: .module)
+            Text("from \(path)", bundle: .module)
                 .lineLimit(1)
                 .truncationMode(.middle)
         } icon: {

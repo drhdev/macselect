@@ -1,322 +1,322 @@
 {
-  "sourceLanguage": "de",
+  "sourceLanguage": "en",
   "strings": {
-    "Abgebrochen": {
+    "Backup in progress": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cancelled"
+            "value": "Sicherung läuft"
           }
         }
       }
     },
-    "Braucht Administratorrechte": {
+    "Cancelled": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Needs administrator rights"
+            "value": "Abgebrochen"
           }
         }
       }
     },
-    "Einrichtung": {
+    "Choose a collection on the left or create a new one.": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setup"
+            "value": "Wähle links eine Sammlung oder lege eine neue an."
           }
         }
       }
     },
-    "Einstellungen": {
+    "Collections": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings"
+            "value": "Sammlungen"
           }
         }
       }
     },
-    "Einstellungen …": {
+    "Coming in a later step.": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings…"
+            "value": "Folgt in einem späteren Arbeitsschritt."
           }
         }
       }
     },
-    "Erfolgreich": {
+    "Error": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Succeeded"
+            "value": "Fehler"
           }
         }
       }
     },
-    "Fehler": {
+    "Failed": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error"
+            "value": "Fehlgeschlagen"
           }
         }
       }
     },
-    "Fehlgeschlagen": {
+    "Full Disk Access required": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed"
+            "value": "Festplattenvollzugriff nötig"
           }
         }
       }
     },
-    "Festplattenvollzugriff nötig": {
+    "History": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Full Disk Access required"
+            "value": "Verlauf"
           }
         }
       }
     },
-    "Folgt in einem späteren Arbeitsschritt.": {
+    "Image Contents": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Coming in a later step."
+            "value": "Inhalt des Images"
           }
         }
       }
     },
-    "Hinweis": {
+    "Inspector": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Note"
+            "value": "Inspektor"
           }
         }
       }
     },
-    "In Ordnung": {
+    "Needs administrator rights": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "OK"
+            "value": "Braucht Administratorrechte"
           }
         }
       }
     },
-    "Inhalt des Images": {
+    "No Collection Selected": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Image contents"
+            "value": "Keine Sammlung ausgewählt"
           }
         }
       }
     },
-    "Inspektor": {
+    "No access": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inspector"
+            "value": "Kein Zugriff"
           }
         }
       }
     },
-    "Kein Zugriff": {
+    "No matches": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "No access"
+            "value": "Keine Treffer"
           }
         }
       }
     },
-    "Keine Sammlung ausgewählt": {
+    "Not found": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "No collection selected"
+            "value": "Nicht gefunden"
           }
         }
       }
     },
-    "Keine Treffer": {
+    "Note": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "No matches"
+            "value": "Hinweis"
           }
         }
       }
     },
-    "Läuft": {
+    "OK": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Running"
+            "value": "In Ordnung"
           }
         }
       }
     },
-    "Mit Warnungen": {
+    "Protected by the system": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "With warnings"
+            "value": "Vom System geschützt"
           }
         }
       }
     },
-    "Nicht gefunden": {
+    "Restore": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not found"
+            "value": "Wiederherstellen"
           }
         }
       }
     },
-    "Quelle": {
+    "Running": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Source"
+            "value": "Läuft"
           }
         }
       }
     },
-    "Sammlungen": {
+    "Settings": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collections"
+            "value": "Einstellungen"
           }
         }
       }
     },
-    "Seit %lld Tagen unverändert": {
+    "Settings…": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unchanged for %lld days"
+            "value": "Einstellungen …"
           }
         }
       }
     },
-    "Sicherung läuft": {
+    "Setup": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Backup in progress"
+            "value": "Einrichtung"
           }
         }
       }
     },
-    "Verlauf": {
+    "Source": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "History"
+            "value": "Quelle"
           }
         }
       }
     },
-    "Vom System geschützt": {
+    "Succeeded": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Protected by the system"
+            "value": "Erfolgreich"
           }
         }
       }
     },
-    "Wann": {
+    "Unchanged for %lld days": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "When"
+            "value": "Seit %lld Tagen unverändert"
           }
         }
       }
     },
-    "Warnung": {
+    "Warning": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Warning"
+            "value": "Warnung"
           }
         }
       }
     },
-    "Wiederherstellen": {
+    "When": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restore"
+            "value": "Wann"
           }
         }
       }
     },
-    "Wohin": {
+    "Where": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Where"
+            "value": "Wohin"
           }
         }
       }
     },
-    "Wähle links eine Sammlung oder lege eine neue an.": {
+    "With warnings": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose a collection on the left or create a new one."
+            "value": "Mit Warnungen"
           }
         }
       }
     },
-    "aus %@": {
+    "from %@": {
       "localizations": {
-        "en": {
+        "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "from %@"
+            "value": "aus %@"
           }
         }
       }

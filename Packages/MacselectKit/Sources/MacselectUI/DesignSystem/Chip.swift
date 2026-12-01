@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A compact button with symbol, title and current value, e.g. the header chips "Wohin", "Wann", "Verlauf".
+/// A compact button with symbol, title and current value, e.g. the header chips "Where", "When", "History".
 public struct Chip: View {
     private let title: LocalizedStringResource
     private let value: String?
@@ -39,8 +39,8 @@ public struct Chip: View {
 
 #Preview {
     HStack {
-        Chip(LocalizedStringResource("Wohin", bundle: .macselectUI), value: "~/Backups", symbolName: "externaldrive") {}
-        Chip(LocalizedStringResource("Wann", bundle: .macselectUI), value: "täglich 20:00", symbolName: "clock") {}
+        Chip(LocalizedStringResource("Where", bundle: .macselectUI), value: "~/Backups", symbolName: "externaldrive") {}
+        Chip(LocalizedStringResource("When", bundle: .macselectUI), value: "daily 8:00 PM", symbolName: "clock") {}
     }
     .padding()
 }

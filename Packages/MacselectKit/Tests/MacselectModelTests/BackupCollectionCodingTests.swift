@@ -11,7 +11,7 @@ struct BackupCollectionCodingTests {
 
     @Test func decodesConceptExample() throws {
         let collection = try decodeExample()
-        #expect(collection.name == "Passwörter & Schlüssel")
+        #expect(collection.name == "Passwords & Keys")
         #expect(collection.tree.count == 3)
         #expect(collection.layout.rootDrop == .flat)
         #expect(collection.action.verification == .full)
@@ -22,7 +22,7 @@ struct BackupCollectionCodingTests {
             Issue.record("Expected a folder with a rule")
             return
         }
-        #expect(rule.label == "Enpass-Export")
+        #expect(rule.label == "Enpass Export")
         #expect(rule.rule.source.path == "~/Documents/Enpass Exports")
         #expect(rule.rule.selection == .newest(1))
         #expect(rule.rule.maxAgeDays == 30)

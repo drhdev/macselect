@@ -1,28 +1,28 @@
 # macselect
 
-macselect ist eine macOS-App, die ausgewählte Dateien, Ordner und Regeln als **Sammlungen** zusammenfasst und jede Sammlung auf Knopfdruck oder per Zeitplan in ein **verschlüsseltes Disk-Image (DMG)** sichert – lokal, auf einen USB-Stick oder auf ein NAS (SMB/NFS). Sie läuft lokal, ohne Apple-Signierung, ohne Cloud.
+macselect is a macOS app that groups selected files, folders and rules into **collections** and backs up each collection at the push of a button or on a schedule into an **encrypted disk image (DMG)**: locally, to a USB drive or to a NAS (SMB/NFS). It runs locally, without Apple signing, without a cloud.
 
-- Konzept: [docs/concept.md](docs/concept.md)
-- Umsetzungsplan: [docs/umsetzungsplan.md](docs/umsetzungsplan.md)
-- Projektregeln: [CLAUDE.md](CLAUDE.md)
-- Stand: [docs/arbeitsstand.md](docs/arbeitsstand.md)
+- Concept: [docs/concept.md](docs/concept.md)
+- Implementation plan: [docs/implementation-plan.md](docs/implementation-plan.md)
+- Project rules: [CLAUDE.md](CLAUDE.md)
+- Status: [docs/status.md](docs/status.md)
 
-## Voraussetzungen
+## Requirements
 
-Xcode 27 (Swift 6.4), macOS 27, Apple Silicon. Keine weiteren Abhängigkeiten.
+Xcode 27 (Swift 6.4), macOS 27, Apple silicon. No other dependencies.
 
-## Bauen und prüfen
+## Build and check
 
 ```bash
 scripts/check.sh
 ```
 
-Baut ausschließlich nach `.build/` im Projektordner. `scripts/clean.sh` entfernt diesen Ordner wieder.
+Builds only into `.build/` inside the project folder. `scripts/clean.sh` removes that folder again.
 
-## Installieren und Deinstallieren
+## Install and uninstall
 
-Folgt in Phase I (`scripts/install.sh`, `scripts/uninstall.sh`). Die vollständige Liste dessen, was `uninstall.sh` entfernt, wird hier ergänzt.
+Follows in Phase I (`scripts/install.sh`, `scripts/uninstall.sh`). The complete list of what `uninstall.sh` removes will be added here.
 
-## Lizenz
+## License
 
-GPL-3.0, siehe [LICENSE](LICENSE).
+GPL-3.0, see [LICENSE](LICENSE).

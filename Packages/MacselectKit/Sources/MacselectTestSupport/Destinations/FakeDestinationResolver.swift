@@ -47,7 +47,7 @@ public actor FakeDestinationResolver: DestinationResolving {
     public func displayName(of destination: Destination) -> String {
         switch destination.kind {
         case .localFolder(let ref): ref.displayName
-        case .removableVolume(let uuid, _, _): "Laufwerk \(uuid.prefix(4))"
+        case .removableVolume(let uuid, _, _): "Drive \(uuid.prefix(4))"
         case .networkShare(let url, _): (url.host() ?? "") + url.path()
         }
     }

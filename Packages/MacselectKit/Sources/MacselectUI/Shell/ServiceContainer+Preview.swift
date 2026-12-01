@@ -10,10 +10,10 @@ extension ServiceContainer {
     /// In-memory services with the given collections.
     nonisolated public static func preview(collections: [BackupCollection]) -> ServiceContainer {
         let fileSystem = InMemoryFileSystem()
-        let home = URL(filePath: "/Users/vorschau", directoryHint: .isDirectory)
+        let home = URL(filePath: "/Users/preview", directoryHint: .isDirectory)
         let paths = AppPaths(
-            root: URL(filePath: "/Vorschau/macselect-dev", directoryHint: .isDirectory), userHome: home,
-            temporaryRoot: URL(filePath: "/Vorschau/tmp", directoryHint: .isDirectory))
+            root: URL(filePath: "/Preview/macselect-dev", directoryHint: .isDirectory), userHome: home,
+            temporaryRoot: URL(filePath: "/Preview/tmp", directoryHint: .isDirectory))
         return ServiceContainer(
             paths: paths, clock: ManualClock(), collections: InMemoryCollectionStore(collections: collections),
             settings: InMemorySettingsStore(), history: InMemoryHistoryStore(), fileSystem: fileSystem,

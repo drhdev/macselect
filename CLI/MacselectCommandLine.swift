@@ -5,7 +5,7 @@ import MacselectModel
 @main
 enum MacselectCommandLine {
     static func main() {
-        let usage = "macselect – Befehle folgen (Arbeitspaket C2).\n"
+        let usage = "macselect – commands follow in work package C2.\n"
         FileHandle.standardError.write(Data(usage.utf8))
         exit(64)  // EX_USAGE
     }

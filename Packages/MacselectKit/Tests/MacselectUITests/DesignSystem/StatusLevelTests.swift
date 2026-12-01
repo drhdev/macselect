@@ -18,18 +18,18 @@ struct StatusLevelTests {
         #expect(EntryStatus.needsRoot.level == .info)
     }
 
-    @Test func labelsHaveGermanText() {
+    @Test func labelsHaveEnglishSourceText() {
         var label = EntryStatus.missing.label
-        label.locale = Locale(identifier: "de")
-        #expect(String(localized: label) == "Nicht gefunden")
+        label.locale = Locale(identifier: "en")
+        #expect(String(localized: label) == "Not found")
     }
 }
 
-@Suite("Lokalisierung UI")
+@Suite("UI localization")
 struct UILocalizationTests {
-    @Test func englishTranslationIsUsed() {
+    @Test func germanTranslationIsUsed() {
         var resource = EntryStatus.stale(days: 40).label
-        resource.locale = Locale(identifier: "en")
-        #expect(String(localized: resource) == "Unchanged for 40 days")
+        resource.locale = Locale(identifier: "de")
+        #expect(String(localized: resource) == "Seit 40 Tagen unverändert")
     }
 }

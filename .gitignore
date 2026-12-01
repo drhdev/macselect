@@ -5,7 +5,7 @@ DerivedData/
 xcuserdata/
 .swiftpm/
 
-# Worktrees der Arbeitspakete
+# Work package worktrees
 .worktrees/
 
 # Tests (Ledger, Testordner)

@@ -219,7 +219,7 @@
 				};
 			};
 			buildConfigurationList = 75C562121A4C6FD5AB3BB6C9 /* Build configuration list for PBXProject "macselect" */;
-			developmentRegion = de;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				de,
@@ -393,13 +393,13 @@
 				INFOPLIST_FILE = "Config/App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "macselect Dev";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSDesktopFolderUsageDescription = "macselect liest Dateien vom Schreibtisch, die du einer Sammlung hinzufügst, um sie zu sichern.";
-				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "macselect liest Dateien aus „Dokumente“, die du einer Sammlung hinzufügst, um sie zu sichern.";
-				INFOPLIST_KEY_NSDownloadsFolderUsageDescription = "macselect liest Dateien aus „Downloads“, die du einer Sammlung hinzufügst, um sie zu sichern.";
+				INFOPLIST_KEY_NSDesktopFolderUsageDescription = "macselect reads files on your Desktop that you add to a collection, to back them up.";
+				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "macselect reads files in Documents that you add to a collection, to back them up.";
+				INFOPLIST_KEY_NSDownloadsFolderUsageDescription = "macselect reads files in Downloads that you add to a collection, to back them up.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "GPL-3.0";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "macselect sucht im lokalen Netzwerk nach NAS-Freigaben, auf denen du Sicherungen ablegen kannst.";
-				INFOPLIST_KEY_NSNetworkVolumesUsageDescription = "macselect schreibt Sicherungen auf die Netzwerkfreigabe, die du als Ziel gewählt hast.";
-				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "macselect schreibt Sicherungen auf das Laufwerk, das du als Ziel gewählt hast.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "macselect looks for NAS shares on your local network where you can store backups.";
+				INFOPLIST_KEY_NSNetworkVolumesUsageDescription = "macselect writes backups to the network share you chose as a destination.";
+				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "macselect writes backups to the drive you chose as a destination.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -423,13 +423,13 @@
 				INFOPLIST_FILE = "Config/App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = macselect;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSDesktopFolderUsageDescription = "macselect liest Dateien vom Schreibtisch, die du einer Sammlung hinzufügst, um sie zu sichern.";
-				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "macselect liest Dateien aus „Dokumente“, die du einer Sammlung hinzufügst, um sie zu sichern.";
-				INFOPLIST_KEY_NSDownloadsFolderUsageDescription = "macselect liest Dateien aus „Downloads“, die du einer Sammlung hinzufügst, um sie zu sichern.";
+				INFOPLIST_KEY_NSDesktopFolderUsageDescription = "macselect reads files on your Desktop that you add to a collection, to back them up.";
+				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "macselect reads files in Documents that you add to a collection, to back them up.";
+				INFOPLIST_KEY_NSDownloadsFolderUsageDescription = "macselect reads files in Downloads that you add to a collection, to back them up.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "GPL-3.0";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "macselect sucht im lokalen Netzwerk nach NAS-Freigaben, auf denen du Sicherungen ablegen kannst.";
-				INFOPLIST_KEY_NSNetworkVolumesUsageDescription = "macselect schreibt Sicherungen auf die Netzwerkfreigabe, die du als Ziel gewählt hast.";
-				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "macselect schreibt Sicherungen auf das Laufwerk, das du als Ziel gewählt hast.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "macselect looks for NAS shares on your local network where you can store backups.";
+				INFOPLIST_KEY_NSNetworkVolumesUsageDescription = "macselect writes backups to the network share you chose as a destination.";
+				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "macselect writes backups to the drive you chose as a destination.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

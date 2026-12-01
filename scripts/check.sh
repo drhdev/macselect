@@ -14,22 +14,22 @@ touch "$BUILD/.metadata_never_index"
 
 step() { print -P "%B==> $1%b" }
 
-step "Formatierung prüfen (swift format lint)"
+step "Check formatting (swift format lint)"
 lint_paths=()
 for dir in "$PACKAGE/Sources" "$PACKAGE/Tests" "$PACKAGE/Package.swift" "$ROOT/App" "$ROOT/CLI" "$ROOT/Helper"; do
     [[ -e "$dir" ]] && lint_paths+=("$dir")
 done
 xcrun swift-format lint --strict --recursive --configuration "$ROOT/.swift-format" "${lint_paths[@]}"
 
-step "Paket bauen (swift build)"
+step "Build package (swift build)"
 swift build --package-path "$PACKAGE" --scratch-path "$BUILD/swiftpm"
 
-step "Stufe-1-Tests (swift test)"
+step "Stage 1 tests (swift test)"
 swift test --package-path "$PACKAGE" --scratch-path "$BUILD/swiftpm"
 
 if [[ -d "$ROOT/macselect.xcodeproj" ]]; then
     for scheme in macselect macselect-cli macselect-helper; do
-        step "Xcode-Build: $scheme"
+        step "Xcode build: $scheme"
         xcodebuild build \
             -project "$ROOT/macselect.xcodeproj" \
             -scheme "$scheme" \
@@ -40,7 +40,7 @@ if [[ -d "$ROOT/macselect.xcodeproj" ]]; then
             -quiet
     done
 else
-    step "Xcode-Projekt fehlt noch, Xcode-Build übersprungen"
+    step "No Xcode project yet, Xcode build skipped"
 fi
 
-step "Alles grün"
+step "All green"

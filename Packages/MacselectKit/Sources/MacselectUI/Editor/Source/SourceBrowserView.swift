@@ -5,12 +5,12 @@ struct SourceBrowserView: View {
     var body: some View {
         ContentUnavailableView {
             Label {
-                Text("Quelle", bundle: .module)
+                Text("Source", bundle: .module)
             } icon: {
                 Image(systemName: "folder")
             }
         } description: {
-            Text("Folgt in einem späteren Arbeitsschritt.", bundle: .module)
+            Text("Coming in a later step.", bundle: .module)
         }
     }
 }

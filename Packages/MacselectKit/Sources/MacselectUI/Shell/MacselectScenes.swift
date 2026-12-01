@@ -17,13 +17,13 @@ public struct MacselectScenes: Scene {
         }
         .commands { MacselectCommands() }
 
-        Window(Text("Wiederherstellen", bundle: .module), id: WindowID.restore) {
+        Window(Text("Restore", bundle: .module), id: WindowID.restore) {
             RestoreView()
                 .environment(appModel)
                 .environment(\.services, appModel.services)
         }
 
-        Window(Text("Verlauf", bundle: .module), id: WindowID.history) {
+        Window(Text("History", bundle: .module), id: WindowID.history) {
             HistoryView()
                 .environment(appModel)
                 .environment(\.services, appModel.services)
