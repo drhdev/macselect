@@ -115,6 +115,34 @@ final class OnboardingModel {
                 suggestion: suggestion))
     }
 
+    /// Apps whose settings file exists on this Mac, for the "App Settings" card.
+    var availableAppPreferences: [AppPreferenceCandidate] {
+        AppPreferenceCandidate.all.filter { existingSuggestionPaths.contains($0.path) }
+    }
+
+    /// The settings files of the "App Settings" card that are added, empty when the card is not added.
+    var selectedAppPreferencePaths: Set<String> {
+        guard let entry = entries.first(where: { $0.suggestion == .appPreferences }) else { return [] }
+        return Set(
+            TargetTreeLookup.allNodes(in: entry.nodes).compactMap { node in
+                if case .item(let item) = node { return item.source.path }
+                return nil
+            })
+    }
+
+    /// Adds the settings files of the chosen apps as the "App Settings" card, replacing an earlier choice.
+    /// An empty choice removes the card.
+    func setAppPreferences(_ paths: Set<String>) {
+        entries.removeAll { $0.suggestion == .appPreferences }
+        let suggestion = OnboardingSuggestion.appPreferences
+        let nodes = suggestion.nodes(existingPaths: existingSuggestionPaths, selectedPaths: paths)
+        guard !nodes.isEmpty else { return }
+        entries.append(
+            Entry(
+                title: String(localized: suggestion.title), symbolName: suggestion.symbolName, nodes: nodes,
+                suggestion: suggestion))
+    }
+
     /// Adds dropped files and folders as fixed items with a bookmark, skipping ones already added.
     func add(_ urls: [URL]) async {
         let home = services.paths.userHome

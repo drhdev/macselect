@@ -24,7 +24,7 @@ final class RestoreModel {
     private var services: ServiceContainer { appModel.services }
 
     private(set) var imageURL: URL?
-    /// Entered when the image does not use the stored default password.
+    /// Entered when none of the stored passwords opens the image.
     var password = ""
     private(set) var opened: OpenedImage?
     private(set) var isWorking = false
@@ -57,15 +57,14 @@ final class RestoreModel {
         error = nil
     }
 
-    /// Attaches the chosen image read-only via the port and reads its manifest. Without an entered
-    /// password the current default password from the keychain is tried.
+    /// Attaches the chosen image read-only via the port and reads its manifest. Tries the entered password
+    /// first, then the stored ones (see `attachWithPasswordCandidates(_:)`).
     func open() async {
         guard let imageURL, opened == nil else { return }
         isWorking = true
         defer { isWorking = false }
         do throws(MacselectError) {
-            let secret = try await passwordForOpening()
-            let mounted = try await services.diskImages.attach(imageURL, password: secret)
+            let mounted = try await attachWithPasswordCandidates(imageURL)
             password = ""
             do throws(MacselectError) {
                 let manifestURL = ManifestReader.manifestURL(in: mounted.mountPoint)
@@ -96,15 +95,6 @@ final class RestoreModel {
         } catch {
             try? await services.diskImages.detach(opened.mounted, force: true)
         }
-    }
-
-    private func passwordForOpening() async throws(MacselectError) -> SecretData {
-        if !password.isEmpty { return SecretData(password) }
-        let version = appModel.settings.defaultPasswordVersion
-        guard version > 0,
-            let stored = try await services.secrets.secret(for: .imagePassword(.default, version: version))
-        else { throw .passwordMissing }
-        return stored
     }
 
     // MARK: Search

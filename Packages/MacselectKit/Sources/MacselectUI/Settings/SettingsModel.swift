@@ -32,6 +32,9 @@ final class SettingsModel {
     /// Set after the default password was saved, for a short confirmation.
     private(set) var passwordSaved = false
 
+    /// The outcome of the last "Include macselect's Configuration…", shown once in the General tab.
+    var configurationInclusion: ConfigurationInclusionResult?
+
     var error: MacselectError?
 
     init(appModel: AppModel) {
@@ -181,7 +184,7 @@ final class SettingsModel {
 
     // MARK: Saving
 
-    private func save(_ updated: AppSettings) async {
+    func save(_ updated: AppSettings) async {
         do {
             try await services.settings.save(updated)
             appModel.settings = updated

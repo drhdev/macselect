@@ -2,7 +2,7 @@ import MacselectModel
 import MacselectPorts
 import SwiftUI
 
-/// Login item and notifications.
+/// Login item, notifications, the default freshness warning and including macselect's configuration.
 struct GeneralSettingsTab: View {
     @Bindable var model: SettingsModel
     @Environment(\.openURL) private var openURL
@@ -47,6 +47,8 @@ struct GeneralSettingsTab: View {
             } header: {
                 Text("Notify Me When", bundle: .module)
             }
+            FreshnessSettingsSection(model: model)
+            ConfigurationInclusionSection(model: model)
         }
         .formStyle(.grouped)
     }
@@ -81,6 +83,6 @@ struct GeneralSettingsTab: View {
 
 #Preview {
     GeneralSettingsTab(model: SettingsModel(appModel: .preview))
-        .frame(width: 520, height: 360)
+        .frame(width: 520, height: 600)
         .environment(\.services, .preview)
 }
