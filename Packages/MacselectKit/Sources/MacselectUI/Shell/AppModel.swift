@@ -1,0 +1,62 @@
+import Foundation
+import MacselectModel
+import MacselectPorts
+import Observation
+
+/// App-wide state: collections, selection, run states, settings and the error to present.
+/// Behavior beyond loading is added by the frame and run packages in their own extensions.
+@Observable
+public final class AppModel {
+    @ObservationIgnored public let services: ServiceContainer
+
+    public var collections: [BackupCollection] = []
+    public var selectedCollectionID: CollectionID?
+    public private(set) var runStates: [CollectionID: RunState] = [:]
+    public var settings = AppSettings()
+    /// Collection files that could not be read on the last load.
+    public var loadFailures: [MacselectError] = []
+    /// The error currently shown to the user.
+    public var presentedError: MacselectError?
+    public private(set) var isLoaded = false
+
+    public init(services: ServiceContainer) {
+        self.services = services
+    }
+
+    public var selectedCollection: BackupCollection? {
+        guard let selectedCollectionID else { return nil }
+        return collections.first { $0.id == selectedCollectionID }
+    }
+
+    /// Returns the run state for a collection; idle if unknown.
+    public func runState(for id: CollectionID) -> RunState {
+        runStates[id] ?? RunState(collectionID: id)
+    }
+
+    /// Loads settings and collections from the stores.
+    public func load() async {
+        do {
+            settings = try await services.settings.load()
+        } catch {
+            presentedError = error
+        }
+        let result = await services.collections.loadAll()
+        replaceCollections(result.collections)
+        loadFailures = result.failures
+        if selectedCollectionID == nil { selectedCollectionID = collections.first?.id }
+        isLoaded = true
+    }
+
+    /// Replaces the collection list and keeps run states in sync with it.
+    public func replaceCollections(_ newCollections: [BackupCollection]) {
+        collections = newCollections
+        let ids = Set(newCollections.map(\.id))
+        runStates = runStates.filter { ids.contains($0.key) }
+        for id in ids where runStates[id] == nil {
+            runStates[id] = RunState(collectionID: id)
+        }
+        if let selectedCollectionID, !ids.contains(selectedCollectionID) {
+            self.selectedCollectionID = newCollections.first?.id
+        }
+    }
+}

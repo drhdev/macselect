@@ -12,7 +12,7 @@ Pflege nur durch den Koordinator. Status: offen · in Arbeit · fertig · zusamm
 | W0.4 | Datenmodell | fertig | 18 Stufe-1-Tests grün |
 | W0.5 | Ports | fertig | 22 Ports + 9 Fassaden, Helfer-XPC-Vertrag, `SystemWallClock` |
 | W0.6 | Testhilfen | fertig | Fakes für alle Ports, Fassaden-Stubs, `SampleCollections`, 48 Tests grün |
-| W0.7 | UI-Gerüst | offen | |
+| W0.7 | UI-Gerüst | fertig | `ServiceContainer`, `AppModel`, `RunState`, `EditorModel`, Hauptfenster und Szenen, DesignSystem, Platzhalter an allen Andockpunkten, Kataloge DE/EN, 56 Tests grün |
 | W0.8 | Architektur-Dokument, Gate G0 | offen | |
 
 ## Welle 1 und 2
