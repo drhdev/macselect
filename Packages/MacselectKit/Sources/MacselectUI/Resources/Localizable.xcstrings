@@ -121,6 +121,16 @@
         }
       }
     },
+    "A new image each time": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedes Mal ein neues Image"
+          }
+        }
+      }
+    },
     "Accept": {
       "localizations": {
         "de": {
@@ -261,6 +271,26 @@
         }
       }
     },
+    "After each backup, the image and every file in it are checked.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach jeder Sicherung werden das Image und jede Datei darin geprüft."
+          }
+        }
+      }
+    },
+    "After each backup, the image is checked.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach jeder Sicherung wird das Image geprüft."
+          }
+        }
+      }
+    },
     "All": {
       "localizations": {
         "de": {
@@ -291,12 +321,32 @@
         }
       }
     },
+    "Also write a complete image": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzlich ein vollständiges Image schreiben"
+          }
+        }
+      }
+    },
     "Always back up only the newest file of this kind?": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Immer nur die neueste Datei dieser Art sichern?"
+          }
+        }
+      }
+    },
+    "Always compress": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Immer komprimieren"
           }
         }
       }
@@ -397,6 +447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Beim Anmelden"
+          }
+        }
+      }
+    },
+    "Automatic": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisch"
           }
         }
       }
@@ -601,6 +661,16 @@
         }
       }
     },
+    "Change Compression": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komprimierung ändern"
+          }
+        }
+      }
+    },
     "Change Default Password": {
       "localizations": {
         "de": {
@@ -631,6 +701,36 @@
         }
       }
     },
+    "Change File Name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateiname ändern"
+          }
+        }
+      }
+    },
+    "Change Full Image Interval": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abstand für vollständige Images ändern"
+          }
+        }
+      }
+    },
+    "Change Image Type": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image-Typ ändern"
+          }
+        }
+      }
+    },
     "Change Password Choice": {
       "localizations": {
         "de": {
@@ -651,12 +751,52 @@
         }
       }
     },
+    "Change Top-Level Placement": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ablage auf oberster Ebene ändern"
+          }
+        }
+      }
+    },
+    "Change Verification": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfung ändern"
+          }
+        }
+      }
+    },
+    "Changes are saved right away.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderungen werden sofort gesichert."
+          }
+        }
+      }
+    },
     "Check Again": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Erneut prüfen"
+          }
+        }
+      }
+    },
+    "Check after backing up": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach dem Sichern prüfen"
           }
         }
       }
@@ -801,6 +941,16 @@
         }
       }
     },
+    "Collection Name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name der Sammlung"
+          }
+        }
+      }
+    },
     "Collection name": {
       "localizations": {
         "de": {
@@ -857,6 +1007,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Befehlszeile"
+          }
+        }
+      }
+    },
+    "Complete image interval in weeks": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abstand für vollständige Images in Wochen"
+          }
+        }
+      }
+    },
+    "Compression": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komprimierung"
+          }
+        }
+      }
+    },
+    "Compression and Check": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komprimierung und Prüfung"
+          }
+        }
+      }
+    },
+    "Computer Name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computername"
           }
         }
       }
@@ -937,6 +1127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inhalt von %@"
+          }
+        }
+      }
+    },
+    "Contents of the Image": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inhalt des Images"
           }
         }
       }
@@ -1077,6 +1277,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Täglich um %@"
+          }
+        }
+      }
+    },
+    "Date (2026-11-30)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datum (2026-11-30)"
           }
         }
       }
@@ -1241,6 +1451,26 @@
         }
       }
     },
+    "Don’t check": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht prüfen"
+          }
+        }
+      }
+    },
+    "Don’t compress": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht komprimieren"
+          }
+        }
+      }
+    },
     "Dotfiles": {
       "localizations": {
         "de": {
@@ -1327,6 +1557,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dauer"
+          }
+        }
+      }
+    },
+    "Each backup is a separate, compressed image. Best for up to a few GB, such as passwords and keys.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Sicherung ist ein eigenes, komprimiertes Image. Am besten für bis zu einige GB, etwa Passwörter und Schlüssel."
           }
         }
       }
@@ -1441,6 +1681,56 @@
         }
       }
     },
+    "Every %lld weeks": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Every week"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Every %lld weeks"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Jede Woche"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Alle %lld Wochen"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Example: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beispiel: %@"
+          }
+        }
+      }
+    },
     "Exclude": {
       "localizations": {
         "de": {
@@ -1521,12 +1811,62 @@
         }
       }
     },
+    "File Name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateiname"
+          }
+        }
+      }
+    },
+    "File name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateiname"
+          }
+        }
+      }
+    },
     "Files": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Dateien"
+          }
+        }
+      }
+    },
+    "Files that are already compressed, such as photos and videos, are not compressed again. After each backup, the image and every file in it are checked.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereits komprimierte Dateien wie Fotos und Videos werden nicht erneut komprimiert. Nach jeder Sicherung werden das Image und jede Datei darin geprüft."
+          }
+        }
+      }
+    },
+    "Files that are already compressed, such as photos and videos, are not compressed again. After each backup, the image is checked.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereits komprimierte Dateien wie Fotos und Videos werden nicht erneut komprimiert. Nach jeder Sicherung wird das Image geprüft."
+          }
+        }
+      }
+    },
+    "Files that are already compressed, such as photos and videos, are not compressed again. Without a check, damaged backups may go unnoticed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereits komprimierte Dateien wie Fotos und Videos werden nicht erneut komprimiert. Ohne Prüfung bleiben beschädigte Sicherungen eventuell unbemerkt."
           }
         }
       }
@@ -1557,6 +1897,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ordner"
+          }
+        }
+      }
+    },
+    "Folder on the drive": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner auf dem Laufwerk"
           }
         }
       }
@@ -1617,6 +1967,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Festplattenvollzugriff nötig"
+          }
+        }
+      }
+    },
+    "Full check (recommended)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollständig prüfen (empfohlen)"
           }
         }
       }
@@ -1761,6 +2121,16 @@
         }
       }
     },
+    "Image": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image"
+          }
+        }
+      }
+    },
     "Image Contents": {
       "localizations": {
         "de": {
@@ -1777,6 +2147,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Image-Wurzel"
+          }
+        }
+      }
+    },
+    "Image type": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image-Typ"
+          }
+        }
+      }
+    },
+    "Image type, file name, compression and check": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image-Typ, Dateiname, Komprimierung und Prüfung"
           }
         }
       }
@@ -1821,6 +2211,16 @@
         }
       }
     },
+    "Insert Placeholder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platzhalter einfügen"
+          }
+        }
+      }
+    },
     "Inspector": {
       "localizations": {
         "de": {
@@ -1857,6 +2257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Es verschlüsselt jedes Backup. macselect bewahrt es in deinem Schlüsselbund auf."
+          }
+        }
+      }
+    },
+    "Items dropped onto the top level": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf die oberste Ebene gezogene Objekte"
           }
         }
       }
@@ -2101,6 +2511,16 @@
         }
       }
     },
+    "My Mac": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mein Mac"
+          }
+        }
+      }
+    },
     "NAS reachable": {
       "localizations": {
         "de": {
@@ -2137,6 +2557,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Name enthält oder Muster, z. B. *.json"
+          }
+        }
+      }
+    },
+    "Name only": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur der Name"
           }
         }
       }
@@ -2591,6 +3021,26 @@
         }
       }
     },
+    "One continuous archive": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein fortlaufendes Archiv"
+          }
+        }
+      }
+    },
+    "One encrypted archive stays at the destination and only changes are copied. Best for large collections such as documents or photos.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein verschlüsseltes Archiv bleibt am Ziel und nur Änderungen werden kopiert. Am besten für große Sammlungen wie Dokumente oder Fotos."
+          }
+        }
+      }
+    },
     "Only Newest": {
       "localizations": {
         "de": {
@@ -2727,6 +3177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öffnet diesen Ordner"
+          }
+        }
+      }
+    },
+    "Options…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optionen…"
           }
         }
       }
@@ -2941,6 +3401,16 @@
         }
       }
     },
+    "Quick check": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schnell prüfen"
+          }
+        }
+      }
+    },
     "Quit macselect": {
       "localizations": {
         "de": {
@@ -2987,6 +3457,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Letzte Sicherungen"
+          }
+        }
+      }
+    },
+    "Recreate the original path": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ursprünglichen Pfad nachbilden"
           }
         }
       }
@@ -3367,6 +3847,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mehrere Werte durch Kommas trennen."
+          }
+        }
+      }
+    },
+    "Sequence Number": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laufende Nummer"
           }
         }
       }
@@ -3851,6 +4341,26 @@
         }
       }
     },
+    "Time (20-00)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uhrzeit (20-00)"
+          }
+        }
+      }
+    },
+    "Top level of the drive": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oberste Ebene des Laufwerks"
+          }
+        }
+      }
+    },
     "Turn Filter into Rule →": {
       "localizations": {
         "de": {
@@ -3901,12 +4411,42 @@
         }
       }
     },
+    "Use Default": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard verwenden"
+          }
+        }
+      }
+    },
+    "Use folder names without “.” or “..”.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordnernamen ohne „.“ oder „..“ verwenden."
+          }
+        }
+      }
+    },
     "Use the Folder Shown on the Left": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Links angezeigten Ordner verwenden"
+          }
+        }
+      }
+    },
+    "Used for the complete images. The continuous archive is always named after the collection.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gilt für die vollständigen Images. Das fortlaufende Archiv heißt immer wie die Sammlung."
           }
         }
       }
@@ -4117,6 +4657,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mit Warnungen"
+          }
+        }
+      }
+    },
+    "Without a check, damaged backups may go unnoticed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Prüfung bleiben beschädigte Sicherungen eventuell unbemerkt."
           }
         }
       }
@@ -4407,6 +4957,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "„%1$@“ trifft derzeit auf %2$lld Dateien zu."
+          }
+        }
+      }
+    },
+    "“~/.ssh” lands in the image as “%@”, so you can see where it belongs. Items in your own folders are not affected.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„~/.ssh“ landet im Image als „%@“, so sieht man, wohin es gehört. Objekte in eigenen Ordnern sind nicht betroffen."
+          }
+        }
+      }
+    },
+    "“~/.ssh” lands in the image as “.ssh”. Items in your own folders are not affected.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„~/.ssh“ landet im Image als „.ssh“. Objekte in eigenen Ordnern sind nicht betroffen."
           }
         }
       }
