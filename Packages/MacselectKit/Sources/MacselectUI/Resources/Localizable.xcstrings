@@ -261,12 +261,62 @@
         }
       }
     },
+    "Added %lld items to “%@”.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Added %lld item to “%@”."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Added %lld items to “%@”."
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Eintrag zu „%@“ hinzugefügt."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Einträge zu „%@“ hinzugefügt."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Adds a rule that picks these files anew on every backup": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Fügt eine Regel hinzu, die diese Dateien bei jeder Sicherung neu auswählt"
+          }
+        }
+      }
+    },
+    "Adds your collections and settings to a collection. Passwords stay in the keychain and are never included.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügt deine Sammlungen und Einstellungen einer Sammlung hinzu. Passwörter bleiben im Schlüsselbund und werden nie mitgesichert."
           }
         }
       }
@@ -367,6 +417,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ein beliebiger Ordner auf diesem Mac"
+          }
+        }
+      }
+    },
+    "App Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Einstellungen"
           }
         }
       }
@@ -537,6 +597,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sichere"
+          }
+        }
+      }
+    },
+    "Back up macselect itself": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect selbst sichern"
           }
         }
       }
@@ -931,6 +1001,16 @@
         }
       }
     },
+    "Choose the collection that backs up macselect's configuration.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle die Sammlung, die die Konfiguration von macselect sichert."
+          }
+        }
+      }
+    },
     "Choose the new location of “%@” on the left.": {
       "localizations": {
         "de": {
@@ -1097,6 +1177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Befehlszeile"
+          }
+        }
+      }
+    },
+    "Commands you typed in zsh and bash": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Befehle, die du in zsh und bash eingegeben hast"
           }
         }
       }
@@ -1701,6 +1791,16 @@
         }
       }
     },
+    "Empty: try the stored passwords": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer: gespeicherte Passwörter versuchen"
+          }
+        }
+      }
+    },
     "Empty: use the default password": {
       "localizations": {
         "de": {
@@ -2051,6 +2151,16 @@
         }
       }
     },
+    "Freshness Warning": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualitätswarnung"
+          }
+        }
+      }
+    },
     "Full Disk Access": {
       "localizations": {
         "de": {
@@ -2127,6 +2237,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erzeugtes Passwort"
+          }
+        }
+      }
+    },
+    "GnuPG Keys": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GnuPG-Schlüssel"
           }
         }
       }
@@ -2361,6 +2481,26 @@
         }
       }
     },
+    "Include macselect's Configuration": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect-Konfiguration einschließen"
+          }
+        }
+      }
+    },
+    "Include macselect's Configuration…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect-Konfiguration einschließen …"
+          }
+        }
+      }
+    },
     "Include subfolders": {
       "localizations": {
         "de": {
@@ -2507,6 +2647,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Library"
+          }
+        }
+      }
+    },
+    "License Files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lizenzdateien"
           }
         }
       }
@@ -4141,6 +4291,16 @@
         }
       }
     },
+    "Settings files of apps you choose": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungsdateien ausgewählter Apps"
+          }
+        }
+      }
+    },
     "Settings…": {
       "localizations": {
         "de": {
@@ -4167,6 +4327,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Freigabe"
+          }
+        }
+      }
+    },
+    "Shell History": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shell-Verlauf"
           }
         }
       }
@@ -4317,6 +4487,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Informationen ein- oder ausblenden"
+          }
+        }
+      }
+    },
+    "Shows a warning when the newest file of a rule is older than this. Rules with their own maximum age keep it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt eine Warnung, wenn die neueste Datei einer Regel älter ist. Regeln mit eigenem Höchstalter behalten es."
           }
         }
       }
@@ -4701,6 +4881,16 @@
         }
       }
     },
+    "Tunnelblick, OpenVPN and Viscosity profiles": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile von Tunnelblick, OpenVPN und Viscosity"
+          }
+        }
+      }
+    },
     "Turn Filter into Rule →": {
       "localizations": {
         "de": {
@@ -4801,6 +4991,16 @@
         }
       }
     },
+    "VPN Profiles": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VPN-Profile"
+          }
+        }
+      }
+    },
     "Verifying…": {
       "localizations": {
         "de": {
@@ -4847,6 +5047,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wartet auf deine Freigabe in Systemeinstellungen → Allgemein → Anmeldeobjekte."
+          }
+        }
+      }
+    },
+    "Warn about outdated files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vor veralteten Dateien warnen"
           }
         }
       }
@@ -4981,6 +5191,16 @@
         }
       }
     },
+    "Which apps' settings should be backed up?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welche App-Einstellungen sollen gesichert werden?"
+          }
+        }
+      }
+    },
     "Which files": {
       "localizations": {
         "de": {
@@ -5057,6 +5277,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mit „Jetzt sichern“ kannst du jederzeit sichern."
+          }
+        }
+      }
+    },
+    "Your folder of software licenses": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Ordner mit Softwarelizenzen"
+          }
+        }
+      }
+    },
+    "Your keyring and trust settings in ~/.gnupg": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Schlüsselbund und deine Vertrauenseinstellungen in ~/.gnupg"
           }
         }
       }
@@ -5211,6 +5451,16 @@
         }
       }
     },
+    "macselect Configuration": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect-Konfiguration"
+          }
+        }
+      }
+    },
     "macselect backs up your most important files into an encrypted disk image – on a drive, a folder or your NAS.": {
       "localizations": {
         "de": {
@@ -5227,6 +5477,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "macselect hat Festplattenvollzugriff."
+          }
+        }
+      }
+    },
+    "macselect tries every stored version of the default password and, when the file name belongs to one of your collections, that collection's own passwords.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macselect versucht jede gespeicherte Version des Standardpassworts und, wenn der Dateiname zu einer deiner Sammlungen gehört, auch deren eigene Passwörter."
+          }
+        }
+      }
+    },
+    "macselect's Configuration": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konfiguration von macselect"
+          }
+        }
+      }
+    },
+    "macselect's configuration was not found on this Mac.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Konfiguration von macselect wurde auf diesem Mac nicht gefunden."
           }
         }
       }
@@ -5315,6 +5595,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "deren Name"
+          }
+        }
+      }
+    },
+    "“%@” already includes the configuration.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ enthält die Konfiguration bereits."
           }
         }
       }
