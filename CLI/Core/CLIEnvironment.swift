@@ -39,8 +39,15 @@ nonisolated protocol CLIPasswordReading: Sendable {
 actor CLIRunInterruption {
     private var active: (runner: any RunExecuting, collection: CollectionID)?
     private(set) var wasInterrupted = false
+    /// Set once a `run` command starts; from then on Ctrl-C cancels the run instead of ending the tool.
+    private var isRunCommand = false
 
     init() {}
+
+    /// Called when the `run` command starts, before the run is submitted.
+    func prepareForRun() {
+        isRunCommand = true
+    }
 
     func begin(_ collection: CollectionID, runner: any RunExecuting) {
         active = (runner, collection)
@@ -52,10 +59,14 @@ actor CLIRunInterruption {
     }
 
     /// Called from the signal handler.
-    func interrupt() async {
+    /// - Returns: `true` when the tool may end right away (no `run` command, so nothing to clean up).
+    @discardableResult
+    func interrupt() async -> Bool {
         wasInterrupted = true
-        guard let active else { return }
+        guard isRunCommand else { return true }
+        guard let active else { return false }
         await active.runner.cancel(active.collection)
+        return false
     }
 }
 

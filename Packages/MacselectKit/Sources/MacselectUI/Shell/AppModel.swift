@@ -20,6 +20,14 @@ public final class AppModel {
     /// The main window's editor while the window is open, so files added from outside (Services menu, drop on
     /// the menu bar icon) also reach its working copy and its undo stack.
     @ObservationIgnored public weak var openEditor: EditorModel?
+    /// Opens (or brings forward) the main window; set by the always-present menu bar label, so code outside
+    /// SwiftUI, such as a click on a notification, can open the window when none is shown.
+    @ObservationIgnored public private(set) var openMainWindow: (() -> Void)?
+
+    /// Remembers how to open the main window (see `openMainWindow`).
+    func setMainWindowOpener(_ opener: @escaping () -> Void) {
+        openMainWindow = opener
+    }
     public private(set) var isLoaded = false
 
     public init(services: ServiceContainer) {

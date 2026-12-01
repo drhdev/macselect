@@ -231,6 +231,22 @@ struct CommandLineRunnerTests {
         #expect(executor.receivedRequests.count == 1)
     }
 
+    @Test func passwordStdinWithoutAPasswordIsAUsageError() async {
+        let executor = StubRunExecutor()
+        let (runner, output, passwords) = makeRunner(executor: executor)
+        #expect(await runner.execute(arguments: ["run", "Enpass", "--password-stdin"]) == .usage)
+        #expect(passwords.readCount == 1)
+        #expect(output.error.contains("standard input"))
+        #expect(executor.receivedRequests.isEmpty, "no run without the password the user meant to pass")
+    }
+
+    @Test func interruptionOutsideARunEndsTheToolAtOnce() async {
+        let interruption = CLIRunInterruption()
+        #expect(await interruption.interrupt(), "list and preview have nothing to clean up")
+        await interruption.prepareForRun()
+        #expect(await interruption.interrupt() == false, "a run is cancelled and cleaned up instead")
+    }
+
     @Test func interruptionCancelsTheActiveRunAndWaitsForItsOutcome() async {
         let executor = StubRunExecutor(stepDelay: .milliseconds(50))
         let interruption = CLIRunInterruption()

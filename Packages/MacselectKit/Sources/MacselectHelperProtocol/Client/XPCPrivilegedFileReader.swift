@@ -159,7 +159,7 @@ public struct XPCPrivilegedFileReader: PrivilegedFileReading {
 
     static func map(_ failure: HelperFailure) -> MacselectError {
         logger.error(
-            "Helper failure \(failure.code.rawValue): \(failure.detail, privacy: .public) \(failure.path, privacy: .private)"
+            "Helper failure \(failure.code.rawValue): \(failure.detail, privacy: .private) \(failure.path, privacy: .private)"
         )
         switch failure.code {
         case .callerRejected, .pathNotAllowlisted, .notAMacselectImage, .invalidRequest:

@@ -20,6 +20,9 @@ struct PrivilegesSettingsTab: View {
                 )
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                if case .installed = model.helperStatus {
+                    rootFilesRow
+                }
             } header: {
                 Text("Helper for Protected Files", bundle: .module)
             }
@@ -41,6 +44,29 @@ struct PrivilegesSettingsTab: View {
             }
         }
         .formStyle(.grouped)
+    }
+
+    /// How many root files the collections contain, and the button that approves them for the helper.
+    private var rootFilesRow: some View {
+        HStack {
+            if let approved = model.approvedRootFileCount {
+                StatusBadge(.ok, text: LocalizedStringResource("\(approved) root files approved", bundle: .macselectUI))
+            } else if let files = model.rootFiles {
+                Text("\(files.count) root files in your collections", bundle: .module)
+            } else {
+                ProgressView()
+                    .controlSize(.small)
+            }
+            Spacer()
+            Button {
+                Task { await model.approveRootFiles() }
+            } label: {
+                Text("Approve Root Files…", bundle: .module)
+            }
+            .disabled(model.isWorking || (model.rootFiles?.isEmpty ?? true))
+            .help(Text("Asks for your administrator password and lets the helper read these files.", bundle: .module))
+        }
+        .task { await model.findRootFiles() }
     }
 
     @ViewBuilder private var helperBadge: some View {

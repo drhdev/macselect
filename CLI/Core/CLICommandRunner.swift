@@ -103,12 +103,20 @@ nonisolated struct CLICommandRunner: Sendable {
     private func run(
         _ selector: String, readsPassword: Bool, services: CLIServices, json: Bool, quiet: Bool
     ) async -> CLIExitCode {
+        await interruption.prepareForRun()
         guard let collection = await findCollection(selector, in: services, json: json) else {
             return .collectionNotFound
         }
         var password: SecretData?
         if readsPassword {
             password = passwordReader.readPassword()
+            guard password != nil else {
+                let problem = CLIReport.Problem(
+                    message: "No password arrived on standard input.",
+                    hint: "Pass one line with the password, at most 1024 bytes, or leave out --password-stdin.")
+                report(problem, exitCode: .usage, json: json)
+                return .usage
+            }
         }
         if collection.action.askPasswordEachRun && password == nil {
             let problem = CLIReport.Problem(

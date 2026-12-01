@@ -17,7 +17,12 @@ final class SettingsModel {
     /// The user enabled a notification but macOS denied the permission.
     private(set) var notificationsDenied = false
     private(set) var isDefaultPasswordStored = false
-    private(set) var isWorking = false
+    var isWorking = false
+    /// Root-owned files the collections back up, found by `findRootFiles()`; the helper may read only these
+    /// once the user approved them (concept §12.5).
+    var rootFiles: [URL]?
+    /// The number of files the user approved last time in this window.
+    var approvedRootFileCount: Int?
 
     // MARK: Default password
     var newPassword = "" { didSet { passwordChanged() } }

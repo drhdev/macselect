@@ -42,7 +42,11 @@ final class NotificationResponder: NSObject, UNUserNotificationCenterDelegate {
                 appModel.selectedCollectionID = collectionID
             }
             NSApplication.shared.activate()
-            NSApplication.shared.windows.first { $0.canBecomeMain && $0.isVisible }?.makeKeyAndOrderFront(nil)
+            if let window = NSApplication.shared.windows.first(where: { $0.canBecomeMain && $0.isVisible }) {
+                window.makeKeyAndOrderFront(nil)
+            } else {
+                appModel.openMainWindow?()
+            }
         }
     }
 }

@@ -58,29 +58,37 @@ public struct XPCHelperConnector: HelperConnecting {
         defer { connection.invalidate() }
 
         let gate = ResumeGate<Value>()
+        // Invalidating is thread-safe; the connection is only touched by this call and its cancellation.
+        nonisolated(unsafe) let cancellable = connection
         do {
-            return try await withCheckedThrowingContinuation { continuation in
-                gate.install(continuation)
-                let proxy = connection.remoteObjectProxyWithErrorHandler { error in gate.resume(throwing: error) }
-                guard let typed = proxy as? any HelperXPCProtocol else {
-                    gate.resume(throwing: HelperConnectionError.unavailable(detail: "unexpected proxy"))
-                    return
-                }
-                // NSXPC proxies are thread-safe; the proxy is only used by this one task.
-                nonisolated(unsafe) let helper = typed
-                Task {
-                    do {
-                        gate.resume(returning: try await body(helper))
-                    } catch {
-                        gate.resume(throwing: error)
+            return try await withTaskCancellationHandler {
+                try await withCheckedThrowingContinuation { continuation in
+                    gate.install(continuation)
+                    let proxy = connection.remoteObjectProxyWithErrorHandler { error in gate.resume(throwing: error) }
+                    guard let typed = proxy as? any HelperXPCProtocol else {
+                        gate.resume(throwing: HelperConnectionError.unavailable(detail: "unexpected proxy"))
+                        return
                     }
-                }
-                if let timeout {
+                    // NSXPC proxies are thread-safe; the proxy is only used by this one task.
+                    nonisolated(unsafe) let helper = typed
                     Task {
-                        try? await Task.sleep(for: timeout, tolerance: .seconds(1))
-                        gate.resume(throwing: HelperConnectionError.unavailable(detail: "no answer"))
+                        do {
+                            gate.resume(returning: try await body(helper))
+                        } catch {
+                            gate.resume(throwing: error)
+                        }
+                    }
+                    if let timeout {
+                        Task {
+                            try? await Task.sleep(for: timeout, tolerance: .seconds(1))
+                            gate.resume(throwing: HelperConnectionError.unavailable(detail: "no answer"))
+                        }
                     }
                 }
+            } onCancel: {
+                // A cancelled run must not wait for a long copy: drop the connection and answer at once.
+                gate.resume(throwing: HelperConnectionError.unavailable(detail: "cancelled"))
+                cancellable.invalidate()
             }
         } catch {
             throw Self.map(error)
@@ -95,27 +103,45 @@ public struct XPCHelperConnector: HelperConnecting {
     }
 }
 
-/// Resumes a continuation exactly once, whichever of reply, connection error or timeout comes first.
+/// Resumes a continuation exactly once, whichever of reply, connection error, timeout or cancellation comes
+/// first. An error that arrives before the continuation is installed (a cancellation) is kept and delivered
+/// on `install`.
 private final class ResumeGate<Value: Sendable>: Sendable {
-    private let continuation = Mutex<CheckedContinuation<Value, any Error>?>(nil)
+    private struct State {
+        var continuation: CheckedContinuation<Value, any Error>?
+        var isDone = false
+        var earlyError: HelperConnectionError?
+    }
+
+    private let state = Mutex(State())
 
     func install(_ continuation: CheckedContinuation<Value, any Error>) {
-        self.continuation.withLock { $0 = continuation }
+        let early = state.withLock { state -> HelperConnectionError? in
+            guard !state.isDone else { return state.earlyError }
+            state.continuation = continuation
+            return nil
+        }
+        if let early { continuation.resume(throwing: early) }
     }
 
     func resume(returning value: Value) {
-        take()?.resume(returning: value)
+        take(storingIfEarly: nil)?.resume(returning: value)
     }
 
     func resume(throwing error: any Error) {
-        take()?.resume(throwing: error)
+        take(storingIfEarly: error as? HelperConnectionError)?.resume(throwing: error)
     }
 
-    private func take() -> CheckedContinuation<Value, any Error>? {
-        continuation.withLock { stored in
-            let taken = stored
-            stored = nil
-            return taken
+    private func take(storingIfEarly error: HelperConnectionError?) -> CheckedContinuation<Value, any Error>? {
+        state.withLock { state in
+            guard !state.isDone else { return nil }
+            state.isDone = true
+            guard let continuation = state.continuation else {
+                state.earlyError = error ?? HelperConnectionError.unavailable(detail: "answered before waiting")
+                return nil
+            }
+            state.continuation = nil
+            return continuation
         }
     }
 }

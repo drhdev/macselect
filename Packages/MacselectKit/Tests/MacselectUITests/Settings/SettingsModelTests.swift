@@ -96,4 +96,33 @@ struct SettingsModelTests {
         #expect(fixture.model.hasFullDiskAccess == true)
         #expect(!fixture.model.isDefaultPasswordStored)
     }
+
+    @Test func rootFilesOfAllCollectionsAreApprovedForTheHelper() async {
+        let collection = SampleCollections.enpass
+        let hosts = URL(filePath: "/private/etc/hosts")
+        let resolved = ResolvedCollection(
+            collectionID: collection.id, resolvedAt: .now,
+            entries: [
+                ResolvedEntry(
+                    nodeID: NodeID(), sourceURL: hosts, targetPath: "etc/hosts", isDirectory: false, size: 10,
+                    modificationDate: nil, status: .needsRoot),
+                ResolvedEntry(
+                    nodeID: NodeID(), sourceURL: URL(filePath: "/Users/preview/notes.txt"), targetPath: "notes.txt",
+                    isDirectory: false, size: 10, modificationDate: nil, status: .ok),
+            ])
+        var services = ServiceContainer.preview(collections: [collection])
+        services.resolver = StubCollectionResolver(result: resolved)
+        let fileSystem = InMemoryFileSystem()
+        let helper = FakePrivilegedFileReader(fileSystem: fileSystem)
+        services.privilegedReader = helper
+        let model = SettingsModel(appModel: AppModel(services: services))
+
+        await model.findRootFiles()
+        let found = model.rootFiles?.map { $0.path(percentEncoded: false) }
+        #expect(found == [hosts.path(percentEncoded: false)], "only files that need root are listed")
+
+        await model.approveRootFiles()
+        #expect(model.approvedRootFileCount == 1)
+        #expect(model.error == nil)
+    }
 }

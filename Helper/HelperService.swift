@@ -35,7 +35,7 @@ final class HelperService: NSObject, HelperXPCProtocol, Sendable {
             return data
         case .failure(let failure):
             MacselectHelper.logger.error(
-                "Request refused (\(failure.code.rawValue)): \(failure.detail, privacy: .public) \(failure.path, privacy: .private)"
+                "Request refused (\(failure.code.rawValue)): \(failure.detail, privacy: .private) \(failure.path, privacy: .private)"
             )
             throw failure.nsError
         }

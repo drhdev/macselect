@@ -6,6 +6,7 @@ import SwiftUI
 /// The shell currently creates the label without environment; then the neutral symbol is shown.
 struct MenuBarLabel: View {
     @Environment(AppModel.self) private var appModel: AppModel?
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         let level = overallLevel
@@ -13,6 +14,11 @@ struct MenuBarLabel: View {
             .renderingMode(.template)
             .accessibilityLabel(Text(verbatim: "macselect"))
             .accessibilityValue(Text(level?.label ?? StatusLevel.info.label))
+            // The label exists for the whole app lifetime, unlike any window: it lends its `openWindow`.
+            .onAppear {
+                let openWindow = openWindow
+                appModel?.setMainWindowOpener { openWindow(id: WindowID.main) }
+            }
     }
 
     private var overallLevel: StatusLevel? {

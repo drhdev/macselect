@@ -36,9 +36,15 @@ struct StandardInputPasswordReader: CLIPasswordReading {
         var collected: [UInt8] = []
         defer { wipe(&collected) }
         // Reads only up to the first line break, so later input stays untouched.
+        collected.reserveCapacity(Self.maximumLength + 1)
         var byte: UInt8 = 0
-        while collected.count <= Self.maximumLength, read(STDIN_FILENO, &byte, 1) == 1 {
+        while read(STDIN_FILENO, &byte, 1) == 1 {
             if byte == UInt8(ascii: "\n") { break }
+            // A longer line is refused rather than cut, which would only fail later as a wrong password.
+            guard collected.count < Self.maximumLength + 1 else {
+                byte = 0
+                return nil
+            }
             collected.append(byte)
         }
         byte = 0
@@ -60,8 +66,11 @@ final class SignalForwarder {
             signal(number, SIG_IGN)
             let source = DispatchSource.makeSignalSource(signal: number, queue: .global(qos: .userInitiated))
             source.setEventHandler {
-                output.writeError("Cancelling; cleaning up…\n")
-                Task { await interruption.interrupt() }
+                Task {
+                    // Outside a run there is nothing to clean up: end like an interrupted tool.
+                    if await interruption.interrupt() { exit(CLIExitCode.cancelled.rawValue) }
+                    output.writeError("Cancelling; cleaning up…\n")
+                }
             }
             source.activate()
             return source

@@ -81,6 +81,26 @@
         }
       }
     },
+    "%lld root files approved": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Root-Dateien freigegeben"
+          }
+        }
+      }
+    },
+    "%lld root files in your collections": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Root-Dateien in deinen Sammlungen"
+          }
+        }
+      }
+    },
     "(empty)": {
       "localizations": {
         "de": {
@@ -321,12 +341,32 @@
         }
       }
     },
+    "Approve Root Files…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Root-Dateien freigeben …"
+          }
+        }
+      }
+    },
     "Ask for the password on every backup": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Bei jeder Sicherung nach dem Passwort fragen"
+          }
+        }
+      }
+    },
+    "Asks for your administrator password and lets the helper read these files.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fragt nach deinem Administratorpasswort und erlaubt dem Helfer, diese Dateien zu lesen."
           }
         }
       }
