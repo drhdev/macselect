@@ -49,7 +49,7 @@ struct CommandLineRunnerTests {
             history: InMemoryHistoryStore(records: records), resolver: resolver, runner: executor, paths: paths)
         let runner = CLICommandRunner(
             services: { services }, output: output, passwordReader: passwordReader,
-            errorTexts: ErrorTexts(usesLocalizedTexts: true),
+            errorTexts: ErrorTexts.english,
             renderer: CLITextRenderer(locale: Locale(identifier: "en_US"), timeZone: .gmt), version: "1.0")
         return (runner, output, passwordReader)
     }
@@ -96,7 +96,7 @@ struct CommandLineRunnerTests {
                     resolver: StubCollectionResolver(), runner: StubRunExecutor(),
                     paths: AppPaths(
                         root: URL(filePath: "/x"), userHome: URL(filePath: "/x"), temporaryRoot: URL(filePath: "/x")))
-            }, output: output, passwordReader: FixedPassword(nil), errorTexts: ErrorTexts(usesLocalizedTexts: false),
+            }, output: output, passwordReader: FixedPassword(nil), errorTexts: ErrorTexts.english,
             version: "1.2")
         #expect(await runner.execute(arguments: ["--help"]) == .success)
         #expect(await runner.execute(arguments: ["--version"]) == .success)
@@ -164,7 +164,7 @@ struct CommandLineRunnerTests {
     @Test func previewErrorsUseTheDomainMessage() async {
         let (runner, output, _) = makeRunner(resolver: StubCollectionResolver(error: .invalidRule(reason: "bad")))
         #expect(await runner.execute(arguments: ["preview", "Enpass"]) == .failure)
-        #expect(output.error.contains(String(localized: MacselectError.invalidRule(reason: "bad").message)))
+        #expect(output.error.contains("The rule is invalid: bad"))
     }
 
     // MARK: run
@@ -211,7 +211,7 @@ struct CommandLineRunnerTests {
         let (runner, output, _) = makeRunner(executor: StubRunExecutor(outcome: .failed(.passwordIncorrect)))
         #expect(await runner.execute(arguments: ["run", "Enpass", "--json"]) == .failure)
         let report = try decode(CLIReport.Run.self, from: output.output)
-        #expect(report.error?.message == String(localized: MacselectError.passwordIncorrect.message))
+        #expect(report.error?.message == "The password is incorrect.")
         #expect(report.error?.hint != nil)
         #expect(report.destinations.isEmpty, "a record of another run is not reported")
     }
@@ -257,7 +257,7 @@ struct CommandLineRunnerTests {
             paths: AppPaths(root: URL(filePath: "/x"), userHome: home, temporaryRoot: URL(filePath: "/x")))
         let runner = CLICommandRunner(
             services: { services }, output: output, passwordReader: FixedPassword(nil), interruption: interruption,
-            errorTexts: ErrorTexts(usesLocalizedTexts: true), version: "1.0")
+            errorTexts: ErrorTexts.english, version: "1.0")
         let command = Task { await runner.execute(arguments: ["run", "Enpass", "-q"]) }
         try? await Task.sleep(for: .milliseconds(60))
         await interruption.interrupt()
