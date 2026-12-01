@@ -52,12 +52,16 @@ enum CompositionRoot {
         let volumeEvents = DiskArbitrationVolumeObserver(volumes: volumes)
 
         // MARK: Facades
+        // Freshness warning for rules without their own maximum age (concept §4.4). Read on every resolution,
+        // so a change in Settings shows up in the next preview; an unreadable file means no default.
+        let defaultMaxAgeDays: @Sendable () async -> Int? = { try? await settings.load().defaultMaxAgeDays }
         let previewResolver = CollectionResolver(
-            fileSystem: reader, permissions: permissions, bookmarks: bookmarks, clock: clock, home: paths.userHome)
+            fileSystem: reader, permissions: permissions, bookmarks: bookmarks, clock: clock, home: paths.userHome,
+            defaultMaxAgeDays: defaultMaxAgeDays)
         // Runs resolve fresh, never from the preview's cache (E20, E24).
         let runResolver = CollectionResolver(
             fileSystem: reader, permissions: permissions, bookmarks: bookmarks, clock: clock, home: paths.userHome,
-            cacheLifetime: 0)
+            cacheLifetime: 0, defaultMaxAgeDays: defaultMaxAgeDays)
         let fileNames = FileNameRenderer()
         let constraints = TargetConstraintChecker()
         let schedules = ScheduleCalculator()

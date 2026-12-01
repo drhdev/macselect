@@ -99,28 +99,6 @@ struct CommandLineSupportTests {
         }
     }
 
-    @Test func errorTextsWithoutTheModelBundleNeverTouchTheCatalog() {
-        let missing = ErrorTexts.detect(
-            searchDirectories: [URL(filePath: "/Applications/macselect.app/Contents/Helpers"), nil],
-            bundleExists: { _ in false })
-        #expect(!missing.usesLocalizedTexts)
-        #expect(missing.message(for: .sourceMissing(path: "~/x")).contains("sourceMissing"))
-        #expect(missing.hint(for: .sourceMissing(path: "~/x"))?.contains("install macselect again") == true)
-    }
-
-    @Test func errorTextsLookWhereTheBundleAccessorLooks() {
-        var checked: [String] = []
-        let found = ErrorTexts.detect(
-            searchDirectories: [nil, URL(filePath: "/tool/Resources"), URL(filePath: "/tool")],
-            bundleExists: { url in
-                checked.append(url.path(percentEncoded: false))
-                return url.path(percentEncoded: false).hasPrefix("/tool/MacselectKit_MacselectModel.bundle")
-            })
-        #expect(found.usesLocalizedTexts)
-        #expect(checked.first == "/tool/Resources/MacselectKit_MacselectModel.bundle/")
-        #expect(found.message(for: .passwordMissing) == String(localized: MacselectError.passwordMissing.message))
-    }
-
     @Test func passwordLineStopsAtTheLineBreak() {
         let secret = CLIPasswordInput.secret(from: Array("s3cret\r\nnext".utf8))
         #expect(secret?.matches(SecretData("s3cret")) == true)

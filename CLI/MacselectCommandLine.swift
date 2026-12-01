@@ -17,7 +17,9 @@ enum MacselectCommandLine {
         let runner = CLICommandRunner(
             services: { CommandLineComposition.makeServices() }, output: output,
             passwordReader: StandardInputPasswordReader(), interruption: interruption,
-            errorTexts: ErrorTexts.detect(searchDirectories: [Bundle.main.resourceURL, Bundle.main.bundleURL]),
+            errorTexts: ErrorTexts.detect(
+                candidates: ErrorTexts.candidateBundleURLs(
+                    executableURL: Bundle.main.executableURL, mainResourceURL: Bundle.main.resourceURL)),
             version: CommandLineComposition.version(of: .main))
         let exitCode = await runner.execute(arguments: arguments)
         logger.info("Command finished with exit code \(exitCode.rawValue, privacy: .public)")

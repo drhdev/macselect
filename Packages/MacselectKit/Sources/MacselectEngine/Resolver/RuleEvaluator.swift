@@ -9,7 +9,8 @@ struct RuleEvaluator {
     struct Outcome: Equatable {
         /// Selected files, newest first; ties broken by path so the order is deterministic.
         var selected: [FileItem]
-        /// Age in whole days of the newest match when it is older than `maxAgeDays`, otherwise `nil`.
+        /// Age in whole days of the newest match when it is older than the effective maximum age
+        /// (`maxAgeDays`, else the default), otherwise `nil`.
         var staleDays: Int?
     }
 
@@ -17,6 +18,11 @@ struct RuleEvaluator {
     let label: String
     let now: Date
     let calendar: Calendar
+    /// Freshness warning for a rule without its own `maxAgeDays` (`AppSettings.defaultMaxAgeDays`).
+    var defaultMaxAgeDays: Int? = nil
+
+    /// The maximum age the freshness check uses: the rule's own value, else the default.
+    var effectiveMaxAgeDays: Int? { rule.maxAgeDays ?? defaultMaxAgeDays }
 
     /// Selects the matching files among `candidates`.
     /// - Parameter candidates: files of the rule folder (folders are ignored), names relative to the folder.
@@ -64,7 +70,7 @@ struct RuleEvaluator {
     }
 
     private func staleDays(newest: FileItem?) -> Int? {
-        guard let maxAgeDays = rule.maxAgeDays, let newest else { return nil }
+        guard let maxAgeDays = effectiveMaxAgeDays, let newest else { return nil }
         let age = calendar.dateComponents([.day], from: date(of: newest), to: now).day ?? 0
         return age > maxAgeDays ? age : nil
     }
