@@ -40,6 +40,7 @@ struct SourceBrowserView: View {
         .focusedSceneValue(\.sourceQuickLookURL, $quickLookURL)
         .sheet(isPresented: $editor.isGoToFolderPresented) {
             GoToFolderSheet()
+                .presentsModally()
         }
         .task(id: LoadKey(location: editor.sourceLocation, includeHidden: editor.showHiddenFiles)) {
             try? await Task.sleep(for: Self.loadDebounce)

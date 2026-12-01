@@ -17,6 +17,7 @@ struct SourceFilterBar: View {
                 ) {
                     Text("Filter", bundle: .module)
                 }
+                .editsText()
                 .textFieldStyle(.roundedBorder)
                 .accessibilityHint(Text("Highlights matching files in this folder", bundle: .module))
 

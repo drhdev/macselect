@@ -116,6 +116,27 @@ extension AppModel {
         }
     }
 
+    /// Adds collections that the collection store has already imported (files opened from the Finder), selects
+    /// the last one and registers their removal as one undo step on `undoManager`, which should be the main
+    /// window's (`openEditor?.undoManager`) so imports share the editor's undo stack. A collection already in
+    /// the list is replaced instead of added twice.
+    public func addImportedCollections(_ imported: [BackupCollection], undoManager: UndoManager?) {
+        guard !imported.isEmpty else { return }
+        undoManager?.beginUndoGrouping()
+        for collection in imported {
+            if let index = collections.firstIndex(where: { $0.id == collection.id }) {
+                collections[index] = collection
+            } else {
+                insertCollection(
+                    collection, at: collections.endIndex, undoManager: undoManager,
+                    actionName: LocalizedStringResource("Import Collection", bundle: .macselectUI))
+            }
+        }
+        undoManager?.endUndoGrouping()
+        selectedCollectionID = imported.last?.id
+        collectionsDidChange()
+    }
+
     /// Writes a collection to a `.macselect` file at the chosen location ("Save As…").
     func exportCollection(_ id: CollectionID, to url: URL, editor: EditorModel? = nil) async {
         guard let collection = collections.first(where: { $0.id == id }) else { return }

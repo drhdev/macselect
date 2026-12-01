@@ -27,10 +27,11 @@ extension EditorModel {
     /// Whether the last search stopped at `sourceSearchResultLimit`.
     var isSourceSearchCapped: Bool { sourceSearchResults.count >= Self.sourceSearchResultLimit }
 
-    /// Ends the search (Esc) and shows the folder contents again.
+    /// Ends the search (Esc) and shows the folder contents again, with nothing selected.
     func clearSourceSearch() {
         sourceSearchText = ""
         sourceSearchResults = []
+        sourceSelection = []
         isSearchingSource = false
     }
 

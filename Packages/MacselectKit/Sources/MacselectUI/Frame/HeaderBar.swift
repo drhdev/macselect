@@ -31,11 +31,13 @@ struct HeaderBar: View {
                     }
                     .sheet(item: $header.passwordPromptCollection) { prompting in
                         RunPasswordPrompt(collection: prompting)
+                            .presentsModally()
                     }
                     .sheet(isPresented: $header.isOptionsPresented) {
                         OptionsSheet(undoManager: undoManager)
                             .environment(appModel)
                             .environment(editor)
+                            .presentsModally()
                     }
                     // The tree view resolves again only when the tree changes; the top-level placement
                     // (also on undo) changes the preview as well.
@@ -75,7 +77,7 @@ struct HeaderBar: View {
                 header.isWherePresented.toggle()
             }
             .popover(isPresented: $header.isWherePresented, arrowEdge: .bottom) {
-                WherePopover(collection: collection, names: destinationNames)
+                WherePopover(collection: collection, names: destinationNames, undoManager: undoManager)
                     .environment(header)
             }
 
@@ -88,7 +90,7 @@ struct HeaderBar: View {
                 header.isWhenPresented.toggle()
             }
             .popover(isPresented: $header.isWhenPresented, arrowEdge: .bottom) {
-                WhenPopover(collection: collection, names: destinationNames)
+                WhenPopover(collection: collection, names: destinationNames, undoManager: undoManager)
             }
 
             Chip(

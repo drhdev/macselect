@@ -30,6 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     override init() {
         composition = CompositionRoot.makeComposition()
         appModel = AppModel(services: composition.services)
+        composition.defaultMaxAge.appModel = appModel
         notificationResponder = NotificationResponder(appModel: appModel)
         servicesProvider = MacselectServicesProvider(appModel: appModel)
         menuBarDrop = MenuBarDropTarget(appModel: appModel)

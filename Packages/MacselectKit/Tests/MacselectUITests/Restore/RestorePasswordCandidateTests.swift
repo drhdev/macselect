@@ -20,7 +20,7 @@ struct RestorePasswordCandidateTests {
     /// An image named `fileName`, protected with `imagePassword`, holding a valid manifest.
     private func makeFixture(
         fileName: String = "Enpass.dmg", collections: [BackupCollection] = [], defaultPasswordVersion: Int = 0,
-        stored: [SecretKey: String] = [:]
+        stored: [SecretKey: String] = [:], failing: Set<SecretKey> = []
     ) async throws -> Fixture {
         let imageURL = URL(filePath: "/Backups/\(fileName)")
         let fileSystem = InMemoryFileSystem()
@@ -40,7 +40,7 @@ struct RestorePasswordCandidateTests {
         services.fileSystem = fileSystem
         services.fileWriter = fileSystem
         services.diskImages = diskImages
-        services.secrets = secrets
+        services.secrets = failing.isEmpty ? secrets : FailingSecretStore(base: secrets, failing: failing)
         let appModel = AppModel(services: services)
         appModel.replaceCollections(collections)
         appModel.settings.defaultPasswordVersion = defaultPasswordVersion
@@ -155,6 +155,32 @@ struct RestorePasswordCandidateTests {
         #expect(await attachCount(fixture) == 1)
     }
 
+    @Test func aKeychainErrorSkipsOnlyThatCandidate() async throws {
+        let fixture = try await makeFixture(
+            defaultPasswordVersion: 2, stored: [.imagePassword(.default, version: 1): Self.imagePassword],
+            failing: [.imagePassword(.default, version: 2)])
+        await fixture.model.open()
+        #expect(fixture.model.error == nil)
+        #expect(fixture.model.opened != nil)
+        await fixture.model.close()
+    }
+
+    @Test func aWrongPasswordExplainsTheFailureBeforeAKeychainError() async throws {
+        let fixture = try await makeFixture(
+            defaultPasswordVersion: 2, stored: [.imagePassword(.default, version: 1): "falsch"],
+            failing: [.imagePassword(.default, version: 2)])
+        await fixture.model.open()
+        #expect(fixture.model.error == .passwordIncorrect)
+    }
+
+    @Test func theKeychainErrorIsReportedWhenNothingElseWasTried() async throws {
+        let fixture = try await makeFixture(
+            defaultPasswordVersion: 2, failing: [.imagePassword(.default, version: 2)])
+        await fixture.model.open()
+        #expect(fixture.model.error == FailingSecretStore.error)
+        #expect(await attachCount(fixture) == 0)
+    }
+
     // MARK: Pure helpers
 
     @Test func defaultKeysCountDownFromTheCurrentVersion() {
@@ -171,11 +197,53 @@ struct RestorePasswordCandidateTests {
             ])
     }
 
+    @Test func theHostPlaceholderMatchesInAnyLetterCase() {
+        var enpass = collection(named: "Enpass", password: .default)
+        enpass.action.fileNameTemplate = "{collection}-{HOST}.dmg"
+        let matching = RestorePasswordCandidates.collections(
+            forImageNamed: "Enpass-MacBook.dmg", in: [enpass], fileNames: HostlessFileNames())
+        #expect(matching.map(\.id) == [enpass.id])
+    }
+
     @Test func continuousArchivesAreRecognizedByTheirBundleName() {
         let enpass = collection(named: "Enpass", password: .default)
         let photos = collection(named: "Photos", password: .default)
         let matching = RestorePasswordCandidates.collections(
             forImageNamed: "enpass.sparsebundle", in: [photos, enpass], fileNames: StubFileNameRenderer())
         #expect(matching.map(\.id) == [enpass.id])
+    }
+}
+
+/// A keychain that fails for some keys and otherwise reads `base`.
+private actor FailingSecretStore: SecretStoring {
+    static let error = MacselectError.keychainFailed(status: -25308)
+    private let base: InMemorySecretStore
+    private let failing: Set<SecretKey>
+
+    init(base: InMemorySecretStore, failing: Set<SecretKey>) {
+        self.base = base
+        self.failing = failing
+    }
+
+    func secret(for key: SecretKey) async throws(MacselectError) -> SecretData? {
+        if failing.contains(key) { throw Self.error }
+        return try await base.secret(for: key)
+    }
+
+    func store(_ secret: SecretData, for key: SecretKey) async throws(MacselectError) {
+        try await base.store(secret, for: key)
+    }
+
+    func deleteSecret(for key: SecretKey) async throws(MacselectError) {
+        try await base.deleteSecret(for: key)
+    }
+}
+
+/// Recognizes a name only when the template no longer contains a `{host}` placeholder in any letter case.
+private struct HostlessFileNames: FileNameRendering {
+    func render(_ template: String, context: FileNameContext) -> String { template }
+    func validate(_ template: String) -> MacselectError? { nil }
+    func matches(_ fileName: String, template: String, collectionName: String, hostName: String) -> Bool {
+        !template.localizedCaseInsensitiveContains("{host}")
     }
 }

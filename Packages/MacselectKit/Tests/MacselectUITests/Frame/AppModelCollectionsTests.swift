@@ -131,6 +131,28 @@ struct AppModelCollectionsTests {
         #expect(model.selectedCollectionID != SampleCollections.enpass.id)
     }
 
+    @Test func importedCollectionsAreAddedSelectedAndUndoneInOneStep() async {
+        let (model, _) = makeModel([SampleCollections.enpass])
+        let undo = makeUndoManager()
+        let first = CollectionEditing.newCollection(baseName: "First", existing: model.collections)
+        let second = CollectionEditing.newCollection(baseName: "Second", existing: model.collections)
+        model.addImportedCollections([first, second], undoManager: undo)
+        #expect(model.collections.map(\.id) == [SampleCollections.enpass.id, first.id, second.id])
+        #expect(model.selectedCollectionID == second.id)
+
+        undo.undo()
+        #expect(model.collections.map(\.id) == [SampleCollections.enpass.id])
+        #expect(!undo.canUndo)
+    }
+
+    @Test func importedCollectionAlreadyInTheListIsNotAddedTwice() {
+        let (model, _) = makeModel([SampleCollections.enpass])
+        var changed = SampleCollections.enpass
+        changed.name = "Changed"
+        model.addImportedCollections([changed], undoManager: nil)
+        #expect(model.collections.map(\.name) == ["Changed"])
+    }
+
     @Test func failedImportPresentsError() async {
         let (model, _) = makeModel()
         await model.importCollection(from: URL(filePath: "/missing.macselect"), undoManager: nil)

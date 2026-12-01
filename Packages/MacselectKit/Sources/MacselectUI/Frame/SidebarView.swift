@@ -36,7 +36,7 @@ struct SidebarView: View {
                     .tag(SidebarItem.collection(collection.id))
                     .contextMenu { contextMenu(for: collection) }
                     .popover(isPresented: isAppearancePresented(collection.id), arrowEdge: .trailing) {
-                        CollectionAppearancePicker(collection: collection)
+                        CollectionAppearancePicker(collection: collection, undoManager: undoManager)
                     }
                     .dropDestination(for: URL.self) { urls, _ in
                         drop(urls, on: collection.id)

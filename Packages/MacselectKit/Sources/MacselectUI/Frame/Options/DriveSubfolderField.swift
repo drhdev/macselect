@@ -14,6 +14,7 @@ struct DriveSubfolderField: View {
             TextField(text: $draft, prompt: Text("Top level of the drive", bundle: .module)) {
                 Text("Folder on the drive", bundle: .module)
             }
+            .editsText()
             .focused($isFocused)
             .onSubmit(commit)
             .onExitCommand {

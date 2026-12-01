@@ -36,6 +36,8 @@ final class SettingsModel {
     var configurationInclusion: ConfigurationInclusionResult?
 
     var error: MacselectError?
+    /// The last save of the freshness warning; the next one waits for it (see `setDefaultMaxAgeDays`).
+    @ObservationIgnored var freshnessSaveTask: Task<Void, Never>?
 
     init(appModel: AppModel) {
         self.appModel = appModel

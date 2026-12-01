@@ -10,6 +10,8 @@ struct MacselectCommands: Commands {
     @FocusedValue(\.macselectEditor) private var editor
     @FocusedValue(\.headerModel) private var header
     @FocusedValue(\.sourceQuickLookURL) private var quickLookURL
+    @FocusedValue(\.isEditingText) private var isEditingText
+    @FocusedValue(\.isModalPresented) private var isModalPresented
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
@@ -178,7 +180,7 @@ struct MacselectCommands: Commands {
             Text("Add to Collection", bundle: .module)
         }
         .keyboardShortcut(.rightArrow, modifiers: .command)
-        .disabled(actions?.canAddSelection != true)
+        .disabled(arrowShortcutsBlocked || actions?.canAddSelection != true)
 
         Button {
             actions?.rename()
@@ -219,7 +221,7 @@ struct MacselectCommands: Commands {
             Text("Enclosing Folder", bundle: .module)
         }
         .keyboardShortcut(.upArrow, modifiers: .command)
-        .disabled(actions?.canGoToEnclosingFolder != true)
+        .disabled(arrowShortcutsBlocked || actions?.canGoToEnclosingFolder != true)
 
         Divider()
 
@@ -229,7 +231,7 @@ struct MacselectCommands: Commands {
             Text("Show in Source", bundle: .module)
         }
         .keyboardShortcut(.leftArrow, modifiers: .command)
-        .disabled(actions?.canShowInSource != true)
+        .disabled(arrowShortcutsBlocked || actions?.canShowInSource != true)
 
         Button {
             actions?.showInTarget()
@@ -237,7 +239,7 @@ struct MacselectCommands: Commands {
             Text("Show in Target", bundle: .module)
         }
         .keyboardShortcut(.rightArrow, modifiers: [.command, .option])
-        .disabled(actions?.canShowInTarget != true)
+        .disabled(arrowShortcutsBlocked || actions?.canShowInTarget != true)
 
         Divider()
 
@@ -258,6 +260,13 @@ struct MacselectCommands: Commands {
     }
 
     private var selectedCollection: BackupCollection? { appModel?.selectedCollection }
+
+    /// The arrow keys belong to a focused text field or an open sheet (see `TextEditingShortcutGate`).
+    private var arrowShortcutsBlocked: Bool {
+        TextEditingShortcutGate.blocksArrowShortcuts(
+            isEditingText: isEditingText == true, isModalPresented: isModalPresented == true, header: header,
+            editor: editor)
+    }
 
     private var canBackUp: Bool {
         guard let appModel else { return false }

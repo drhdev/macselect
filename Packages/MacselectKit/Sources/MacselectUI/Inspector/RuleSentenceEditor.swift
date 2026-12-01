@@ -95,6 +95,7 @@ struct RuleSentenceEditor: View {
         ) {
             Text(label)
         }
+        .editsText()
         .labelsHidden()
         .frame(width: 48)
         .multilineTextAlignment(.trailing)
@@ -175,6 +176,7 @@ struct RuleSentenceEditor: View {
         TextField(text: $conditionText, prompt: Text(verbatim: ".json")) {
             Text("Name", bundle: .module)
         }
+        .editsText()
         .labelsHidden()
         .frame(minWidth: 80, maxWidth: 160)
         .focused($isConditionFocused)
@@ -223,6 +225,7 @@ struct RuleSentenceEditor: View {
                 ) {
                     Text("Maximum age in days", bundle: .module)
                 }
+                .editsText()
                 .labelsHidden()
                 .frame(width: 48)
                 .multilineTextAlignment(.trailing)

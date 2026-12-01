@@ -40,14 +40,14 @@ struct FreshnessSettingsSection: View {
         Binding(
             get: { model.settings.defaultMaxAgeDays != nil },
             set: { enabled in
-                Task { await model.setDefaultMaxAgeDays(enabled ? SettingsModel.defaultFreshnessDays : nil) }
+                model.setDefaultMaxAgeDays(enabled ? SettingsModel.defaultFreshnessDays : nil)
             })
     }
 
     private var days: Binding<Int> {
         Binding(
             get: { model.settings.defaultMaxAgeDays ?? SettingsModel.defaultFreshnessDays },
-            set: { value in Task { await model.setDefaultMaxAgeDays(value) } })
+            set: { value in model.setDefaultMaxAgeDays(value) })
     }
 }
 

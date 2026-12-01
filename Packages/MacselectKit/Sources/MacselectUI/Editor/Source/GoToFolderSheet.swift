@@ -23,6 +23,7 @@ struct GoToFolderSheet: View {
             TextField(text: $text, prompt: Text(verbatim: "~/Library/Application Support/")) {
                 Text("Path", bundle: .module)
             }
+            .editsText()
             .textFieldStyle(.roundedBorder)
             .focused($isFieldFocused)
             .onSubmit(go)

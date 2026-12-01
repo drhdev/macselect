@@ -9,11 +9,12 @@ extension RestoreModel {
     ///
     /// Order: the entered password, then every stored version of the default password (newest first), then
     /// every version of the own password of each collection whose naming scheme matches the file name
-    /// (newest first). A wrong password moves on to the next candidate; any other error stops. Each stored
-    /// secret is read from the keychain right before its attempt and not kept afterwards.
+    /// (newest first). A wrong password moves on to the next candidate; any other attach error stops. A
+    /// keychain error skips only that candidate. Each stored secret is read from the keychain right before its
+    /// attempt and not kept afterwards.
     /// - Returns: the mounted image.
-    /// - Throws: `passwordMissing` when there was nothing to try, `passwordIncorrect` when no candidate
-    ///   fitted, otherwise the error of the keychain or of attaching.
+    /// - Throws: `passwordIncorrect` when at least one candidate was tried and none fitted; otherwise the first
+    ///   keychain error, if any; otherwise `passwordMissing` (nothing to try); or the error of attaching.
     func attachWithPasswordCandidates(_ imageURL: URL) async throws(MacselectError) -> MountedImage {
         let services = appModel.services
         var triedAny = false
@@ -21,12 +22,22 @@ extension RestoreModel {
             triedAny = true
             if let mounted = try await attach(imageURL, with: SecretData(password)) { return mounted }
         }
+        var firstKeychainError: MacselectError?
         for key in await storedPasswordKeys(for: imageURL) {
-            guard let secret = try await services.secrets.secret(for: key) else { continue }
+            let stored: SecretData?
+            do throws(MacselectError) {
+                stored = try await services.secrets.secret(for: key)
+            } catch {
+                // Another candidate may still open the image; reported only if nothing else explains the failure.
+                if firstKeychainError == nil { firstKeychainError = error }
+                continue
+            }
+            guard let secret = stored else { continue }
             triedAny = true
             if let mounted = try await attach(imageURL, with: secret) { return mounted }
         }
-        throw triedAny ? .passwordIncorrect : .passwordMissing
+        if triedAny { throw .passwordIncorrect }
+        throw firstKeychainError ?? .passwordMissing
     }
 
     /// The keychain keys to try for an image, in order; holds no secrets.

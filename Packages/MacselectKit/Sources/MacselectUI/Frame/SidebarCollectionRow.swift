@@ -22,6 +22,7 @@ struct SidebarCollectionRow: View {
                     TextField(text: $draft) {
                         Text("Collection name", bundle: .module)
                     }
+                    .editsText()
                     .focused($isFieldFocused)
                     .onSubmit { onRename(draft) }
                     .onExitCommand { onRename(nil) }

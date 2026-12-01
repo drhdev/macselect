@@ -7,12 +7,14 @@ import SwiftUI
 struct WherePopover: View {
     let collection: BackupCollection
     let names: [DestinationID: String]
+    /// The main window's undo manager, passed in by the window: the popover's own environment would give the
+    /// popover window's manager, a separate stack from the editor's.
+    let undoManager: UndoManager?
 
     @Environment(AppModel.self) private var appModel
     @Environment(EditorModel.self) private var editor
     @Environment(HeaderModel.self) private var header
     @Environment(\.services) private var services
-    @Environment(\.undoManager) private var undoManager
     @State private var discovery = DestinationDiscovery()
 
     var body: some View {
@@ -35,7 +37,7 @@ struct WherePopover: View {
             AddDestinationSection(
                 discovery: discovery, existing: collection.destinations, onAdd: add,
                 onChooseFolder: { header.isFolderPickerPresented = true })
-            PasswordChoiceSection(collection: collection)
+            PasswordChoiceSection(collection: collection, undoManager: undoManager)
         }
         .formStyle(.grouped)
         .frame(width: 420)
@@ -83,7 +85,7 @@ struct WherePopover: View {
 }
 
 #Preview {
-    WherePopover(collection: SampleCollections.enpass, names: [:])
+    WherePopover(collection: SampleCollections.enpass, names: [:], undoManager: nil)
         .environment(AppModel.preview)
         .environment(EditorModel(sourceLocation: ServiceContainer.preview.paths.userHome))
         .environment(HeaderModel())

@@ -6,10 +6,12 @@ import SwiftUI
 /// symbols. Every pick is applied at once through `AppModel` (saved, undoable with ⌘Z); there is no "Done".
 struct CollectionAppearancePicker: View {
     let collection: BackupCollection
+    /// The main window's undo manager, passed in by the window: the popover's own environment would give the
+    /// popover window's manager, a separate stack from the editor's.
+    let undoManager: UndoManager?
 
     @Environment(AppModel.self) private var appModel
     @Environment(EditorModel.self) private var editor
-    @Environment(\.undoManager) private var undoManager
 
     private let columns = Array(repeating: GridItem(.fixed(32), spacing: Spacing.small), count: 6)
 
@@ -103,13 +105,13 @@ struct CollectionAppearancePicker: View {
 }
 
 #Preview {
-    CollectionAppearancePicker(collection: SampleCollections.enpass)
+    CollectionAppearancePicker(collection: SampleCollections.enpass, undoManager: nil)
         .environment(AppModel.preview)
         .environment(EditorModel(sourceLocation: ServiceContainer.preview.paths.userHome))
 }
 
 #Preview("Dark") {
-    CollectionAppearancePicker(collection: SampleCollections.dotfiles)
+    CollectionAppearancePicker(collection: SampleCollections.dotfiles, undoManager: nil)
         .environment(AppModel.preview)
         .environment(EditorModel(sourceLocation: ServiceContainer.preview.paths.userHome))
         .preferredColorScheme(.dark)

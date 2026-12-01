@@ -28,6 +28,7 @@ struct ExcludePatternEditor: View {
             TextField(text: $newPattern, prompt: Text(verbatim: "*.log")) {
                 Text("New pattern", bundle: .module)
             }
+            .editsText()
             .labelsHidden()
             .onSubmit(add)
             .accessibilityLabel(Text("New pattern", bundle: .module))

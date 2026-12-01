@@ -7,9 +7,12 @@ import SwiftUI
 /// `Tab`: the key is only taken while the list itself has the focus.
 ///
 /// A pane takes the focus on activation only when the other pane's list had it, so activating the source
-/// pane from its search field or a toolbar click never moves the focus away from that field.
+/// pane from its search field or a toolbar click never moves the focus away from that field. Secondary lists
+/// of a pane (the enclosing-folder columns of the column view) activate the pane and take `Tab` as well, but
+/// never take the focus on activation, so exactly one list of a pane receives it.
 struct PaneFocus: ViewModifier {
     let pane: EditorModel.Pane
+    var takesFocusOnActivation = true
 
     @Environment(EditorModel.self) private var editor
     @FocusState private var isFocused: Bool
@@ -29,7 +32,9 @@ struct PaneFocus: ViewModifier {
                 if focused { editor.activatePane(pane) }
             }
             .onChange(of: editor.activePane) { _, active in
-                guard active == pane, !isFocused, let other = paneWithFocusedList, other != pane else { return }
+                guard takesFocusOnActivation, active == pane, !isFocused, let other = paneWithFocusedList,
+                    other != pane
+                else { return }
                 isFocused = true
             }
     }
@@ -42,8 +47,13 @@ extension FocusedValues {
 
 extension View {
     /// Makes this list the focus target of `pane`; `Tab` in it switches panes.
-    func paneFocus(_ pane: EditorModel.Pane) -> some View {
-        modifier(PaneFocus(pane: pane))
+    /// - Parameters:
+    ///   - pane: the pane the list belongs to.
+    ///   - takesFocusOnActivation: `false` for a secondary list of the pane, which activates the pane when
+    ///     focused but does not receive the focus when the pane is activated from the other pane.
+    /// - Returns: the list with the pane focus behavior.
+    func paneFocus(_ pane: EditorModel.Pane, takesFocusOnActivation: Bool = true) -> some View {
+        modifier(PaneFocus(pane: pane, takesFocusOnActivation: takesFocusOnActivation))
     }
 }
 
