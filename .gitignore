@@ -19,3 +19,4 @@ docs/.claude/
 
 # macOS
 .DS_Store
+.claude/worktrees/

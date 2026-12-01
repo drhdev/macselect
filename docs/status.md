@@ -20,13 +20,13 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 
 | Package | Status | Branch | Note |
 |---|---|---|---|
-| A1 Resolver | open | | |
-| A2 Target tree and names | open | | |
-| A3 Store | open | | |
-| A4 Disk image adapter | open | | |
-| A5 File system adapter | open | | |
-| A6 Keychain | open | | |
-| B1 Run pipeline | open | | |
+| A1 Resolver | in progress | ap/A1 | |
+| A2 Target tree and names | in progress | ap/A2 | |
+| A3 Store | in progress | ap/A3 | |
+| A4 Disk image adapter | in progress | ap/A4 | |
+| A5 File system adapter | in progress | ap/A5 | |
+| A6 Keychain | merged | ap/A6 | KeychainSecretStore (generic/internet passwords, prefix per E18) + PasswordAssistant; 46 Stage 1 tests, 2 Stage 2 disabled |
+| B1 Run pipeline | in progress | ap/B1 | |
 | B2 Destinations | open | | |
 | B3 Triggers | open | | |
 | B4 Editor: source | open | | |
