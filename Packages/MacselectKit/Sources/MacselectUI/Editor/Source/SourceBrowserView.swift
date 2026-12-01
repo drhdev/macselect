@@ -1,20 +1,120 @@
+import MacselectModel
+import MacselectPorts
+import QuickLook
 import SwiftUI
 
-/// Placeholder docking point; replaced by work package B4.
+/// Left pane of the editor (concept §6.0): a strictly read-only mini Finder with locations, tabs,
+/// path bar, list or column view, Quick Look and the filter bar. Only the visible folder is loaded,
+/// debounced and cancelled when the folder changes (CLAUDE.md 3a).
 struct SourceBrowserView: View {
+    @Environment(EditorModel.self) private var editor
+    @Environment(\.services) private var services
+    @State private var filter = SourceFilter(text: "")
+    @State private var marks = SourceMarks()
+    @State private var quickLookURL: URL?
+    @State private var filterMatches: Set<URL> = []
+
+    /// Pause before a folder is read, so quick navigation does not read every folder on the way.
+    private static let loadDebounce: Duration = .milliseconds(60)
+
     var body: some View {
-        ContentUnavailableView {
-            Label {
-                Text("Source", bundle: .module)
-            } icon: {
-                Image(systemName: "folder")
+        @Bindable var editor = editor
+        let home = services.paths.userHome
+        VStack(spacing: 0) {
+            SourceToolbar()
+            if !editor.sourceTabs.isEmpty {
+                SourceTabBar()
             }
-        } description: {
-            Text("Coming in a later step.", bundle: .module)
+            Divider()
+            HSplitView {
+                SourceLocationsView()
+                    .frame(minWidth: 120, idealWidth: 150, maxWidth: 220)
+                content(filterMatches: filterMatches)
+                    .frame(minWidth: 200, maxWidth: .infinity, maxHeight: .infinity)
+            }
+            Divider()
+            SourceFilterBar(filter: $filter, matchCount: filterMatches.count)
         }
+        .quickLookPreview($quickLookURL, in: editor.selectedSourceItems.map(\.url))
+        .sheet(isPresented: $editor.isGoToFolderPresented) {
+            GoToFolderSheet()
+        }
+        .task(id: LoadKey(location: editor.sourceLocation, includeHidden: editor.showHiddenFiles)) {
+            try? await Task.sleep(for: Self.loadDebounce)
+            guard !Task.isCancelled else { return }
+            await editor.loadSourceContents(using: services.fileSystem)
+        }
+        .onChange(of: editor.collection?.id, initial: true) {
+            editor.restoreSourceLocation(home: home)
+        }
+        .onChange(of: editor.sourceLocation) {
+            editor.rememberSourceLocation(home: home)
+        }
+        .onChange(of: MarksKey(tree: editor.collection?.tree, resolved: editor.resolved), initial: true) {
+            marks = editor.sourceMarks(home: home)
+        }
+        .onChange(of: filter, initial: true) { updateFilterMatches() }
+        .onChange(of: editor.sourceContents) { updateFilterMatches() }
+        .onChange(of: editor.sourceSelection) {
+            editor.highlightNodesForSourceSelection(home: home)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(Text("Source – this Mac", bundle: .module))
+    }
+
+    private func updateFilterMatches() {
+        let matches = filter.isActive ? editor.sourceFilterMatches(filter, now: services.clock.now) : []
+        if matches != filterMatches { filterMatches = matches }
+    }
+
+    @ViewBuilder private func content(filterMatches: Set<URL>) -> some View {
+        if let error = editor.sourceError {
+            ContentUnavailableView {
+                Label {
+                    Text(error.message)
+                } icon: {
+                    Image(systemName: StatusLevel.warning.symbolName)
+                }
+            } description: {
+                if let recovery = error.recovery { Text(recovery) }
+            } actions: {
+                Button {
+                    editor.goToEnclosingSourceFolder()
+                } label: {
+                    Text("Enclosing Folder", bundle: .module)
+                }
+                .disabled(SourcePath.parent(of: editor.sourceLocation) == nil)
+            }
+        } else {
+            switch editor.sourceViewStyle {
+            case .list:
+                SourceListView(marks: marks, filterMatches: filterMatches, quickLookURL: $quickLookURL)
+            case .columns:
+                SourceColumnsView(marks: marks, filterMatches: filterMatches, quickLookURL: $quickLookURL)
+            }
+        }
+    }
+
+    private struct LoadKey: Hashable {
+        var location: URL
+        var includeHidden: Bool
+    }
+
+    private struct MarksKey: Equatable {
+        var tree: [TreeNode]?
+        var resolved: ResolvedCollection?
     }
 }
 
-#Preview {
+#Preview("Source", traits: .sourceBrowser) {
     SourceBrowserView()
+        .frame(width: 720, height: 460)
+}
+
+#Preview("Source – dark, columns", traits: .sourceBrowser) {
+    @Previewable @Environment(EditorModel.self) var editor
+    SourceBrowserView()
+        .onAppear { editor.sourceViewStyle = .columns }
+        .frame(width: 820, height: 460)
+        .preferredColorScheme(.dark)
 }
