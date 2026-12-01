@@ -61,11 +61,11 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 |---|---|
 | G0 Contracts frozen | reached (01.12.2026) |
 | G2 Everything built, Stage 1 green | reached (01.12.2026): all 13 packages merged, check.sh green |
-| G3 App complete, never launched | not reached: check.sh green, code review done (7 findings, all fixed in 8a35950 and 5392582); concept comparison found gaps below that no work package covers yet. Plan extended with Wave 3b (E29); G3 is checked again after it |
+| G3 App complete, never launched | reached (01.12.2026): Wave 3b (D1–D5) merged, check.sh green; review of Wave 3b found 11 issues, all fixed in G3b (affd571, merged 2f2ff83); concept comparison: all 18 gaps below are covered by D1–D5. Phase T only after the user's approval |
 
 ## G3 concept comparison (01.12.2026)
 
-About 60 features of concept phases 1–5 are implemented. Not covered by any package so far (plan must be extended first, CLAUDE.md §1):
+About 60 features of concept phases 1–5 were implemented at the first check. The 18 gaps below were closed in Wave 3b (D1: 2, 3, 4, 14; D2: 6, 9, 10, 18; D3: 1, 13, 16, 17; D4: 5, 8, 11; D5: 7, 12, 15). Remaining items are Phase T checks, listed in the package rows and below.
 
 | # | Gap | Concept area |
 |---|---|---|
@@ -87,3 +87,9 @@ About 60 features of concept phases 1–5 are implemented. Not covered by any pa
 | 16 | No ⌥-drag to create a rule | drag and drop |
 | 17 | No active-pane highlight and Tab switching between panes | editor |
 | 18 | No "Try Again" action on errors | errors |
+
+## G3b review fixes (01.12.2026)
+
+Fixed: include-configuration undo on the main window's undo manager; arrow menu shortcuts disabled while text is edited or a sheet is up (`TextEditingShortcutGate`); single-flight `AppModel.load()`; Finder import reuses a minimized window, `handlesExternalEvents(matching: [])`, undoable via `AppModel.addImportedCollections`; `defaultMaxAgeDays` from memory (app) or cached once (CLI); freshness stepper synchronous with re-resolve; `{host}` case-insensitive; a keychain error skips only one restore candidate; search results drive the source selection; column view activates the source pane; popovers use the main window's undo manager.
+
+Phase T checks from G3: focused values from sheets/popovers reach the commands; no second window on Finder open; Tab/⌥ behavior; German CLI texts in the installed bundle; Finder import without an open main window is not undoable.
