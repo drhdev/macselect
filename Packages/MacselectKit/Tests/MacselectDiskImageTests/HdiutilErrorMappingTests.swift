@@ -120,6 +120,111 @@ struct HdiutilErrorMappingTests {
         #expect(HdiutilErrorMapping.detailText(long).count < 600)
     }
 
+    // MARK: Localized messages (decision E32)
+
+    /// The German texts Foundation gives for EAUTH, ENOSPC, EEXIST and ENOENT, as hdiutil prints them.
+    static let german = HdiutilErrorPhrases.english.adding(
+        authenticationError: ["Authentifizierungsfehler"], noSpaceLeft: ["Auf dem Gerät ist kein Platz verfügbar"],
+        fileExists: ["Datei existiert"], noSuchFile: ["Es existiert keine Datei und kein Ordner dieser Art"])
+
+    private func mapped(
+        _ message: String, _ operation: HdiutilErrorMapping.Operation, phrases: HdiutilErrorPhrases = german
+    ) -> MacselectError {
+        let result = ProcessResult(exitCode: 1, standardOutput: Data(), standardError: Data(message.utf8))
+        return HdiutilErrorMapping.error(for: result, operation: operation, image: Self.image, phrases: phrases)
+    }
+
+    @Test(arguments: [HdiutilErrorMapping.Operation.verify, .attach])
+    func observedGermanAuthenticationErrorMeansWrongPassword(operation: HdiutilErrorMapping.Operation) {
+        let message = "hdiutil: \(operation.rawValue) failed - Authentifizierungsfehler"
+        #expect(mapped(message, operation) == .passwordIncorrect)
+        #expect(mapped(message.uppercased(), operation) == .passwordIncorrect)
+    }
+
+    @Test func germanTextsMapLikeTheirEnglishCounterparts() {
+        let pairs: [(english: String, german: String, operation: HdiutilErrorMapping.Operation)] = [
+            ("No space left on device", "Auf dem Gerät ist kein Platz verfügbar", .verify),
+            ("File exists", "Datei existiert", .create),
+            ("File exists", "Datei existiert", .convert),
+            ("No such file or directory", "Es existiert keine Datei und kein Ordner dieser Art", .create),
+            ("No such file or directory", "Es existiert keine Datei und kein Ordner dieser Art", .attach),
+            ("No such file or directory", "Es existiert keine Datei und kein Ordner dieser Art", .compact),
+        ]
+        for pair in pairs {
+            let verb = pair.operation.rawValue
+            let english = mapped("hdiutil: \(verb) failed - \(pair.english)", pair.operation)
+            let german = mapped("hdiutil: \(verb) failed - \(pair.german)", pair.operation)
+            #expect(Self.kind(of: german) == Self.kind(of: english), "\(pair.german) for \(verb)")
+            #expect(Self.kind(of: german) != "verificationFailed" && Self.kind(of: german) != "other")
+        }
+        #expect(
+            mapped("hdiutil: compact failed - Es existiert keine Datei und kein Ordner dieser Art", .compact)
+                == .sourceMissing(path: "/tmp/macselect-test/Keys.dmg"))
+    }
+
+    @Test func englishTextsStillWork() {
+        #expect(
+            mapped("hdiutil: attach failed - Authentication error", .attach, phrases: .english) == .passwordIncorrect)
+        #expect(
+            mapped("hdiutil: attach failed - incorrect passphrase", .attach, phrases: .english) == .passwordIncorrect)
+        #expect(
+            mapped("hdiutil: verify failed - authentication error", .verify, phrases: .current) == .passwordIncorrect)
+        #expect(
+            mapped("hdiutil: attach failed - No such file or directory", .attach, phrases: .current)
+                == .sourceMissing(path: "/tmp/macselect-test/Keys.dmg"))
+        guard case .writeFailed = mapped("hdiutil: create failed - File exists", .create, phrases: .current) else {
+            Issue.record("File exists was not a write failure")
+            return
+        }
+    }
+
+    @Test func germanTextIsNotRecognizedWithoutTheGermanPhrases() {
+        #expect(
+            mapped("hdiutil: verify failed - Authentifizierungsfehler", .verify, phrases: .english)
+                == .verificationFailed(fileName: "Keys.dmg"))
+    }
+
+    /// The command-line tool and the test runner declare no German localization, so Foundation gives them English
+    /// texts only; the built-in German table still recognizes what hdiutil prints on a German system.
+    @Test func currentPhrasesRecognizeGermanWhateverTheProcessLanguage() {
+        #expect(
+            mapped("hdiutil: verify failed - Authentifizierungsfehler", .verify, phrases: .current)
+                == .passwordIncorrect)
+        #expect(HdiutilErrorPhrases.current.noSuchFile.contains(Self.german.noSuchFile[1]))
+        #expect(HdiutilErrorPhrases.german.authenticationError == ["Authentifizierungsfehler"])
+    }
+
+    @Test func currentPhrasesContainFoundationsTextsForTheSameErrors() {
+        let authentication = NSError(domain: NSPOSIXErrorDomain, code: Int(EAUTH))
+        let current = HdiutilErrorPhrases.current
+        #expect(current.authenticationError.contains(authentication.localizedDescription))
+        if let reason = authentication.localizedFailureReason {
+            #expect(current.authenticationError.contains(reason))
+        }
+        #expect(current.authenticationError.contains("Authentication error"))
+        #expect(current.noSpaceLeft.contains("No space left on device"))
+        #expect(current.fileExists.contains("File exists"))
+        #expect(current.noSuchFile.contains("No such file or directory"))
+    }
+
+    @Test func emptyPhrasesNeverMatch() {
+        let phrases = HdiutilErrorPhrases(
+            authenticationError: ["", "  "], noSpaceLeft: [], fileExists: [], noSuchFile: [])
+        #expect(phrases.authenticationError.isEmpty)
+        #expect(mapped("hdiutil: verify failed - something else", .verify, phrases: phrases) != .passwordIncorrect)
+    }
+
+    private static func kind(of error: MacselectError) -> String {
+        switch error {
+        case .passwordIncorrect: "passwordIncorrect"
+        case .writeFailed: "writeFailed"
+        case .sourceMissing: "sourceMissing"
+        case .verificationFailed: "verificationFailed"
+        case .diskImageFailed: "diskImageFailed"
+        default: "other"
+        }
+    }
+
     @Test func wholeDiskDetection() {
         #expect(HdiutilPropertyList.isWholeDisk("/dev/disk7"))
         #expect(HdiutilPropertyList.isWholeDisk("/dev/disk12"))

@@ -5,8 +5,8 @@ import MacselectPorts
 
 /// Changes files in folders macselect owns (decision E8). Never used on source folders.
 ///
-/// Writes are atomic: the data goes into a temporary file from `itemReplacementDirectory` on the same
-/// volume, created with its final permissions, and is then renamed into place.
+/// Writes are atomic: the data goes into a hidden temporary file next to the target, created with its final
+/// permissions, and is then renamed into place.
 public struct LocalFileWriter: FileWriting {
     static let ownerOnlyFileMode: mode_t = 0o600
     static let ownerOnlyDirectoryMode: mode_t = 0o700
@@ -32,27 +32,26 @@ public struct LocalFileWriter: FileWriting {
     // MARK: Files
 
     /// Replaces the file atomically. Without `ownerOnly` the new file gets the default permissions.
+    ///
+    /// The data goes into a hidden temporary file in the target's own folder (`.<name>.<UUID>.tmp`), created
+    /// exclusively with its final permissions, which `rename(2)` then moves over the target. The folder of the
+    /// target is the only one touched: `itemReplacementDirectory` would create a root-owned, unreadable
+    /// `.TemporaryItems` at the root of a mounted image, and `hdiutil create -srcfolder` then asks for
+    /// administrator rights (decision E32). On any failure the temporary file is removed again.
     public func write(_ data: Data, to url: URL, ownerOnly: Bool) async throws(MacselectError) {
         let path = FileSystemFailure.path(of: url)
-        let fileManager = FileManager.default
-        let scratch: URL
-        do {
-            scratch = try fileManager.url(
-                for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: url.deletingLastPathComponent(),
-                create: true)
-        } catch {
-            throw FileSystemFailure.error(error, path: path, operation: .write)
-        }
-        defer { try? fileManager.removeItem(at: scratch) }
-
-        let temporaryPath = FileSystemFailure.path(of: scratch.appending(path: url.lastPathComponent))
+        let temporaryPath = FileSystemFailure.path(of: Self.temporarySibling(of: url))
         let mode = ownerOnly ? Self.ownerOnlyFileMode : 0o666
         try Self.writeNewFile(data, at: temporaryPath, mode: mode, reportedPath: path)
         if ownerOnly, chmod(temporaryPath, mode) != 0 {
-            throw FileSystemFailure.error(errno: errno, path: path, operation: .write)
+            let code = errno
+            unlink(temporaryPath)
+            throw FileSystemFailure.error(errno: code, path: path, operation: .write)
         }
         if rename(temporaryPath, path) != 0 {
-            throw FileSystemFailure.error(errno: errno, path: path, operation: .write)
+            let code = errno
+            unlink(temporaryPath)
+            throw FileSystemFailure.error(errno: code, path: path, operation: .write)
         }
     }
 
@@ -144,11 +143,21 @@ public struct LocalFileWriter: FileWriting {
 
     // MARK: Helpers
 
+    /// Longest part of the target's name kept in the temporary name, so it stays below `NAME_MAX`.
+    static let maximumNameStemLength = 64
+
+    /// A hidden, unique file next to `url`: `.<name>.<UUID>.tmp`.
+    static func temporarySibling(of url: URL) -> URL {
+        let stem = String(String.UnicodeScalarView(url.lastPathComponent.unicodeScalars.prefix(maximumNameStemLength)))
+        return url.deletingLastPathComponent().appending(path: ".\(stem).\(UUID().uuidString).tmp")
+    }
+
     private static func missingAttribute(errno code: Int32, path: String) throws(MacselectError) -> Data? {
         if code == ENOATTR { return nil }
         throw FileSystemFailure.error(errno: code, path: path, operation: .read)
     }
 
+    /// Creates `path` exclusively and writes `data`; a file it created is removed again when writing fails.
     private static func writeNewFile(_ data: Data, at path: String, mode: mode_t, reportedPath: String)
         throws(MacselectError)
     {
@@ -156,11 +165,17 @@ public struct LocalFileWriter: FileWriting {
         guard descriptor >= 0 else {
             throw FileSystemFailure.error(errno: errno, path: reportedPath, operation: .write)
         }
-        defer { close(descriptor) }
-        try writeAll(data, to: descriptor, reportedPath: reportedPath)
-        if fsync(descriptor) != 0 {
-            throw FileSystemFailure.error(errno: errno, path: reportedPath, operation: .write)
+        do throws(MacselectError) {
+            try writeAll(data, to: descriptor, reportedPath: reportedPath)
+            if fsync(descriptor) != 0 {
+                throw FileSystemFailure.error(errno: errno, path: reportedPath, operation: .write)
+            }
+        } catch {
+            close(descriptor)
+            unlink(path)
+            throw error
         }
+        close(descriptor)
     }
 
     private static func writeAll(_ data: Data, to descriptor: Int32, reportedPath: String) throws(MacselectError) {
