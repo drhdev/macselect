@@ -72,3 +72,17 @@ CLEAN, every checkpoint passed: mounted images, network mounts, temporary files,
 5. `verify` with a wrong passphrase prints `hdiutil: verify failed - Authentifizierungsfehler`: only the error text is localized, `LANG=C LC_ALL=C` does not change it, `-AppleLanguages` is not accepted.
 
 **Proof of "clean":** verify-clean.sh CLEAN after every experiment.
+
+## 01.12.2026 – T1 system integration, run 3
+
+**Approval:** user, 01.12.2026 ("Ja, T1 Lauf 3"). Mac on AC power. Fresh snapshot (`snapshot.sh --force`). Code at 1cbbcbd (T1G merged).
+
+### Result: passed (apart from the expected helper test)
+
+Stage 1 all green. Stage 2 passed: keychain round trips, process stdin, read-only observers, helper refusals, hdiutil create → attach → detach → final image → verify → change password → **wrong password recognized as `passwordIncorrect` on the German system** → verify with the new password, wrong password leaves nothing attached, sparse bundle across attachments, copying into an encrypted image, **complete new-image run lands verified at the destination**, continuous sparse bundle runs, cancellation leaves nothing behind. No administrator prompt.
+
+Expected failure: `installedHelperAnswersWithTheCurrentVersion` (belongs to T3, no helper installed).
+
+### Proof of "clean" (verify-clean.sh)
+
+Every checkpoint passed except **Network mounts**: `//enrico@syndyn02._smb._tcp.local./tm_mbpm2` on `/Volumes/.timemachine/…` (smbfs, nobrowse). This is the system's own Time Machine backup to the NAS, which started during the run (`tmutil status`: `Running = 1`, client `com.apple.backupd`). macselect tests mount no shares; it was left untouched. Everything else: mounted images, temporary files, keychain (2 ledger items checked individually), launchd, dev app traces, Launch Services, privacy permissions, Xcode DerivedData, real data unchanged, ledger processed and archived. Manual: no login item and no notification entry expected.
