@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The Settings scene (⌘,): General (login item, notifications), Password and Privileges.
+/// The Settings scene (⌘,): General (login item, notifications, freshness, configuration), Password and Privileges.
 struct SettingsView: View {
     @Environment(AppModel.self) private var appModel
     @State private var model: SettingsModel?

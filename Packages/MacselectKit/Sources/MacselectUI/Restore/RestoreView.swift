@@ -104,10 +104,16 @@ private struct RestoreContent: View {
                 } label: {
                     Text("Disk image", bundle: .module)
                 }
-                SecureField(text: $model.password, prompt: Text("Empty: use the default password", bundle: .module)) {
+                SecureField(text: $model.password, prompt: Text("Empty: try the stored passwords", bundle: .module)) {
                     Text("Password", bundle: .module)
                 }
                 .onSubmit { Task { await model.open() } }
+                Text(
+                    "macselect tries every stored version of the default password and, when the file name belongs to one of your collections, that collection's own passwords.",
+                    bundle: .module
+                )
+                .font(.caption)
+                .foregroundStyle(.secondary)
             } footer: {
                 HStack {
                     if model.isWorking {
