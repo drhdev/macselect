@@ -21,6 +21,9 @@ Wave 2   Run, destinations, triggers, UI  B1 … B7 parallel ┘ and may run at 
    │      Gate G2: everything built, Stage 1 tests green
    ▼
 Wave 3   Integration & scripts         C1 … C4 parallel (separate folders)
+   │      G3 review: gaps found in the concept comparison
+   ▼
+Wave 3b  Concept gaps                  W3b.0 (coordinator), then D1 … D5 parallel
    │      Gate G3: app complete, never launched → approval by you
    ▼
 Phase T  Testing on the Mac            T1 → T2 → T3, each with cleanup + proof
@@ -257,6 +260,22 @@ The four packages own separate folders and run in parallel.
 
 **Gate G3:** `scripts/check.sh` green, code review of the overall state (`/code-review`), comparison with the concept (every feature from concept phases 1–5 is assigned to a package and implemented), `docs/status.md` complete. **The app has never been launched up to this point.** Then you decide whether Phase T begins.
 
+### Wave 3b – Concept gaps (added 01.12.2026)
+
+The G3 concept comparison found 18 features of concept phases 1–5 that no package covered (list in `status.md`, decision E29). Wave 3b closes them before G3 is checked again. The model already holds every needed field (`symbol`, `color`, `Action.mode`, `fullImageEveryWeeks`, `fileNameTemplate`, `compression`, `verification`, `Layout.rootDrop`, `defaultMaxAgeDays`, removable `subfolder`) and `SecretStoring` already addresses every password version, so no port or model change is planned.
+
+**W3b.0 (coordinator, on `main`, before D1–D5):** additive stored property `EditorModel.activePane` (source/target) in `UI/Shell/EditorModel.swift`; status rows for D1–D5. Afterwards the packages run in parallel. New catalog keys are entered by the coordinator after each merge (E13).
+
+| ID | Package | Owns (writes only here) | Deliverables (gap numbers from `status.md`) |
+|---|---|---|---|
+| **D1** | Collection options | new `UI/Frame/Options/`, `UI/Frame/HeaderBar.swift`, `HeaderModel.swift`, `WherePopover.swift`, `DestinationRow.swift`, `AddDestinationSection.swift`, `Tests/MacselectUITests/Frame/Options/` | “Options…” per collection (concept 6.1 principle 4): image mode single DMG / continuous sparse bundle with “full image every n weeks” (2); file name template with placeholder list and live example via `FileNameRendering` (3); compression and verification level (3); `Layout.rootDrop` (4). Editable subfolder of a removable-drive destination (14). All edits undoable. |
+| **D2** | Sidebar, menu commands, errors | `UI/Frame/SidebarView.swift`, `SidebarCollectionRow.swift`, `SidebarLocation.swift`, `MacselectCommands.swift`, new `UI/Frame/Sidebar/`, `UI/Run/`, `UI/History/` + tests | Symbol and color picker per collection (9); dropping files and folders onto a sidebar row adds them to that collection (10); every editor command in the menu bar with its shortcut: New Folder ⇧⌘N, Rename, Reassign…, Show in Source ⌘←/⌘→, Go to Folder ⇧⌘G, Show Hidden Files ⇧⌘., Quick Look, New Tab ⌘T (6); “Try Again” on a failed run in the progress and history views (18). |
+| **D3** | Editor completion | `UI/Editor/`, `UI/Inspector/`, `EditorModel+*.swift` + tests | One-time notice when an entry dropped into the tree needs root and the helper has not approved it yet, with a link to Settings → Privileges (1); search field in the source toolbar, searching the visible folder and its subfolders through `FileSystemReading`, debounced, cancellable, result count capped (13); ⌥-drag of a folder into the tree creates a rule from the active filter (16); active pane with subtly colored header, `Tab` switches between source and target (17, uses `activePane` from W3b.0). |
+| **D4** | Restore, settings, templates | `UI/Restore/`, `UI/Settings/`, `UI/Onboarding/` + tests | Restore tries the entered password, then all stored default password versions newest first, then the collection's own password when the manifest names the collection (5); “Include macselect's Configuration…” adds the collections and settings folders from `AppPaths` (not temporary files, logs or passwords) to a chosen collection with one click (8); the full template list of concept 4.2 (11); default freshness warning (`defaultMaxAgeDays`) in Settings → General (15, UI part). |
+| **D5** | Engine and integration | `Engine/Resolver/`, `App/`, `CLI/` + tests | Resolver uses `defaultMaxAgeDays` for rules without their own `maxAgeDays`, passed in through its initializer, wired in app and CLI (15); opening a `.macselect` file from the Finder imports it and selects it (`application(_:open:)`, document type already in `Config/App-Info.plist`) (7); CLI error texts localized by finding the model resource bundle through the enclosing app bundle (12, E16). If this needs a `project.pbxproj` change: stop and report. |
+
+**Gate G3 (again):** all of D1–D5 merged, `scripts/check.sh` green, `/code-review` of the Wave 3b changes, concept comparison without gaps, `docs/status.md` complete. The app has still never been launched. Then you decide whether Phase T begins.
+
 ## 7. File ownership (conflict freedom)
 
 - Each package writes **only** to the paths in the “Owns” column and to its own test folders.
@@ -361,13 +380,13 @@ Only once T1–T3 have passed and you want it:
 | Concept | Package(s) |
 |---|---|
 | 4.1 Collections, Save As/export/import | W0.4, A3, B6 |
-| 4.2 Adding (drag & drop, Services, menu bar, templates) | B4, B5, C2, B7 |
+| 4.2 Adding (drag & drop, Services, menu bar, templates) | B4, B5, C2, B7, D2, D4 |
 | 4.3 Entry types, rules | W0.4, A1, B5 |
-| 4.4 Preview, freshness warnings | A1, B5 |
-| 4.5 DMG action, file name, retention, structure, metadata | A2, A4, A5, B1 |
+| 4.4 Preview, freshness warnings | A1, B5, D4, D5 |
+| 4.5 DMG action, file name, retention, structure, metadata | A2, A4, A5, B1, D1 |
 | 4.6 Triggers | B2, B3 |
 | 4.7 Log, notifications, menu bar status | A3, B6, B7, C1 |
-| 6.0 Two-pane editor | W0.7, B4, B5 |
+| 6.0 Two-pane editor | W0.7, B4, B5, D3 |
 | 6.1–6.2 Design, ForkLift look and feel | W0.7, B4–B7 |
 | 6.3 Assistant, rule suggestion, progress | B7, A1, B5, B6 |
 | 6.4 Menu bar | B7, C2 |
@@ -380,6 +399,9 @@ Only once T1–T3 have passed and you want it:
 | 12.2 Large collections, sparsebundle | B1, A2, A4 |
 | 12.3 Password model | W0.4, A6, B6, B7 |
 | 12.4 SMB/NFS | B2, B6 |
-| 12.5 Root files | A1, C3, B7 |
-| Restore | B7 |
-| CLI, Shortcuts | C2 |
+| 12.5 Root files | A1, C3, B7, D3 |
+| Restore | B7, D4 |
+| CLI, Shortcuts | C2, D5 |
+| 6.1 Design principles (options, “Try Again”), sidebar symbol/color | B6, D1, D2 |
+| 12.1 App configuration in a collection | D4 |
+| Opening `.macselect` from the Finder | A3, D5 |

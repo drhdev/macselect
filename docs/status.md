@@ -44,13 +44,24 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 | C3 Root helper | merged | ap/C3 (8537188) | Caller pinning by leaf certificate hash (cdhash for ad-hoc in-bundle builds), root-owned allowlist, image checks on the open descriptor, XPC client wired in `App/CompositionRoot.swift`. Open for G3/T: policy files sit under `Client/` (only write path); helper has no Info.plist, so an unsigned build rejects every caller; images must be sparse and mounted `-nobrowse`; script install and SMAppService share one label, use only one; helper needs Full Disk Access granted by the user. |
 | C4 Scripts | merged | main | build.sh, create-signing-cert.sh, install.sh, uninstall.sh, test-env (snapshot, run-system-tests, cleanup, verify-clean), shared lib; all with --help/--dry-run, only dry-run executed; snapshot/verify-clean never run. Open: C3 helper scripts must accept `--dev`/`--dry-run`; signing identifiers vs. C3 caller requirement; login item via SMAppService and notification entry are MANUAL checkpoints; parsers (lsregister, dump-keychain) verified only in T1 |
 
+## Wave 3b – Concept gaps
+
+| Package | Status | Branch | Note |
+|---|---|---|---|
+| W3b.0 Coordinator prep | open | main | `EditorModel.activePane` |
+| D1 Collection options | open | ap/D1 | gaps 2, 3, 4, 14 |
+| D2 Sidebar, menu commands, errors | open | ap/D2 | gaps 6, 9, 10, 18 |
+| D3 Editor completion | open | ap/D3 | gaps 1, 13, 16, 17 |
+| D4 Restore, settings, templates | open | ap/D4 | gaps 5, 8, 11, 15 (UI) |
+| D5 Engine and integration | open | ap/D5 | gaps 7, 12, 15 (engine) |
+
 ## Gates
 
 | Gate | Status |
 |---|---|
 | G0 Contracts frozen | reached (01.12.2026) |
 | G2 Everything built, Stage 1 green | reached (01.12.2026): all 13 packages merged, check.sh green |
-| G3 App complete, never launched | not reached: check.sh green, code review done (7 findings, all fixed in 8a35950 and 5392582); concept comparison found gaps below that no work package covers yet. Next step: user decides whether the plan gets new packages for them or Phase T starts first |
+| G3 App complete, never launched | not reached: check.sh green, code review done (7 findings, all fixed in 8a35950 and 5392582); concept comparison found gaps below that no work package covers yet. Plan extended with Wave 3b (E29); G3 is checked again after it |
 
 ## G3 concept comparison (01.12.2026)
 
