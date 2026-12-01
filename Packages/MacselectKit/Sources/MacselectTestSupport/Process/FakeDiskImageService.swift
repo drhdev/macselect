@@ -65,6 +65,11 @@ public actor FakeDiskImageService: DiskImageServicing {
         try record(.verify)
     }
 
+    public func verify(_ image: URL, password: SecretData) async throws(MacselectError) {
+        try record(.verify)
+        guard passwords[image]?.matches(password) == true else { throw .passwordIncorrect }
+    }
+
     public func changePassword(of image: URL, from old: SecretData, to new: SecretData) async throws(MacselectError) {
         try record(.changePassword)
         guard passwords[image]?.matches(old) == true else { throw .passwordIncorrect }
