@@ -20,17 +20,34 @@ public final class EditorModel {
     public var isResolving = false
     @ObservationIgnored public var resolveTask: Task<Void, Never>?
 
+    /// One tab of the source pane with its own folder and back/forward history (concept §6.2).
+    public struct SourceTab: Identifiable, Hashable, Sendable {
+        public let id: UUID
+        public var location: URL
+        public var backStack: [URL]
+        public var forwardStack: [URL]
+
+        public init(id: UUID = UUID(), location: URL, backStack: [URL] = [], forwardStack: [URL] = []) {
+            self.id = id
+            self.location = location
+            self.backStack = backStack
+            self.forwardStack = forwardStack
+        }
+    }
+
     // MARK: Source pane
-    public var sourceLocation: URL
-    public var sourceBackStack: [URL] = []
-    public var sourceForwardStack: [URL] = []
-    /// Additional source tabs; the active location is `sourceLocation`.
-    public var sourceTabs: [URL] = []
+    /// All source tabs in display order; never empty (the tab methods in `EditorModel+Source.swift` keep
+    /// at least one).
+    public internal(set) var sourceTabs: [SourceTab]
+    /// The tab whose folder is visible.
+    public internal(set) var activeSourceTabID: SourceTab.ID
     public var sourceContents: [FileItem] = []
     public var sourceSelection: Set<URL> = []
     public var sourceViewStyle: SourceViewStyle = .list
     public var showHiddenFiles = false
-    public var filterText = ""
+    /// Filter of the filter bar: text, which matches count ("filter scope") and its numbers. Kept here so
+    /// it survives the source pane being rebuilt.
+    var sourceFilter = SourceFilter(text: "")
     public var isGoToFolderPresented = false
     public var sourceError: MacselectError?
 
@@ -51,6 +68,43 @@ public final class EditorModel {
     @ObservationIgnored public weak var undoManager: UndoManager?
 
     public init(sourceLocation: URL) {
-        self.sourceLocation = sourceLocation
+        let tab = SourceTab(location: sourceLocation)
+        sourceTabs = [tab]
+        activeSourceTabID = tab.id
     }
+
+    // MARK: Active tab
+
+    /// Index of the active tab in `sourceTabs`.
+    private var activeSourceTabIndex: Int {
+        sourceTabs.firstIndex { $0.id == activeSourceTabID } ?? 0
+    }
+
+    /// The tab whose folder is visible.
+    public var activeSourceTab: SourceTab { sourceTabs[activeSourceTabIndex] }
+
+    /// Folder of the active tab.
+    public var sourceLocation: URL {
+        get { activeSourceTab.location }
+        set { sourceTabs[activeSourceTabIndex].location = newValue }
+    }
+
+    /// Back history of the active tab.
+    public var sourceBackStack: [URL] {
+        get { activeSourceTab.backStack }
+        set { sourceTabs[activeSourceTabIndex].backStack = newValue }
+    }
+
+    /// Forward history of the active tab.
+    public var sourceForwardStack: [URL] {
+        get { activeSourceTab.forwardStack }
+        set { sourceTabs[activeSourceTabIndex].forwardStack = newValue }
+    }
+
+    /// Text of the filter field.
+    public var filterText: String {
+        get { sourceFilter.text }
+        set { sourceFilter.text = newValue }
+    }
+
 }

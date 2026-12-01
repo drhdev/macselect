@@ -10,11 +10,10 @@ struct SourceFilterBar: View {
     let matchCount: Int
 
     var body: some View {
-        @Bindable var editor = editor
         VStack(alignment: .leading, spacing: Spacing.extraSmall) {
             HStack(spacing: Spacing.small) {
                 TextField(
-                    text: $editor.filterText, prompt: Text("Name contains or pattern, e.g. *.json", bundle: .module)
+                    text: $filter.text, prompt: Text("Name contains or pattern, e.g. *.json", bundle: .module)
                 ) {
                     Text("Filter", bundle: .module)
                 }
@@ -71,9 +70,6 @@ struct SourceFilterBar: View {
         }
         .controlSize(.small)
         .padding(Spacing.small)
-        .onChange(of: editor.filterText, initial: true) { _, text in
-            filter.text = text
-        }
     }
 }
 

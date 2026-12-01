@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Tabs of the source pane (concept §6.2), shown only when more than one tab is open.
-/// The active tab comes first; selecting another tab swaps it in.
+/// Tabs keep their place; each one remembers its folder and back/forward history.
 struct SourceTabBar: View {
     @Environment(EditorModel.self) private var editor
     @Environment(\.services) private var services
@@ -10,17 +10,13 @@ struct SourceTabBar: View {
         let home = services.paths.userHome
         ScrollView(.horizontal) {
             HStack(spacing: Spacing.extraSmall) {
-                tab(
-                    title: SourcePath.name(of: editor.sourceLocation, home: home),
-                    path: SourcePath.display(editor.sourceLocation, home: home), isActive: true,
-                    select: {}, close: editor.closeActiveSourceTab)
-                // A tab is identified by its position: several tabs may show the same folder, and
-                // selecting one swaps it with the active tab in place.
-                ForEach(Array(editor.sourceTabs.enumerated()), id: \.offset) { index, url in
+                ForEach(editor.sourceTabs) { sourceTab in
                     tab(
-                        title: SourcePath.name(of: url, home: home), path: SourcePath.display(url, home: home),
-                        isActive: false, select: { editor.selectSourceTab(at: index) },
-                        close: { editor.closeSourceTab(at: index) })
+                        title: SourcePath.name(of: sourceTab.location, home: home),
+                        path: SourcePath.display(sourceTab.location, home: home),
+                        isActive: sourceTab.id == editor.activeSourceTabID,
+                        select: { editor.selectSourceTab(sourceTab.id) },
+                        close: { editor.closeSourceTab(sourceTab.id) })
                 }
             }
             .padding(.horizontal, Spacing.small)

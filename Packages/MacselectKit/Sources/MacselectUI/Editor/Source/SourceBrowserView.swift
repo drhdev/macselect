@@ -9,7 +9,6 @@ import SwiftUI
 struct SourceBrowserView: View {
     @Environment(EditorModel.self) private var editor
     @Environment(\.services) private var services
-    @State private var filter = SourceFilter(text: "")
     @State private var marks = SourceMarks()
     @State private var quickLookURL: URL?
     @State private var filterMatches: Set<URL> = []
@@ -22,7 +21,7 @@ struct SourceBrowserView: View {
         let home = services.paths.userHome
         VStack(spacing: 0) {
             SourceToolbar()
-            if !editor.sourceTabs.isEmpty {
+            if editor.sourceTabs.count > 1 {
                 SourceTabBar()
             }
             Divider()
@@ -33,7 +32,7 @@ struct SourceBrowserView: View {
                     .frame(minWidth: 200, maxWidth: .infinity, maxHeight: .infinity)
             }
             Divider()
-            SourceFilterBar(filter: $filter, matchCount: filterMatches.count)
+            SourceFilterBar(filter: $editor.sourceFilter, matchCount: filterMatches.count)
         }
         .quickLookPreview($quickLookURL, in: editor.selectedSourceItems.map(\.url))
         .sheet(isPresented: $editor.isGoToFolderPresented) {
@@ -53,13 +52,14 @@ struct SourceBrowserView: View {
         .onChange(of: MarksKey(tree: editor.collection?.tree, resolved: editor.resolved), initial: true) {
             marks = editor.sourceMarks(home: home)
         }
-        .onChange(of: filter, initial: true) { updateFilterMatches() }
+        .onChange(of: editor.sourceFilter, initial: true) { updateFilterMatches() }
         .onChange(of: editor.sourceContents) { updateFilterMatches() }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text("Source – this Mac", bundle: .module))
     }
 
     private func updateFilterMatches() {
+        let filter = editor.sourceFilter
         let matches = filter.isActive ? editor.sourceFilterMatches(filter, now: services.clock.now) : []
         if matches != filterMatches { filterMatches = matches }
     }

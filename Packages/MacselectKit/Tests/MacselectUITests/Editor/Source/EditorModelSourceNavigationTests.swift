@@ -7,7 +7,7 @@ import Testing
 @testable import MacselectUI
 
 @MainActor
-@Suite("EditorModel+Source navigation and tabs")
+@Suite("EditorModel+Source navigation")
 struct EditorModelSourceNavigationTests {
     let home = URL(filePath: "/Users/test", directoryHint: .isDirectory)
 
@@ -103,46 +103,6 @@ struct EditorModelSourceNavigationTests {
         let recents = editor.recentSourceLocations(limit: 5, excluding: [folder("/b")])
         #expect(recents.map(SourcePath.key) == ["/d", "/a"])
         #expect(editor.recentSourceLocations(limit: 1).map(SourcePath.key) == ["/d"])
-    }
-
-    // MARK: Tabs
-
-    @Test func newTabKeepsTheVisibleFolderAndSwapsOnSelect() {
-        let editor = EditorModel(sourceLocation: folder("/a"))
-        editor.openSourceTab()
-        #expect(editor.sourceTabLocations.map(SourcePath.key) == ["/a", "/a"])
-        editor.navigateSource(to: folder("/b"))
-        editor.selectSourceTab(at: 0)
-        #expect(SourcePath.key(editor.sourceLocation) == "/a")
-        #expect(editor.sourceTabs.map(SourcePath.key) == ["/b"])
-        #expect(editor.sourceBackStack.isEmpty)
-    }
-
-    @Test func openInNewTabShowsTheFolder() {
-        let editor = EditorModel(sourceLocation: folder("/a"))
-        editor.openSourceTab(showing: URL(filePath: "/a/sub"))
-        #expect(SourcePath.key(editor.sourceLocation) == "/a/sub")
-        #expect(editor.sourceTabs.map(SourcePath.key) == ["/a"])
-    }
-
-    @Test func closingTabs() {
-        let editor = EditorModel(sourceLocation: folder("/a"))
-        editor.sourceTabs = [folder("/b"), folder("/c")]
-        editor.closeSourceTab(at: 1)
-        #expect(editor.sourceTabs.map(SourcePath.key) == ["/b"])
-        editor.closeSourceTab(at: 5)
-        #expect(editor.sourceTabs.count == 1)
-        editor.closeActiveSourceTab()
-        #expect(SourcePath.key(editor.sourceLocation) == "/b")
-        #expect(editor.sourceTabs.isEmpty)
-        editor.closeActiveSourceTab()
-        #expect(SourcePath.key(editor.sourceLocation) == "/b")
-    }
-
-    @Test func selectingAnInvalidTabDoesNothing() {
-        let editor = EditorModel(sourceLocation: folder("/a"))
-        editor.selectSourceTab(at: 0)
-        #expect(SourcePath.key(editor.sourceLocation) == "/a")
     }
 
     // MARK: Collection's last location
