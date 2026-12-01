@@ -1,0 +1,51 @@
+# Arbeitsstand
+
+Pflege nur durch den Koordinator. Status: offen · in Arbeit · fertig · zusammengeführt.
+
+## Welle 0 – Fundament & Verträge
+
+| Schritt | Inhalt | Status | Notiz |
+|---|---|---|---|
+| W0.1 | Repository & Werkzeuge | fertig | check.sh, clean.sh, .swift-format, Doku-Gerüst |
+| W0.2 | Swift-Paket `MacselectKit` | fertig | 12 Module + Test-Targets |
+| W0.3 | Xcode-Projekt | offen | |
+| W0.4 | Datenmodell | fertig | 18 Stufe-1-Tests grün |
+| W0.5 | Ports | offen | |
+| W0.6 | Testhilfen | offen | |
+| W0.7 | UI-Gerüst | offen | |
+| W0.8 | Architektur-Dokument, Gate G0 | offen | |
+
+## Welle 1 und 2
+
+| Paket | Status | Branch | Notiz |
+|---|---|---|---|
+| A1 Resolver | offen | | |
+| A2 Zielbaum & Namen | offen | | |
+| A3 Speicher | offen | | |
+| A4 Disk-Image-Adapter | offen | | |
+| A5 Dateisystem-Adapter | offen | | |
+| A6 Schlüsselbund | offen | | |
+| B1 Lauf-Pipeline | offen | | |
+| B2 Ziele | offen | | |
+| B3 Auslöser | offen | | |
+| B4 Editor: Quelle | offen | | |
+| B5 Editor: Ziel & Inspektor | offen | | |
+| B6 Fensterrahmen | offen | | |
+| B7 Assistent & Nebenfenster | offen | | |
+
+## Welle 3
+
+| Paket | Status | Branch | Notiz |
+|---|---|---|---|
+| C1 Composition Root | offen | | |
+| C2 CLI, Kurzbefehle, Dienste | offen | | |
+| C3 root-Helfer | offen | | |
+| C4 Skripte | offen | | |
+
+## Gates
+
+| Gate | Status |
+|---|---|
+| G0 Verträge eingefroren | offen |
+| G2 Alles gebaut, Stufe 1 grün | offen |
+| G3 App vollständig, nie gestartet | offen |
