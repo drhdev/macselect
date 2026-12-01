@@ -103,7 +103,7 @@ macselect läuft dauerhaft in der Menüleiste. Im Leerlauf soll es praktisch **0
 **Erlaubt** während Welle 0–3:
 - Lesende Befehle (`ls`, `cat`, `grep`, `man`, `git status/log/diff`, `xcodebuild -list`, `swift --version`).
 - `scripts/check.sh` und `scripts/clean.sh`.
-- `swift build`, `swift test` (nur Stufe 1) im Paketordner.
+- `swift build`, `swift test` (nur Stufe 1: Fakes, Dateizugriffe nur in `$TMPDIR/macselect-test-<UUID>`, im Teardown gelöscht) im Paketordner. Vom Nutzer am 01.12.2026 ausdrücklich für die gesamte Umsetzung freigegeben. Stufe-2-Tests bleiben deaktiviert bis Phase T.
 - `xcodebuild build` **nur** mit `-derivedDataPath .build/xcode` und `CODE_SIGNING_ALLOWED=NO`.
 - Schreiben nur im Projektordner und in eigenen Testordnern `$TMPDIR/macselect-test-<UUID>`, die der Test selbst wieder löscht.
 - Skripte aus `scripts/` nur mit `--dry-run`.
@@ -148,6 +148,6 @@ Zertifikat anlegen, Release bauen, nach `/Applications` installieren, Anmeldeobj
 
 ## 10. Kontext und Sitzungen
 
-- Automatisches Kompaktieren bei 25 % Kontextfüllung (`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=25` in `.claude/settings.json`; greift ab der nächsten Sitzung, sicherer zusätzlich per `export` in der Shell vor dem Start).
+- Früh kompaktieren: Zielwert 25 % Kontextfüllung (`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=25` in `.claude/settings.json`; greift ab der nächsten Sitzung, sicherer zusätzlich per `export` in der Shell vor dem Start). Der Befehl `/autocompact` nimmt keine Prozente, sondern ein Token-Fenster (mindestens 100k) oder `auto`.
 - Damit beim Kompaktieren nichts verloren geht: nach jedem Schritt `docs/arbeitsstand.md` aktualisieren und committen. Der Stand im Repo ist maßgeblich, nicht der Gesprächsverlauf.
 - Arbeitspakete an Subagenten delegieren, damit der Koordinator-Kontext klein bleibt.
