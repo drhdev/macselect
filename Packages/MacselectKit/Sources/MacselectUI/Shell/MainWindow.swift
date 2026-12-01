@@ -39,6 +39,7 @@ public struct MainWindow: View {
         }
         .sheet(isPresented: $isOnboardingPresented) {
             OnboardingView()
+                .presentsModally()
         }
     }
 

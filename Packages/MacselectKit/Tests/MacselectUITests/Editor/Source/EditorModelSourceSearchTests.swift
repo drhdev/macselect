@@ -97,6 +97,19 @@ struct EditorModelSourceSearchTests {
         #expect(editor.isSearchingSource == false)
     }
 
+    @Test func selectedItemsComeFromTheResultsWhileTheyAreShown() async throws {
+        let fileSystem = await makeFileSystem()
+        let editor = EditorModel(sourceLocation: home)
+        await search("report", in: editor, using: fileSystem)
+        let deep = try #require(editor.sourceSearchResults.first { $0.name == "Résumé report.txt" })
+        editor.sourceSelection = [deep.url]
+        #expect(editor.selectedSourceItems.map(\.url) == [deep.url])
+
+        editor.clearSourceSearch()
+        #expect(editor.sourceSelection.isEmpty)
+        #expect(editor.selectedSourceItems.isEmpty)
+    }
+
     @Test func resultsOfASearchWhoseTextChangedMeanwhileAreDropped() async {
         let inner = await makeFileSystem()
         let editor = EditorModel(sourceLocation: home)

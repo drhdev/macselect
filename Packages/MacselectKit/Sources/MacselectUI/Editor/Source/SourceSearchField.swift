@@ -16,6 +16,7 @@ struct SourceSearchField: View {
             TextField(text: $editor.sourceSearchText) {
                 Text("Search", bundle: .module)
             }
+            .editsText()
             .textFieldStyle(.plain)
             .focused($isFocused)
             .onExitCommand { editor.clearSourceSearch() }

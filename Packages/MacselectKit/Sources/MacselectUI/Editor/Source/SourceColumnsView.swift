@@ -76,6 +76,8 @@ private struct SourceAncestorColumn: View {
                     .tag(item.url)
             }
         }
+        // A click into any column activates the source pane, and Tab moves on to the target pane.
+        .paneFocus(.source, takesFocusOnActivation: false)
         .frame(minWidth: 140, idealWidth: 180, maxWidth: 240)
         .task(id: LoadKey(folder: folder, includeHidden: editor.showHiddenFiles)) {
             do {

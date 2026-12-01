@@ -16,6 +16,9 @@ public struct MacselectScenes: Scene {
                 .environment(\.services, appModel.services)
         }
         .commands { MacselectCommands() }
+        // Files opened from the Finder are imported by the app delegate, which brings this window forward
+        // itself; SwiftUI must not open another window for the open-document event.
+        .handlesExternalEvents(matching: [])
 
         Window(Text("Restore", bundle: .module), id: WindowID.restore) {
             RestoreView()

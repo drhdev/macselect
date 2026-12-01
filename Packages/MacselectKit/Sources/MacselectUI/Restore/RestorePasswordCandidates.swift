@@ -33,8 +33,8 @@ nonisolated enum RestorePasswordCandidates {
 
     /// The collections whose images could carry this file name.
     ///
-    /// `{host}` in a template is matched as any text, because the image may come from another Mac and the
-    /// window does not know this Mac's name.
+    /// `{host}` in a template (in any letter case, like every placeholder) is matched as any text, because the
+    /// image may come from another Mac and the window does not know this Mac's name.
     /// - Parameters:
     ///   - fileName: the last path component of the chosen image.
     ///   - collections: the collections of this Mac.
@@ -44,7 +44,7 @@ nonisolated enum RestorePasswordCandidates {
         forImageNamed fileName: String, in collections: [BackupCollection], fileNames: any FileNameRendering
     ) -> [BackupCollection] {
         collections.filter { collection in
-            let template = collection.action.fileNameTemplate.replacing("{host}", with: "{date}")
+            let template = collection.action.fileNameTemplate.replacing(#/\{host\}/#.ignoresCase(), with: "{date}")
             return fileNames.matches(fileName, template: template, collectionName: collection.name, hostName: "")
                 || fileNames.matches(
                     fileName, template: sparseBundleTemplate, collectionName: collection.name, hostName: "")

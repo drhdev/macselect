@@ -47,6 +47,7 @@ struct TargetNodeRow: View {
             TextField(text: $draft) {
                 Text("Name", bundle: .module)
             }
+            .editsText()
             .textFieldStyle(.roundedBorder)
             .focused($isNameFocused)
             .onAppear {

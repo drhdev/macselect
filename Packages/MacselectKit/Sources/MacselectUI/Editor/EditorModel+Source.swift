@@ -76,9 +76,11 @@ extension EditorModel {
         openSourceItem(item)
     }
 
-    /// The selected entries of the visible folder, in display order.
+    /// The selected entries in display order: of the search results while they are shown, otherwise of the
+    /// visible folder.
     var selectedSourceItems: [FileItem] {
-        sourceContents.filter { sourceSelection.contains($0.url) }
+        let shown = isSourceSearchActive ? sourceSearchResults : sourceContents
+        return shown.filter { sourceSelection.contains($0.url) }
     }
 
     /// Folders from the root down to the visible folder, for the path bar.

@@ -29,6 +29,8 @@ public final class AppModel {
         openMainWindow = opener
     }
     public private(set) var isLoaded = false
+    /// The one load of the stores; see `load()`.
+    @ObservationIgnored private var loadTask: Task<Void, Never>?
 
     public init(services: ServiceContainer) {
         self.services = services
@@ -44,14 +46,27 @@ public final class AppModel {
         runStates[id] ?? RunState(collectionID: id)
     }
 
-    /// Loads settings and collections from the stores.
+    /// Loads settings and collections from the stores, once. Later and concurrent calls await the same load, so
+    /// launch code and windows can call it freely and a later call never replaces collections added meanwhile.
     public func load() async {
+        if let loadTask {
+            await loadTask.value
+            return
+        }
+        let task = Task { await performLoad() }
+        loadTask = task
+        await task.value
+    }
+
+    private func performLoad() async {
+        var loadedSettings = settings
         do {
-            settings = try await services.settings.load()
+            loadedSettings = try await services.settings.load()
         } catch {
             presentedError = error
         }
         let result = await services.collections.loadAll()
+        settings = loadedSettings
         replaceCollections(result.collections)
         loadFailures = result.failures
         if selectedCollectionID == nil { selectedCollectionID = collections.first?.id }

@@ -83,23 +83,21 @@ final class CollectionDocumentOpener {
             "Opened \(imported.count, privacy: .public) of \(urls.count, privacy: .public) collection files")
     }
 
-    /// Adds the imported collections to the list, selects the last one and tells the triggers.
+    /// Adds the imported collections to the list and selects the last one. The import is undoable on the main
+    /// window's undo manager, the same stack the editor uses; `AppModel` also tells the triggers.
     private func add(_ imported: [BackupCollection]) {
-        let importedIDs = Set(imported.map(\.id))
-        let kept = appModel.collections.filter { !importedIDs.contains($0.id) }
-        appModel.replaceCollections(kept + imported)
-        appModel.selectedCollectionID = imported.last?.id
-        let snapshot = appModel.collections
-        let triggers = appModel.services.triggers
-        Task(priority: .utility) {
-            await triggers.collectionsDidChange(snapshot)
-        }
+        appModel.addImportedCollections(imported, undoManager: appModel.openEditor?.undoManager)
     }
 
-    /// Brings an open main window forward, or opens one. The main window shows the selection and the error.
+    /// Brings an open main window forward (also a minimized one), or opens one. The main window shows the
+    /// selection and the error.
     private func showMainWindow() {
         NSApplication.shared.activate()
-        if let window = NSApplication.shared.windows.first(where: { $0.isVisible && Self.isMainWindow($0) }) {
+        let existing = NSApplication.shared.windows.first { window in
+            (window.isVisible || window.isMiniaturized) && Self.isMainWindow(window)
+        }
+        if let window = existing {
+            if window.isMiniaturized { window.deminiaturize(nil) }
             window.makeKeyAndOrderFront(nil)
         } else {
             appModel.openMainWindow?()

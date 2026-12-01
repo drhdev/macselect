@@ -21,6 +21,8 @@ struct AppComposition {
     let triggers: any TriggerCoordinating
     /// Lets the launch cleanup leave alone the temporary image of a run the command-line tool is making.
     let runLock: CollectionRunLock
+    /// The resolvers' default maximum age; the app delegate connects it to the app model.
+    let defaultMaxAge: DefaultMaxAgeSource
 }
 
 /// Wires the real adapters into the service container (CLAUDE.md §4: adapters only here). Building the graph
@@ -52,9 +54,10 @@ enum CompositionRoot {
         let volumeEvents = DiskArbitrationVolumeObserver(volumes: volumes)
 
         // MARK: Facades
-        // Freshness warning for rules without their own maximum age (concept §4.4). Read on every resolution,
-        // so a change in Settings shows up in the next preview; an unreadable file means no default.
-        let defaultMaxAgeDays: @Sendable () async -> Int? = { try? await settings.load().defaultMaxAgeDays }
+        // Freshness warning for rules without their own maximum age (concept §4.4). Taken from the settings in
+        // memory on every resolution, so a change in Settings shows up in the next preview.
+        let defaultMaxAge = DefaultMaxAgeSource(settings: settings)
+        let defaultMaxAgeDays: @Sendable () async -> Int? = { await defaultMaxAge.value() }
         let previewResolver = CollectionResolver(
             fileSystem: reader, permissions: permissions, bookmarks: bookmarks, clock: clock, home: paths.userHome,
             defaultMaxAgeDays: defaultMaxAgeDays)
@@ -102,6 +105,6 @@ enum CompositionRoot {
         )
         return AppComposition(
             environment: environment, services: services, executor: executor, runner: runner, triggers: triggers,
-            runLock: runLock)
+            runLock: runLock, defaultMaxAge: defaultMaxAge)
     }
 }

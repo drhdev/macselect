@@ -6,11 +6,12 @@ import SwiftUI
 /// "Password" section of the "Where" popover: default or own password, and "ask on every backup".
 struct PasswordChoiceSection: View {
     let collection: BackupCollection
+    /// The main window's undo manager, passed in through the "Where" popover (not the popover window's own).
+    let undoManager: UndoManager?
 
     @Environment(AppModel.self) private var appModel
     @Environment(EditorModel.self) private var editor
     @Environment(\.services) private var services
-    @Environment(\.undoManager) private var undoManager
     @State private var hasOwnPassword = false
     @State private var isEnteringPassword = false
     @State private var password = ""
@@ -98,10 +99,13 @@ struct PasswordChoiceSection: View {
         Group {
             if isShowingPassword {
                 TextField(text: $password) { Text("New password", bundle: .module) }
+                    .editsText()
             } else {
                 SecureField(text: $password) { Text("New password", bundle: .module) }
+                    .editsText()
             }
             SecureField(text: $confirmation) { Text("Repeat password", bundle: .module) }
+                .editsText()
         }
         .textContentType(.newPassword)
         HStack {
@@ -160,7 +164,7 @@ struct PasswordChoiceSection: View {
 
 #Preview {
     Form {
-        PasswordChoiceSection(collection: SampleCollections.enpass)
+        PasswordChoiceSection(collection: SampleCollections.enpass, undoManager: nil)
     }
     .formStyle(.grouped)
     .frame(width: 400)

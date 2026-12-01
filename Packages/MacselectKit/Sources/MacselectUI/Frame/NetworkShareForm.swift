@@ -25,6 +25,7 @@ struct NetworkShareForm: View {
             TextField(text: $host, prompt: Text(verbatim: "nas.local")) {
                 Text("Server", bundle: .module)
             }
+            .editsText()
             .focused($focusedField, equals: .host)
             Picker(selection: $networkProtocol) {
                 Text(verbatim: "SMB").tag(Destination.NetworkProtocol.smb)
@@ -36,15 +37,18 @@ struct NetworkShareForm: View {
             TextField(text: $sharePath, prompt: Text(verbatim: "backup")) {
                 Text("Shared folder", bundle: .module)
             }
+            .editsText()
             .focused($focusedField, equals: .share)
             switch networkProtocol {
             case .smb:
                 TextField(text: $username) {
                     Text("User name", bundle: .module)
                 }
+                .editsText()
                 SecureField(text: $password) {
                     Text("Password", bundle: .module)
                 }
+                .editsText()
                 Text("The password is kept in your keychain.", bundle: .module)
                     .font(.caption)
                     .foregroundStyle(.secondary)

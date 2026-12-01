@@ -16,6 +16,7 @@ struct CollectionNameField: View {
         TextField(text: $draft) {
             Text("Collection name", bundle: .module)
         }
+        .editsText()
         .textFieldStyle(.plain)
         .font(font)
         .focused($isFocused)

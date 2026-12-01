@@ -25,10 +25,13 @@ extension SettingsModel {
     /// working copy when the collection is open there.
     /// - Parameters:
     ///   - collectionID: the collection the user picked.
-    ///   - undoManager: the settings window's undo manager.
+    ///   - undoManager: used only while the main window is closed. With the main window open, the undo step is
+    ///     registered on its undo manager, the one the editor uses for its own tree changes, so all changes of
+    ///     the collection share one ordered undo stack.
     func includeConfiguration(in collectionID: CollectionID, undoManager: UndoManager?) async {
         let services = appModel.services
         let editor = appModel.openEditor
+        let undoManager = editor?.undoManager ?? undoManager
         let home = services.paths.userHome
         var present: [URL] = []
         for url in ConfigurationInclusion.configurationURLs(paths: services.paths) {
@@ -75,11 +78,30 @@ extension SettingsModel {
 
     /// Sets the freshness warning for rules without a maximum age of their own; `nil` turns it off.
     /// Values outside `freshnessDays` are clamped.
-    func setDefaultMaxAgeDays(_ days: Int?) async {
+    ///
+    /// The value changes in memory at once, so quick stepper clicks build on each other; saves run strictly in
+    /// order. The open editor resolves its preview again with the new default.
+    /// - Returns: the save, for callers that wait for it; `nil` when nothing changed.
+    @discardableResult
+    func setDefaultMaxAgeDays(_ days: Int?) -> Task<Void, Never>? {
         let clamped = days.map { min(max($0, Self.freshnessDays.lowerBound), Self.freshnessDays.upperBound) }
-        guard clamped != settings.defaultMaxAgeDays else { return }
-        var updated = settings
-        updated.defaultMaxAgeDays = clamped
-        await save(updated)
+        guard clamped != settings.defaultMaxAgeDays else { return nil }
+        appModel.settings.defaultMaxAgeDays = clamped
+        let snapshot = appModel.settings
+        let store = appModel.services.settings
+        let previous = freshnessSaveTask
+        let task = Task(priority: .userInitiated) {
+            await previous?.value
+            do throws(MacselectError) {
+                try await store.save(snapshot)
+            } catch {
+                self.error = error
+            }
+        }
+        freshnessSaveTask = task
+        if let editor = appModel.openEditor {
+            editor.collectionDidChange(appModel: appModel, services: appModel.services)
+        }
+        return task
     }
 }

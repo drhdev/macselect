@@ -43,11 +43,12 @@ enum CommandLineComposition {
         let history = FileHistoryStore(paths: paths, reader: reader, writer: writer)
         let settings = FileSettingsStore(paths: paths, reader: reader, writer: writer)
         // One-shot process: no cache, so the run and the preview always see the current files (E24).
-        // Rules without their own maximum age use the default from the settings; unreadable means none.
+        // Rules without their own maximum age use the default from the settings, read once; unreadable means none.
+        let defaultMaxAge = CachedDefaultMaxAge(settings: settings)
         let resolver = CollectionResolver(
             fileSystem: reader, permissions: LocalPermissionChecker(userHome: home), bookmarks: bookmarks,
             clock: clock, home: home, cacheLifetime: 0,
-            defaultMaxAgeDays: { try? await settings.load().defaultMaxAgeDays })
+            defaultMaxAgeDays: { await defaultMaxAge.value() })
         let images = HdiutilDiskImageService(
             runner: SystemProcessRunner(),
             mountRoot: paths.temporaryRoot.appending(path: "Mounts", directoryHint: .isDirectory))

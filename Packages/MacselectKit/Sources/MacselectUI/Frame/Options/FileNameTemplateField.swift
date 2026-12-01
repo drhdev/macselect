@@ -19,6 +19,7 @@ struct FileNameTemplateField: View {
             TextField(text: $draft) {
                 Text("File name", bundle: .module)
             }
+            .editsText()
             .font(.body.monospaced())
             .focused($isFocused)
             .onSubmit(commit)
