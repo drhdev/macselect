@@ -26,7 +26,7 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 | A4 Disk image adapter | merged | ap/A4 | SystemProcessRunner + HdiutilDiskImageService, 29 Stage 1 tests, 4 Stage 2 disabled. Open: verify needs password (contract change pending) |
 | A5 File system adapter | merged | ap/A5 | Reader, Writer, Copier (copyfile + streaming SHA-256), bookmarks, volumes, FDA check (E23); 57 Stage 1 tests, 2 Stage 2 disabled |
 | A6 Keychain | merged | ap/A6 | KeychainSecretStore (generic/internet passwords, prefix per E18) + PasswordAssistant; 46 Stage 1 tests, 2 Stage 2 disabled |
-| B1 Run pipeline | in progress | ap/B1 | |
+| B1 Run pipeline | merged | ap/B1 | RunExecutor with per-collection queue, new-image and continuous modes, cleanup chain, manifest/README; 61 Stage 1 test cases. Integration notes in E24 |
 | B2 Destinations | in progress | ap/B2 | |
 | B3 Triggers | in progress | ap/B3 | |
 | B4 Editor: source | in progress | ap/B4 | |
