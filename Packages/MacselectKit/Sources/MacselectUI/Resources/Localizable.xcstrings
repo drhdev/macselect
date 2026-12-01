@@ -401,6 +401,16 @@
         }
       }
     },
+    "Archive": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiv"
+          }
+        }
+      }
+    },
     "Ask for the password on every backup": {
       "localizations": {
         "de": {
@@ -601,6 +611,36 @@
         }
       }
     },
+    "Blue": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blau"
+          }
+        }
+      }
+    },
+    "Book": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buch"
+          }
+        }
+      }
+    },
+    "Briefcase": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktentasche"
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "de": {
@@ -641,6 +681,16 @@
         }
       }
     },
+    "Card": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karte"
+          }
+        }
+      }
+    },
     "Catch up missed backups after waking up": {
       "localizations": {
         "de": {
@@ -657,6 +707,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nachgeholt"
+          }
+        }
+      }
+    },
+    "Change Color": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farbe ändern"
           }
         }
       }
@@ -747,6 +807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zeitplan ändern"
+          }
+        }
+      }
+    },
+    "Change Symbol": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbol ändern"
           }
         }
       }
@@ -921,6 +991,16 @@
         }
       }
     },
+    "Code": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code"
+          }
+        }
+      }
+    },
     "Collecting files…": {
       "localizations": {
         "de": {
@@ -977,6 +1057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sammlungen mit eigenem Passwort"
+          }
+        }
+      }
+    },
+    "Color": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farbe"
           }
         }
       }
@@ -1261,6 +1351,16 @@
         }
       }
     },
+    "Current Symbol": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktuelles Symbol"
+          }
+        }
+      }
+    },
     "Daily": {
       "localizations": {
         "de": {
@@ -1427,6 +1527,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ausblenden"
+          }
+        }
+      }
+    },
+    "Document": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokument"
           }
         }
       }
@@ -1981,6 +2091,16 @@
         }
       }
     },
+    "Gear": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zahnrad"
+          }
+        }
+      }
+    },
     "General": {
       "localizations": {
         "de": {
@@ -2061,6 +2181,36 @@
         }
       }
     },
+    "Gray": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grau"
+          }
+        }
+      }
+    },
+    "Green": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grün"
+          }
+        }
+      }
+    },
+    "Heart": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herz"
+          }
+        }
+      }
+    },
     "Helper for Protected Files": {
       "localizations": {
         "de": {
@@ -2107,6 +2257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Benutzerordner"
+          }
+        }
+      }
+    },
+    "House": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haus"
           }
         }
       }
@@ -2321,6 +2481,16 @@
         }
       }
     },
+    "Key": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlüssel"
+          }
+        }
+      }
+    },
     "Last modified": {
       "localizations": {
         "de": {
@@ -2357,6 +2527,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Orte"
+          }
+        }
+      }
+    },
+    "Mail": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail"
           }
         }
       }
@@ -2497,6 +2677,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verschoben – übernehmen?"
+          }
+        }
+      }
+    },
+    "Music": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik"
           }
         }
       }
@@ -3191,6 +3381,16 @@
         }
       }
     },
+    "Orange": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orange"
+          }
+        }
+      }
+    },
     "Origin": {
       "localizations": {
         "de": {
@@ -3341,12 +3541,42 @@
         }
       }
     },
+    "Person": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Person"
+          }
+        }
+      }
+    },
+    "Photo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto"
+          }
+        }
+      }
+    },
     "Pick a drive, a NAS on your network or any folder. You can add more later.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Wähle ein Laufwerk, ein NAS in deinem Netzwerk oder einen beliebigen Ordner. Weitere kannst du später hinzufügen."
+          }
+        }
+      }
+    },
+    "Pink": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pink"
           }
         }
       }
@@ -3387,6 +3617,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geschützt mit dem Standardpasswort, Version %lld"
+          }
+        }
+      }
+    },
+    "Purple": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lila"
           }
         }
       }
@@ -3467,6 +3707,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ursprünglichen Pfad nachbilden"
+          }
+        }
+      }
+    },
+    "Red": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rot"
           }
         }
       }
@@ -3931,6 +4181,16 @@
         }
       }
     },
+    "Shield": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schild"
+          }
+        }
+      }
+    },
     "Shortcuts": {
       "localizations": {
         "de": {
@@ -4041,6 +4301,16 @@
         }
       }
     },
+    "Show in Target": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Ziel zeigen"
+          }
+        }
+      }
+    },
     "Show or hide the inspector": {
       "localizations": {
         "de": {
@@ -4127,6 +4397,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bereiche stapeln"
+          }
+        }
+      }
+    },
+    "Star": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stern"
+          }
+        }
+      }
+    },
+    "Start this backup again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Sicherung erneut starten"
           }
         }
       }
@@ -4241,12 +4531,52 @@
         }
       }
     },
+    "Symbol": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbol"
+          }
+        }
+      }
+    },
+    "Symbol and Color…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbol und Farbe …"
+          }
+        }
+      }
+    },
     "Tabs": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Tabs"
+          }
+        }
+      }
+    },
+    "Teal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blaugrün"
+          }
+        }
+      }
+    },
+    "Terminal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal"
           }
         }
       }
@@ -4357,6 +4687,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oberste Ebene des Laufwerks"
+          }
+        }
+      }
+    },
+    "Try Again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
           }
         }
       }
@@ -4701,6 +5041,16 @@
         }
       }
     },
+    "Yellow": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelb"
+          }
+        }
+      }
+    },
     "You can always back up with “Back Up Now”.": {
       "localizations": {
         "de": {
@@ -4907,6 +5257,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "passenden Dateien"
+          }
+        }
+      }
+    },
+    "menu.go": {
+      "comment": "Title of the Go menu in the menu bar, as in the Finder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehe zu"
           }
         }
       }

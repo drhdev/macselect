@@ -109,7 +109,7 @@ struct MacselectCommands: Commands {
             Divider()
         }
 
-        CommandMenu(Text("Go", bundle: .module)) {
+        CommandMenu(Text("menu.go", bundle: .module)) {
             goCommands
         }
 
