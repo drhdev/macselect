@@ -1,3 +1,4 @@
+import AppIntents
 import AppKit
 import MacselectUI
 import UserNotifications
@@ -16,6 +17,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let appModel: AppModel
     private let activationPolicy = ActivationPolicyController()
     private let notificationResponder: NotificationResponder
+    /// "Add to macselect" in the Services menu.
+    private let servicesProvider: MacselectServicesProvider
+    /// Dropping files on the menu bar icon.
+    private let menuBarDrop: MenuBarDropTarget
     private var launchTask: Task<Void, Never>?
     private var isTerminating = false
 
@@ -23,7 +28,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         composition = CompositionRoot.makeComposition()
         appModel = AppModel(services: composition.services)
         notificationResponder = NotificationResponder(appModel: appModel)
+        servicesProvider = MacselectServicesProvider(appModel: appModel)
+        menuBarDrop = MenuBarDropTarget(appModel: appModel)
         super.init()
+        // `@Dependency` in the Shortcuts action and its entity query.
+        let appModel = appModel
+        AppDependencyManager.shared.add(dependency: appModel)
     }
 
     // MARK: Launch
@@ -35,6 +45,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         activationPolicy.start()
+        NSApp.servicesProvider = servicesProvider
+        menuBarDrop.install()
+        MacselectShortcuts.updateAppShortcutParameters()
         let composition = composition
         let appModel = appModel
         let mirror = AutomaticRunMirror(appModel: appModel)
@@ -64,6 +77,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         isTerminating = true
         launchTask?.cancel()
         activationPolicy.stop()
+        menuBarDrop.uninstall()
         let composition = composition
         Task(priority: .userInitiated) {
             await composition.triggers.stop()

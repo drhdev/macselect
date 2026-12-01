@@ -211,6 +211,16 @@
         }
       }
     },
+    "Add to Collection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu Sammlung hinzufügen"
+          }
+        }
+      }
+    },
     "Added": {
       "localizations": {
         "de": {
@@ -957,6 +967,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Regel erstellen"
+          }
+        }
+      }
+    },
+    "Create a collection in macselect first, then add files to it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lege zuerst in macselect eine Sammlung an und füge dann Dateien hinzu."
           }
         }
       }
@@ -2537,6 +2557,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nur neueste"
+          }
+        }
+      }
+    },
+    "Only files and folders can be added to macselect.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Dateien und Ordner können zu macselect hinzugefügt werden."
           }
         }
       }

@@ -17,6 +17,9 @@ public final class AppModel {
     public var loadFailures: [MacselectError] = []
     /// The error currently shown to the user.
     public var presentedError: MacselectError?
+    /// The main window's editor while the window is open, so files added from outside (Services menu, drop on
+    /// the menu bar icon) also reach its working copy and its undo stack.
+    @ObservationIgnored public weak var openEditor: EditorModel?
     public private(set) var isLoaded = false
 
     public init(services: ServiceContainer) {

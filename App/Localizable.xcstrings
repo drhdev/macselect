@@ -1,6 +1,46 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%lld collections": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Sammlungen"
+          }
+        }
+      }
+    },
+    "Back Up Collection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammlung sichern"
+          }
+        }
+      }
+    },
+    "Back up ${collection}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${collection} sichern"
+          }
+        }
+      }
+    },
+    "Backs up a macselect collection to its destinations, like “Back Up Now”.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichert eine macselect-Sammlung auf ihre Ziele, wie „Jetzt sichern“."
+          }
+        }
+      }
+    },
     "Backup of “%@” failed": {
       "localizations": {
         "de": {
@@ -31,6 +71,26 @@
         }
       }
     },
+    "Backup of “%@” started.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung von „%@“ gestartet."
+          }
+        }
+      }
+    },
+    "Collection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammlung"
+          }
+        }
+      }
+    },
     "Password needed for “%@”": {
       "localizations": {
         "de": {
@@ -51,6 +111,26 @@
         }
       }
     },
+    "The backup of “%@” failed: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sicherung von „%@“ ist fehlgeschlagen: %@"
+          }
+        }
+      }
+    },
+    "The backup of “%@” was cancelled.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sicherung von „%@“ wurde abgebrochen."
+          }
+        }
+      }
+    },
     "The disk image was written and verified.": {
       "localizations": {
         "de": {
@@ -67,6 +147,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diese Sammlung fragt bei jedem Lauf nach ihrem Passwort und kann deshalb nicht automatisch sichern. Öffne macselect und wähle „Jetzt sichern“."
+          }
+        }
+      }
+    },
+    "This collection no longer exists. Choose another collection in the shortcut.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Sammlung gibt es nicht mehr. Wähle im Kurzbefehl eine andere Sammlung."
+          }
+        }
+      }
+    },
+    "Wait Until Finished": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warten, bis fertig"
+          }
+        }
+      }
+    },
+    "Waits for the backup to end and fails the shortcut if the backup fails.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet auf das Ende der Sicherung und lässt den Kurzbefehl fehlschlagen, wenn sie fehlschlägt."
+          }
+        }
+      }
+    },
+    "“%@” asks for the password on every backup, which Shortcuts cannot do. Start it in macselect, or store the password in the keychain.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ fragt bei jeder Sicherung nach dem Passwort, das kann Kurzbefehle nicht. Starte sie in macselect oder speichere das Passwort im Schlüsselbund."
+          }
+        }
+      }
+    },
+    "“%@” has no destination yet. Add one in macselect under “Where?”.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ hat noch kein Ziel. Füge in macselect unter „Wohin?“ eines hinzu."
+          }
+        }
+      }
+    },
+    "“%@” is backed up, with warnings. The history in macselect has the details.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist gesichert, mit Warnungen. Details stehen im Verlauf von macselect."
+          }
+        }
+      }
+    },
+    "“%@” is backed up.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist gesichert."
+          }
+        }
+      }
+    },
+    "“%@” is being backed up right now. Try again when it has finished.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ wird gerade gesichert. Versuche es erneut, wenn die Sicherung fertig ist."
           }
         }
       }

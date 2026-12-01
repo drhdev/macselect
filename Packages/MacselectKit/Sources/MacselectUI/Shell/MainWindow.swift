@@ -25,6 +25,7 @@ public struct MainWindow: View {
         }
         .environment(editor)
         .task {
+            appModel.openEditor = editor
             if !appModel.isLoaded { await appModel.load() }
             editor.splitOrientation = appModel.settings.splitOrientation
             isOnboardingPresented = !appModel.settings.onboardingCompleted

@@ -1,0 +1,26 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Back up ${collection} with ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${collection} mit ${applicationName} sichern"
+          }
+        }
+      }
+    },
+    "Back up with ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit ${applicationName} sichern"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

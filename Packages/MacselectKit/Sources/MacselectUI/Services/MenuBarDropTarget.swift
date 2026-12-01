@@ -27,9 +27,11 @@ public final class MenuBarDropTarget {
     public convenience init(appModel: AppModel) {
         let anchor = AnchorBox()
         self.init(
-            intake: ExternalSourceIntake(appModel: appModel) { options in
-                await CollectionChooserMenu.choose(from: options, below: anchor.view)
-            })
+            intake: ExternalSourceIntake(
+                appModel: appModel,
+                chooser: { options in await CollectionChooserMenu.choose(from: options, below: anchor.view) },
+                editor: { [weak appModel] in appModel?.openEditor },
+                undoManager: { [weak appModel] in appModel?.openEditor?.undoManager }))
         self.anchor = anchor
     }
 

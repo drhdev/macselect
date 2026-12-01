@@ -4,6 +4,7 @@ import MacselectDestinations
 import MacselectDiskImage
 import MacselectEngine
 import MacselectFileSystem
+import MacselectHelperProtocol
 import MacselectKeychain
 import MacselectModel
 import MacselectPorts
@@ -57,8 +58,10 @@ enum CommandLineComposition {
                 constraints: TargetConstraintChecker(), images: images, destinations: destinations,
                 fileReader: reader, fileWriter: writer, fileCopier: copier, volumes: volumes, secrets: secrets,
                 settings: FileSettingsStore(paths: paths, reader: reader, writer: writer), history: history,
-                // The root helper client (C3) is not wired yet; root-only entries are skipped with a warning.
-                privilegedFiles: nil, clock: clock, paths: paths,
+                // Without an installed helper, root-only entries are skipped with a warning.
+                privilegedFiles: XPCPrivilegedFileReader(
+                    configuration: .forBundleIdentifier(bundle.bundleIdentifier), processRunner: SystemProcessRunner()),
+                clock: clock, paths: paths,
                 environment: RunEnvironment(hostName: hostName(), appVersion: version(of: bundle)),
                 activity: ProcessRunActivity()))
         // Deliberately no `removeOrphanedTemporaryImages()`: the app may be running a backup right now, and

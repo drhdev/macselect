@@ -15,12 +15,14 @@ public final class MacselectServicesProvider: NSObject {
         self.intake = intake
     }
 
-    /// Convenience for the app delegate: chooser at the mouse pointer, no editor link.
+    /// Convenience for the app delegate: chooser at the mouse pointer, linked with the open editor.
     public convenience init(appModel: AppModel) {
         self.init(
-            intake: ExternalSourceIntake(appModel: appModel) { options in
-                await CollectionChooserMenu.choose(from: options)
-            })
+            intake: ExternalSourceIntake(
+                appModel: appModel,
+                chooser: { options in await CollectionChooserMenu.choose(from: options) },
+                editor: { [weak appModel] in appModel?.openEditor },
+                undoManager: { [weak appModel] in appModel?.openEditor?.undoManager }))
     }
 
     /// Selector `addToMacselect:userData:error:`, matching `NSMessage = addToMacselect`.
