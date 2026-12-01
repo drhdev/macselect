@@ -51,6 +51,7 @@ All ports are `Sendable`. Methods with side effects throw `MacselectError` (`thr
 | `Notifying` | `System/Notifying.swift` | C1 | `RecordingNotifier` |
 | `LoginItemManaging` | `System/LoginItemManaging.swift` | B3 | `FakeLoginItemManager` |
 | `PrivilegedFileReading` | `System/PrivilegedFileReading.swift` | C3 (client) | `FakePrivilegedFileReader` |
+| `RunActivityAsserting` | `System/RunActivityAsserting.swift` | C1 (ProcessInfo); default `NoRunActivity` | `NoRunActivity` |
 
 ### Facades (core logic)
 
@@ -66,6 +67,7 @@ All ports are `Sendable`. Methods with side effects throw `MacselectError` (`thr
 
 - `AppPaths` (`Environment/AppPaths.swift`): the only source of paths. `MACSELECT_HOME` overrides the root folder, dev builds use `macselect-dev`.
 - `SecretData` (`Secrets/SecretData.swift`): passwords, never stored as `String`, never logged, `description` is `<secret>`. Passed to `hdiutil` only via stdin (`ProcessRequest.standardInput`).
+- `ManifestCoding` (`MacselectModel`): the one date coding (ISO 8601 with fractional seconds) for the image manifest; the run pipeline writes and the restore window reads with it (E27).
 - `MacselectError` (`MacselectModel/Errors/`): one error type for all module boundaries, with message, hint on what to do and technical detail. Texts in the model's String Catalog (English source, German translation).
 
 ## 3. Helper contract

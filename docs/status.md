@@ -14,7 +14,7 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 | W0.6 | Test support | done | Fakes for all ports, facade stubs, `SampleCollections`, 48 tests green |
 | W0.7 | UI skeleton | done | `ServiceContainer`, `AppModel`, `RunState`, `EditorModel`, main window and scenes, DesignSystem, placeholders at all docking points, catalogs EN/DE, 56 tests green |
 | W0.8 | Architecture document, Gate G0 | done | `docs/architecture.md`, `scripts/check.sh` green |
-| W0.9 | Contract changes after G2 (E27) | in progress | ap/W0.9 |
+| W0.9 | Contract changes after G2 (E27) | done | All 9 items of E27; `TargetConstraintChecking.problems` takes `fileName:`; `noDestinations` replaces `destinationUnreachable` for an empty list; manifest dates ISO 8601 only; `matches` default is `false`; tabs keep their place and history; check.sh green |
 | – | Project language English | done | Docs, code, scripts and commits in English; UI catalogs with English source and German translation (E17) |
 
 ## Wave 1 and 2
