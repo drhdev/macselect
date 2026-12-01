@@ -76,7 +76,7 @@ struct FileNameRendererTests {
         "", "   ", "{collection", "collection}", "{{date}}", "{foo}.dmg", "{counter:0}", "{counter:x}", "{date:}",
     ])
     func invalidTemplates(template: String) {
-        guard case .invalidRule(let reason) = renderer.validate(template) else {
+        guard case .invalidFileNameTemplate(let reason) = renderer.validate(template) else {
             Issue.record("expected a validation error for \(template)")
             return
         }

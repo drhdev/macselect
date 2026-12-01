@@ -11,6 +11,12 @@ public final class StubFileNameRenderer: FileNameRendering, Sendable {
     }
 
     public func validate(_ template: String) -> MacselectError? { nil }
+
+    /// Matches exactly the name `render` produces for this collection, ignoring case.
+    public func matches(_ fileName: String, template: String, collectionName: String, hostName: String) -> Bool {
+        let rendered = template.replacing("{collection}", with: collectionName)
+        return fileName.caseInsensitiveCompare(rendered) == .orderedSame
+    }
 }
 
 /// Deletes nothing.
@@ -34,7 +40,9 @@ public final class StubConstraintChecker: TargetConstraintChecking, Sendable {
         resolved.totalBytes
     }
 
-    public func problems(imageBytes: Int64, volume: VolumeInfo, destinationName: String) -> [MacselectError] {
+    public func problems(imageBytes: Int64, volume: VolumeInfo, destinationName: String, fileName: String)
+        -> [MacselectError]
+    {
         fixedProblems
     }
 }

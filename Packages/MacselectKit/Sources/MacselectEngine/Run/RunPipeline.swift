@@ -65,6 +65,8 @@ struct RunPipeline: Sendable {
     }
 
     private func perform(_ tally: inout RunTally) async throws(MacselectError) {
+        // Checked before anything else: without a destination there is nothing to resolve or build.
+        guard !collection.destinations.isEmpty else { throw .noDestinations(collectionName: collection.name) }
         reporter.begin(.resolving)
         let resolved = try await dependencies.resolver.resolve(collection)
         tally.issues = resolved.issues
@@ -74,7 +76,6 @@ struct RunPipeline: Sendable {
         let (password, stamp) = try await runPassword()
         tally.password = stamp
         if let problem = dependencies.fileNames.validate(action.fileNameTemplate) { throw problem }
-        guard !collection.destinations.isEmpty else { throw .destinationUnreachable(name: collection.name) }
         let estimate = dependencies.constraints.estimatedImageBytes(for: resolved, action: action)
         let prepared = try await prepareDestinations(&tally)
         try checkCancellation()

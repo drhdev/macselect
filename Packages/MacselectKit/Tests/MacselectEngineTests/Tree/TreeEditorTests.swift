@@ -128,7 +128,12 @@ struct TreeEditorTests {
 
     @Test func renameToEmptyNameFails() {
         let tree = Self.sampleTree()
-        #expect(throws: MacselectError.self) { try editor.rename(tree[0].id, to: " ", in: tree) }
+        #expect(throws: MacselectError.invalidTreeEdit(reason: "A name must not be empty.")) {
+            try editor.rename(tree[0].id, to: " ", in: tree)
+        }
+        #expect(throws: MacselectError.invalidTreeEdit(reason: "The entry no longer exists in the target tree.")) {
+            try editor.rename(NodeID(), to: "x", in: tree)
+        }
     }
 
     // MARK: - Move

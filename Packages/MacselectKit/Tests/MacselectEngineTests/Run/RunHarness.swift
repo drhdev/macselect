@@ -35,13 +35,14 @@ struct RunHarness {
     func executor(
         resolved: ResolvedCollection? = nil, resolverError: MacselectError? = nil,
         constraints: any TargetConstraintChecking = StubConstraintChecker(),
-        retention: any RetentionPlanning = RetentionPlanner(), withHelper: Bool = true,
+        retention: any RetentionPlanning = RetentionPlanner(),
+        fileNames: any FileNameRendering = FileNameRenderer(), withHelper: Bool = true,
         activity: any RunActivityAsserting = NoRunActivity()
     ) -> RunExecutor {
         RunExecutor(
             dependencies: RunDependencies(
                 resolver: StubCollectionResolver(result: resolved, error: resolverError),
-                fileNames: FileNameRenderer(), retention: retention, constraints: constraints, images: images,
+                fileNames: fileNames, retention: retention, constraints: constraints, images: images,
                 destinations: destinations, fileReader: fileSystem, fileWriter: files, fileCopier: files,
                 volumes: volumes, secrets: secrets, settings: settings, history: history,
                 privilegedFiles: withHelper ? helper : nil, clock: clock, paths: paths,

@@ -32,8 +32,8 @@ extension RunPipeline {
         let due = await destinationsDueForFullImage(synchronized, weeks: weeks)
         guard !due.isEmpty else { return }
         do {
-            try await checkTemporarySpace(estimate: estimate)
             let fileName = await imageFileName(for: due)
+            try await checkTemporarySpace(estimate: estimate, fileName: fileName)
             let built = try await buildInTemporaryFolder(
                 resolved: resolved, password: password, stamp: stamp, estimate: estimate, fileName: fileName,
                 tally: &tally)

@@ -27,16 +27,17 @@ extension RunPipeline {
         return prepared
     }
 
-    /// Keeps the destinations that have room for `requiredBytes` and respect their file system limits.
+    /// Keeps the destinations that have room for `requiredBytes` and respect their file system limits for
+    /// an image called `fileName`.
     func destinationsWithRoom(
-        _ prepared: [PreparedDestination], requiredBytes: Int64, tally: inout RunTally
+        _ prepared: [PreparedDestination], requiredBytes: Int64, fileName: String, tally: inout RunTally
     ) async -> [PreparedDestination] {
         var usable: [PreparedDestination] = []
         for item in prepared {
             var volume = item.session.volume
             if let available = try? await item.session.availableBytes() { volume.availableBytes = available }
             let problems = dependencies.constraints.problems(
-                imageBytes: requiredBytes, volume: volume, destinationName: item.name)
+                imageBytes: requiredBytes, volume: volume, destinationName: item.name, fileName: fileName)
             if let problem = problems.first {
                 tally.record(item.id, .failed(problem))
             } else {
@@ -47,10 +48,10 @@ extension RunPipeline {
     }
 
     /// The local temporary folder needs room for the sparse image and the converted image.
-    func checkTemporarySpace(estimate: Int64) async throws(MacselectError) {
+    func checkTemporarySpace(estimate: Int64, fileName: String) async throws(MacselectError) {
         let volume = try await dependencies.volumes.volume(containing: dependencies.paths.temporaryRoot)
         let problems = dependencies.constraints.problems(
-            imageBytes: 2 * estimate, volume: volume, destinationName: volume.name)
+            imageBytes: 2 * estimate, volume: volume, destinationName: volume.name, fileName: fileName)
         if let problem = problems.first { throw problem }
     }
 

@@ -103,6 +103,19 @@ struct RunPreflightTests {
         #expect(await harness.isClean())
     }
 
+    @Test("A file system limit names the image file, not the destination")
+    func fileTooLargeNamesTheImage() async throws {
+        let harness = RunHarness()
+        let collection = RunHarness.collection(destinations: [await harness.destination("Stick")])
+        let resolved = await harness.resolution(for: collection, files: ["a.txt": "alpha"])
+
+        let snapshots = await RunHarness.run(
+            harness.executor(resolved: resolved, constraints: FAT32Checker()), RunHarness.request(collection))
+
+        #expect(snapshots.outcome == .failed(.fileTooLargeForFileSystem(fileName: "Notes_1.dmg", fileSystem: "FAT32")))
+        #expect(await harness.isClean())
+    }
+
     @Test("Resolver errors, missing destinations and invalid templates fail the run")
     func preflightErrors() async throws {
         let harness = RunHarness()
@@ -112,14 +125,17 @@ struct RunPreflightTests {
             harness.executor(resolverError: resolverError), RunHarness.request(plain))
         #expect(failing.outcome == .failed(resolverError))
 
+        // Checked before the resolver and the password: the resolver error must not win.
         let empty = RunHarness.collection(destinations: [])
-        let noDestinations = await RunHarness.run(harness.executor(), RunHarness.request(empty))
-        #expect(noDestinations.outcome == .failed(.destinationUnreachable(name: "Notes")))
+        let noDestinations = await RunHarness.run(
+            harness.executor(resolverError: resolverError), RunHarness.request(empty))
+        #expect(noDestinations.outcome == .failed(.noDestinations(collectionName: "Notes")))
+        #expect(noDestinations.allSatisfy { $0.phase != .resolving })
 
         let broken = RunHarness.collection(
             destinations: [await harness.destination("Other")], action: Action(fileNameTemplate: "{bogus}.dmg"))
         let invalid = await RunHarness.run(harness.executor(), RunHarness.request(broken))
-        guard case .failed(.invalidRule) = invalid.outcome else {
+        guard case .failed(.invalidFileNameTemplate) = invalid.outcome else {
             Issue.record("Expected an invalid template, got \(String(describing: invalid.outcome))")
             return
         }
@@ -156,5 +172,16 @@ struct RunPreflightTests {
         #expect(names.count == 2)
         #expect(names.contains { $0.hasPrefix("/Backups/Local/Notes-") && $0.hasSuffix(".dmg") })
         #expect(await harness.fileSystem.contents(of: "/Backups/Local/Notes.dmg") == Data("old".utf8))
+    }
+}
+
+/// Treats every destination as a FAT32 stick that is too small for any image.
+private struct FAT32Checker: TargetConstraintChecking {
+    func estimatedImageBytes(for resolved: ResolvedCollection, action: Action) -> Int64 { 5_000_000_000 }
+
+    func problems(imageBytes: Int64, volume: VolumeInfo, destinationName: String, fileName: String)
+        -> [MacselectError]
+    {
+        [.fileTooLargeForFileSystem(fileName: fileName, fileSystem: "FAT32")]
     }
 }

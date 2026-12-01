@@ -24,6 +24,16 @@ public protocol FileNameRendering: Sendable {
     func render(_ template: String, context: FileNameContext) -> String
     /// Whether the template is usable; returns a message for the editor otherwise.
     func validate(_ template: String) -> MacselectError?
+    /// Whether `fileName` could have been rendered from `template` for this collection and Mac, at any date
+    /// and counter. Retention deletes only files that carry the image marker and match (E21).
+    func matches(_ fileName: String, template: String, collectionName: String, hostName: String) -> Bool
+}
+
+extension FileNameRendering {
+    /// Default for conformers that can't recognize their names: nothing matches, so nothing is ever deleted.
+    public func matches(_ fileName: String, template: String, collectionName: String, hostName: String) -> Bool {
+        false
+    }
 }
 
 /// Decides which older images to delete at a destination. Only files macselect created are ever
@@ -38,5 +48,6 @@ public protocol TargetConstraintChecking: Sendable {
     /// Estimated size of the final image, used for the sparse image and space checks.
     func estimatedImageBytes(for resolved: ResolvedCollection, action: Action) -> Int64
     /// Problems that prevent writing to this volume; empty when everything fits.
-    func problems(imageBytes: Int64, volume: VolumeInfo, destinationName: String) -> [MacselectError]
+    func problems(imageBytes: Int64, volume: VolumeInfo, destinationName: String, fileName: String)
+        -> [MacselectError]
 }
