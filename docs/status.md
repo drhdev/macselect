@@ -24,7 +24,7 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 | A2 Target tree and names | merged | ap/A2 | TreeEditor, FileNameRenderer/Sanitizer, RetentionPlanner, TargetConstraintChecker; 81 Stage 1 tests. Open: error cases (E22) |
 | A3 Store | merged | ap/A3 | File{Collection,Settings,History}Store via FileSystemReading/FileWriting; quarantine, migration with .bak, JSONL rotation; 42 Stage 1 tests |
 | A4 Disk image adapter | merged | ap/A4 | SystemProcessRunner + HdiutilDiskImageService, 29 Stage 1 tests, 4 Stage 2 disabled. Open: verify needs password (contract change pending) |
-| A5 File system adapter | in progress | ap/A5 | |
+| A5 File system adapter | merged | ap/A5 | Reader, Writer, Copier (copyfile + streaming SHA-256), bookmarks, volumes, FDA check (E23); 57 Stage 1 tests, 2 Stage 2 disabled |
 | A6 Keychain | merged | ap/A6 | KeychainSecretStore (generic/internet passwords, prefix per E18) + PasswordAssistant; 46 Stage 1 tests, 2 Stage 2 disabled |
 | B1 Run pipeline | in progress | ap/B1 | |
 | B2 Destinations | open | | |
