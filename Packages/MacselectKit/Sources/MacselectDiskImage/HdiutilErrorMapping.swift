@@ -49,7 +49,7 @@ enum HdiutilErrorMapping {
 
     /// Standard error (or output if error is empty), trimmed and shortened, with the exit code.
     static func detailText(_ result: ProcessResult) -> String {
-        let errorText = String(decoding: result.standardError, as: UTF8.self)
+        let errorText = withoutDeprecationNotices(String(decoding: result.standardError, as: UTF8.self))
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let text =
             errorText.isEmpty
@@ -57,5 +57,13 @@ enum HdiutilErrorMapping {
             : errorText
         let shortened = text.count > maximumDetailLength ? String(text.prefix(maximumDetailLength)) + "…" : text
         return shortened.isEmpty ? "exit code \(result.exitCode)" : "\(shortened) (exit code \(result.exitCode))"
+    }
+
+    /// macOS 27 prints deprecation notices for several hdiutil verbs on stderr (recommending `diskutil image`).
+    /// They are not errors (only the exit code decides) and would hide the real message, so they are dropped.
+    static func withoutDeprecationNotices(_ text: String) -> String {
+        text.split(separator: "\n", omittingEmptySubsequences: false)
+            .filter { !$0.localizedCaseInsensitiveContains("deprecat") }
+            .joined(separator: "\n")
     }
 }

@@ -44,10 +44,22 @@ enum HdiutilPropertyList {
 
     private static func object(_ data: Data, operation: String) throws(MacselectError) -> Any {
         do {
-            return try PropertyListSerialization.propertyList(from: data, options: [], format: nil)
+            return try PropertyListSerialization.propertyList(
+                from: propertyListPart(of: data), options: [], format: nil)
         } catch {
             throw .diskImageFailed(operation: operation, detail: "Unreadable property list output.")
         }
+    }
+
+    /// The output from the XML declaration (or `<plist`) on; text a newer hdiutil prints before it, such as a
+    /// deprecation notice, is ignored.
+    static func propertyListPart(of data: Data) -> Data {
+        for marker in ["<?xml", "<plist"] {
+            if let range = data.firstRange(of: Data(marker.utf8)) {
+                return data[range.lowerBound...]
+            }
+        }
+        return data
     }
 
     static func entities(_ dictionary: [String: Any]) -> [Entity] {

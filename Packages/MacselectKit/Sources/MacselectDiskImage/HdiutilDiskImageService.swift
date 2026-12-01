@@ -74,15 +74,33 @@ public struct HdiutilDiskImageService: DiskImageServicing {
 
     /// Converts into a read-only, AES-256 encrypted image: `ULFO` (LZFSE) or `UDRO` (no compression).
     ///
-    /// The passphrase is written twice: once to open the source, once for the new image.
+    /// The source is attached read-only (passphrase once on stdin), the new image is created from its volume
+    /// (passphrase once on stdin), and the source is detached in every case, also on failure or cancellation.
+    /// See `HdiutilArguments.createFromFolder` for why this replaces `hdiutil convert`.
     /// - Returns: the path hdiutil created (it may append `.dmg`).
     public func convert(_ request: ConvertImageRequest, password: SecretData) async throws(MacselectError) -> URL {
-        let input = try PassphraseInput.make([password, password])
-        let result = try await run(
-            HdiutilArguments.convert(request), input: input, operation: .convert, image: request.destination,
-            lowPriority: request.lowPriority)
-        return try HdiutilPropertyList.createdPaths(result.standardOutput, operation: "convert").first
-            ?? request.destination
+        let input = try PassphraseInput.make([password])
+        try prepareMountRoot()
+        let attached = try await run(
+            HdiutilArguments.attachReadOnly(request.source, mountRoot: mountRoot), input: input, operation: .attach,
+            image: request.source, lowPriority: request.lowPriority)
+        let source = try HdiutilPropertyList.mountedImage(attached.standardOutput, image: request.source)
+
+        let outcome: Result<URL, MacselectError>
+        do throws(MacselectError) {
+            let arguments = HdiutilArguments.createFromFolder(
+                source.mountPoint, volumeName: Self.volumeName(of: source), format: request.format,
+                destination: request.destination)
+            let result = try await run(
+                arguments, input: input, operation: .convert, image: request.destination,
+                lowPriority: request.lowPriority)
+            let created = try HdiutilPropertyList.createdPaths(result.standardOutput, operation: "convert").first
+            outcome = .success(created ?? request.destination)
+        } catch {
+            outcome = .failure(error)
+        }
+        try await detachAfterConversion(source, succeeded: (try? outcome.get()) != nil)
+        return try outcome.get()
     }
 
     /// Verifies the internal checksum of an encrypted read-only image.
@@ -128,6 +146,29 @@ public struct HdiutilDiskImageService: DiskImageServicing {
             throw error
         }
         return result
+    }
+
+    /// Detaches the conversion source. A failed normal detach is retried with `-force`; after a successful
+    /// conversion a remaining failure is thrown, after a failed one the original error wins.
+    private func detachAfterConversion(_ source: MountedImage, succeeded: Bool) async throws(MacselectError) {
+        do throws(MacselectError) {
+            try await detach(source, force: false)
+        } catch {
+            do throws(MacselectError) {
+                try await detach(source, force: true)
+            } catch {
+                if succeeded { throw error }
+            }
+        }
+    }
+
+    /// The volume name of the attached source, so the final image keeps it; the image file name otherwise.
+    static func volumeName(of mounted: MountedImage) -> String {
+        let values = try? mounted.mountPoint.resourceValues(forKeys: [.isVolumeKey, .volumeNameKey])
+        if values?.isVolume == true, let name = values?.volumeName, !name.isEmpty {
+            return name
+        }
+        return mounted.imageURL.deletingPathExtension().lastPathComponent
     }
 
     /// Scheduled runs call at `.utility` or lower; their hdiutil processes then run at background priority.

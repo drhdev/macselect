@@ -42,15 +42,45 @@ enum HdiutilArguments {
         ["detach", devicePath] + (force ? ["-force"] : [])
     }
 
-    /// `convert <source> -format ULFO|UDRO -encryption AES-256 -stdinpass -plist -o <destination>`
-    static func convert(_ request: ConvertImageRequest) -> [String] {
+    /// `attach -readonly -nobrowse -mountrandom <root> -owners on -stdinpass -plist <image>`
+    ///
+    /// Opens the encrypted source of a conversion; the passphrase on stdin unlocks it.
+    static func attachReadOnly(_ image: URL, mountRoot: URL) -> [String] {
         [
-            "convert", path(request.source),
-            "-format", imageFormat(request.format),
-            "-encryption", encryption,
+            "attach",
+            "-readonly",
+            "-nobrowse",
+            "-mountrandom", path(mountRoot),
+            "-owners", "on",
             "-stdinpass",
             "-plist",
-            "-o", path(request.destination),
+            path(image),
+        ]
+    }
+
+    /// `create -srcfolder <mounted source> -format ULFO|UDRO -fs APFS -volname <name> -encryption AES-256
+    /// -stdinpass -anyowners -noatomic -plist <destination>`
+    ///
+    /// Builds the final read-only image from the attached (already unlocked) source volume, so hdiutil
+    /// reads exactly one passphrase from stdin: the one for the new image. `hdiutil convert` of an encrypted
+    /// source into an encrypted destination would need two passphrases, but `-stdinpass` reads only one
+    /// (T1 run 1: "convert canceled"). `-noatomic` writes directly to the destination, so the cleanup of a
+    /// cancelled run finds every partial file there.
+    static func createFromFolder(
+        _ folder: URL, volumeName: String, format: FinalImageFormat, destination: URL
+    ) -> [String] {
+        [
+            "create",
+            "-srcfolder", path(folder),
+            "-format", imageFormat(format),
+            "-fs", fileSystem,
+            "-volname", volumeName,
+            "-encryption", encryption,
+            "-stdinpass",
+            "-anyowners",
+            "-noatomic",
+            "-plist",
+            path(destination),
         ]
     }
 

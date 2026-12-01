@@ -53,34 +53,17 @@ struct KeychainSystemTests {
 
     // MARK: - Ledger
 
-    /// Appends a JSON line (kind, identifier, path) before the item is created.
+    /// Records the item in the shared ledger before it is created.
     private func recordInLedger(_ key: SecretKey) throws {
-        let ledgerURL = try #require(SystemTests.ledgerURL)
         let builder = KeychainQueryBuilder(prefix: prefix)
-        let entry: [String: String]
         switch key {
         case .imagePassword(let ref, let version):
             let account = KeychainQueryBuilder.account(for: ref, version: version)
-            entry = [
-                "kind": "keychain-generic-password",
-                "identifier": "\(builder.imagePasswordService)/\(account)",
-                "path": "",
-            ]
+            try TestLedger.record(
+                kind: .keychainGenericPassword, identifier: "\(builder.imagePasswordService)/\(account)")
         case .networkCredential(let url, let username):
-            entry = [
-                "kind": "keychain-internet-password",
-                "identifier": "\(prefix.rawValue)/\(username)@\(url.absoluteString)",
-                "path": "",
-            ]
+            try TestLedger.record(
+                kind: .keychainInternetPassword, identifier: "\(prefix.rawValue)/\(username)@\(url.absoluteString)")
         }
-        var line = try JSONSerialization.data(withJSONObject: entry, options: [.sortedKeys])
-        line.append(UInt8(ascii: "\n"))
-        if !FileManager.default.fileExists(atPath: ledgerURL.path(percentEncoded: false)) {
-            try Data().write(to: ledgerURL, options: .atomic)
-        }
-        let handle = try FileHandle(forWritingTo: ledgerURL)
-        defer { try? handle.close() }
-        try handle.seekToEnd()
-        try handle.write(contentsOf: line)
     }
 }

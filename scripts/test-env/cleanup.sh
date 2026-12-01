@@ -27,7 +27,8 @@ Usage: scripts/test-env/cleanup.sh [--ledger <file>] [--dry-run] [--help]
    local.macselect.test., dev keychain items (local.macselect.dev) created after the
    snapshot, launchd jobs of the dev IDs, the dev helper (scripts/helper-uninstall.sh
    --dev), dev app traces in ~/Library, Launch Services entries of the dev app,
-   privacy permissions of the dev IDs (tccutil reset All), Xcode DerivedData macselect-*.
+   privacy permissions of the dev IDs (tccutil reset All; an ID that was never
+   registered counts as reset), Xcode DerivedData macselect-*.
 
 Runs every step even if one fails, exits non-zero if anything could not be removed.
 Idempotent: a second run finds nothing left. On success the ledger moves to
@@ -180,6 +181,25 @@ bootout_gui_job() {
             ;;
     esac
     ms_run "$MS_LAUNCHCTL" bootout "gui/$UID_NUMBER/$label" 2>/dev/null || note_failure "Could not stop launchd job $label."
+}
+
+# tccutil exits with OSStatus -10814 ("No such bundle identifier") for an ID that was never registered with
+# Launch Services. Such an ID cannot hold any permission, so there is nothing to reset.
+reset_privacy_permissions() {
+    local id="$1" output status=0
+    if [[ $MS_DRY_RUN -eq 1 ]]; then
+        ms_run "$MS_TCCUTIL" reset All "$id"
+        return 0
+    fi
+    output="$("$MS_TCCUTIL" reset All "$id" 2>&1)" || status=$?
+    if [[ $status -eq 0 ]]; then
+        return 0
+    fi
+    if [[ $output == *-10814* || $output == *"No such bundle identifier"* ]]; then
+        ms_info "$id is not registered with Launch Services; no privacy permissions to reset."
+        return 0
+    fi
+    note_failure "tccutil reset All $id failed (exit code $status): $output"
 }
 
 # MARK: - 1. Ledger
@@ -348,18 +368,15 @@ ms_step "Unregister the dev app from Launch Services"
     ms_capture_launch_services
 } | "$MS_SORT" -u | while IFS= read -r app; do
     [[ -n $app ]] || continue
-    if [[ -e $app || $MS_DRY_RUN -eq 1 ]]; then
-        ms_run "$MS_LSREGISTER" -u "$app" || ms_warn "Could not unregister $app."
-    else
-        # A bundle that no longer exists: -gc drops stale records.
-        ms_run "$MS_LSREGISTER" -gc || ms_warn "lsregister -gc failed."
-    fi
+    # -u also drops the record of a bundle that no longer exists (e.g. a build in a removed worktree);
+    # -gc does not remove such records.
+    ms_run "$MS_LSREGISTER" -u "$app" || ms_warn "Could not unregister $app."
 done
 report "lsregister-unregister"
 
 ms_step "Reset privacy permissions of the dev IDs"
 for id in "$MS_DEV_APP_ID" "$MS_DEV_CLI_ID"; do
-    ms_run "$MS_TCCUTIL" reset All "$id" >/dev/null || note_failure "tccutil reset All $id failed."
+    reset_privacy_permissions "$id"
 done
 report "tccutil-reset"
 

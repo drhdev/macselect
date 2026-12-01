@@ -43,16 +43,47 @@ struct HdiutilErrorMappingTests {
     }
 
     @Test func existingDestinationIsAWriteFailure() async throws {
-        let runner = await failing("convert", message: "hdiutil: convert failed - File exists")
-        let service = HdiutilDiskImageService(runner: runner, mountRoot: URL(filePath: "/tmp/unused"))
-        let request = ConvertImageRequest(
-            source: URL(filePath: "/tmp/a.sparseimage"), destination: Self.image, format: .compressed)
-        await #expect(
-            throws: MacselectError.writeFailed(
-                path: "/tmp/macselect-test/Keys.dmg", detail: "hdiutil: convert failed - File exists (exit code 1)")
-        ) {
-            _ = try await service.convert(request, password: SecretData("pw"))
+        try await TestDirectory.with { directory in
+            let runner = await failing("create", message: "hdiutil: create failed - File exists")
+            await runner.respond(toVerb: "attach", output: HdiutilFixtures.attachOutput)
+            let service = HdiutilDiskImageService(runner: runner, mountRoot: directory)
+            let request = ConvertImageRequest(
+                source: URL(filePath: "/tmp/a.sparseimage"), destination: Self.image, format: .compressed)
+            await #expect(
+                throws: MacselectError.writeFailed(
+                    path: "/tmp/macselect-test/Keys.dmg", detail: "hdiutil: create failed - File exists (exit code 1)")
+            ) {
+                _ = try await service.convert(request, password: SecretData("pw"))
+            }
         }
+    }
+
+    @Test func deprecationNoticesAreNotPartOfTheDetail() {
+        let result = ProcessResult(
+            exitCode: 1, standardOutput: Data(),
+            standardError: Data(
+                """
+                hdiutil: convert -format is deprecated. Use diskutil image create from instead.
+                hdiutil: convert failed - Authentication error
+                """.utf8))
+        #expect(
+            HdiutilErrorMapping.detailText(result) == "hdiutil: convert failed - Authentication error (exit code 1)")
+    }
+
+    @Test func deprecationNoticeOnStandardErrorDoesNotFailASuccessfulCall() async throws {
+        let runner = RecordingProcessRunner()
+        await runner.respond(
+            toVerb: "info", output: HdiutilFixtures.infoOutput,
+            error: "WARNING: hdiutil is deprecated. Use diskutil image instead.")
+        let service = HdiutilDiskImageService(runner: runner, mountRoot: URL(filePath: "/tmp/unused"))
+        #expect(try await service.attachedImages().count == 1)
+    }
+
+    @Test func textBeforeThePropertyListIsIgnored() throws {
+        let data = Data(("hdiutil: verb is deprecated\n" + HdiutilFixtures.createOutput).utf8)
+        #expect(
+            try HdiutilPropertyList.createdPaths(data, operation: "create")
+                == [URL(filePath: "/tmp/macselect-test/run.sparseimage")])
     }
 
     @Test func otherFailuresKeepTheDetail() async throws {
