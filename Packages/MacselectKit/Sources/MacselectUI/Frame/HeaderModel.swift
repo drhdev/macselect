@@ -9,6 +9,8 @@ final class HeaderModel {
     var isWherePresented = false
     var isWhenPresented = false
     var isHistoryPresented = false
+    /// The "Options…" sheet of the open collection (image type, file name, compression, check, top level).
+    var isOptionsPresented = false
     var isFolderPickerPresented = false
     /// Collection waiting for its password before the run starts.
     var passwordPromptCollection: BackupCollection?

@@ -49,7 +49,7 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 | Package | Status | Branch | Note |
 |---|---|---|---|
 | W3b.0 Coordinator prep | done | main | `EditorModel`: `activePane`, source search state, `unapprovedRootFiles` (all additive) |
-| D1 Collection options | in progress | ap/D1 | gaps 2, 3, 4, 14 |
+| D1 Collection options | merged | ap/D1 (c24fc7b) | Options… sheet in the header (image type incl. full image every n weeks, file name template with placeholder menu and live example, compression, check, top-level placement), editable drive subfolder in Where; undoable via updateCollection; 25 tests. Open: template error reason English only (engine); duplicate drive+folder not checked; host name in example is a placeholder |
 | D2 Sidebar, menu commands, errors | in progress | ap/D2 | gaps 6, 9, 10, 18 |
 | D3 Editor completion | in progress | ap/D3 | gaps 1, 13, 16, 17 |
 | D4 Restore, settings, templates | in progress | ap/D4 | gaps 5, 8, 11, 15 (UI) |
