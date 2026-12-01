@@ -16,6 +16,11 @@ struct TargetTreeView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            TargetPaneHeader()
+            Divider()
+            if let files = editor.unapprovedRootFiles, !files.isEmpty {
+                RootApprovalBanner(files: files)
+            }
             if let suggestion = editor.ruleSuggestion {
                 RuleSuggestionBanner(suggestion: suggestion)
             }
@@ -26,6 +31,9 @@ struct TargetTreeView: View {
             Divider()
             TargetFooterView(index: index)
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(Text("Destination – contents of the image", bundle: .module))
+        .paneActivityValue(.target)
         .onChange(of: editor.collection?.id) {
             editor.targetCollectionSelectionDidChange()
             editor.collectionDidChange(appModel: appModel, services: services)
@@ -71,6 +79,7 @@ struct TargetTreeView: View {
         .onDeleteCommand {
             editor.removeSelectedTargetNodes(using: services.treeEditor)
         }
+        .paneFocus(.target)
         .onKeyPress(.return) {
             guard editor.renamingNodeID == nil, editor.selectedTargetNode != nil else { return .ignored }
             editor.beginRenamingSelection()
@@ -131,6 +140,15 @@ struct TargetTreeView: View {
         .targetPreviewEnvironment(editor)
         .frame(width: 420, height: 420)
         .preferredColorScheme(.dark)
+}
+
+#Preview("Root file notice, active") {
+    let editor = EditorModel.targetPreview()
+    editor.unapprovedRootFiles = [URL(filePath: "/etc/hosts")]
+    editor.activePane = .target
+    return TargetTreeView()
+        .targetPreviewEnvironment(editor)
+        .frame(width: 420, height: 460)
 }
 
 #Preview("Empty") {

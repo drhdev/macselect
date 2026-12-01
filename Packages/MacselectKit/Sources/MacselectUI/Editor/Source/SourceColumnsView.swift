@@ -42,6 +42,7 @@ struct SourceColumnsView: View {
                 quickLookURL = quickLookURL == nil ? editor.selectedSourceItems.first?.url : nil
                 return .handled
             }
+            .paneFocus(.source)
             .frame(minWidth: 160, maxWidth: .infinity)
             .accessibilityLabel(Text("Source folder contents", bundle: .module))
         }
