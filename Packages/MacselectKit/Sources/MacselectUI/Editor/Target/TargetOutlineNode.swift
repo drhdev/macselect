@@ -91,9 +91,12 @@ struct TargetDropTarget: ViewModifier {
         let editor = editor
         let appModel = appModel
         let services = services
+        let creatingRules = OptionKeyState.isPressed
+        editor.activatePane(.target)
         Task {
             do throws(MacselectError) {
-                try await editor.handleTargetDrop(items, at: position, services: services)
+                try await editor.handleTargetDrop(
+                    items, at: position, services: services, creatingRules: creatingRules)
             } catch {
                 appModel.presentedError = error
             }

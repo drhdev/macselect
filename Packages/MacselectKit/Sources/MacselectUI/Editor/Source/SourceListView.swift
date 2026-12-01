@@ -52,6 +52,7 @@ struct SourceListView: View {
             toggleQuickLook()
             return .handled
         }
+        .paneFocus(.source)
         .accessibilityLabel(Text("Source folder contents", bundle: .module))
     }
 

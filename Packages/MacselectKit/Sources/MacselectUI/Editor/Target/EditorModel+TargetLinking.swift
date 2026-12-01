@@ -99,6 +99,7 @@ extension EditorModel {
         renamingNodeID = nil
         reassigningNodeID = nil
         ruleSuggestion = nil
+        unapprovedRootFiles = nil
         highlightedNodeIDs = []
         highlightedSourceURLs = []
     }

@@ -185,6 +185,7 @@ extension EditorModel {
         } else {
             ruleSuggestion = nil
         }
+        await noteRootFiles(among: urls, using: services.fileSystem)
     }
 
     /// "→ Add" (⌘→): adds the source selection at the insertion position.
@@ -195,9 +196,16 @@ extension EditorModel {
 
     /// Handles a drop onto the tree: nodes are moved, files from the source or the Finder are added.
     /// Dragging one of several selected nodes moves the whole selection.
-    func handleTargetDrop(_ items: [TargetDropItem], at position: TreePosition, services: ServiceContainer)
-        async throws(MacselectError)
-    {
+    /// - Parameters:
+    ///   - items: the dropped nodes and files.
+    ///   - position: where they go.
+    ///   - services: the services for bookmarks, file metadata and tree edits.
+    ///   - creatingRules: `true` for a drag with ⌥ held: dropped folders become rules from the active
+    ///     filter instead of fixed folder entries (D3).
+    /// - Throws: the error of the tree edit.
+    func handleTargetDrop(
+        _ items: [TargetDropItem], at position: TreePosition, services: ServiceContainer, creatingRules: Bool = false
+    ) async throws(MacselectError) {
         var nodeIDs = items.compactMap(\.nodeID)
         if nodeIDs.contains(where: targetSelection.contains) {
             nodeIDs = TargetTreeLookup.allNodes(in: targetTree).map(\.id).filter {
@@ -206,7 +214,12 @@ extension EditorModel {
         }
         if !nodeIDs.isEmpty { try moveTargetNodes(nodeIDs, to: position, using: services.treeEditor) }
         let urls = items.compactMap(\.fileURL)
-        if !urls.isEmpty { try await addSources(urls, at: position, services: services) }
+        guard !urls.isEmpty else { return }
+        if creatingRules {
+            try await addSourcesCreatingRules(urls, at: position, services: services)
+        } else {
+            try await addSources(urls, at: position, services: services)
+        }
     }
 
     // MARK: - Rule suggestion

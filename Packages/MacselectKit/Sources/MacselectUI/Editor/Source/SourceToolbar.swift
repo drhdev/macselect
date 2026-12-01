@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Narrow toolbar of the source pane: back/forward, path bar, view style, hidden files, "Go to Folder"
-/// and new tab. Every action has a shortcut or is reachable with Tab.
+/// Narrow toolbar of the source pane: back/forward, path bar, search, view style, hidden files, "Go to
+/// Folder" and new tab. Every action has a shortcut or is reachable with Shift-Tab from the list (`Tab` in
+/// the list switches panes). It is the pane's header, tinted while the source pane is active (D3).
 struct SourceToolbar: View {
     @Environment(EditorModel.self) private var editor
 
@@ -41,6 +42,9 @@ struct SourceToolbar: View {
 
             SourcePathBar()
                 .frame(maxWidth: .infinity, alignment: .leading)
+
+            SourceSearchField()
+                .frame(minWidth: 90, idealWidth: 160, maxWidth: 200)
 
             Picker(selection: $editor.sourceViewStyle) {
                 iconLabel(LocalizedStringResource("List", bundle: .macselectUI), "list.bullet")
@@ -85,6 +89,7 @@ struct SourceToolbar: View {
         .buttonStyle(.borderless)
         .padding(.horizontal, Spacing.small)
         .padding(.vertical, Spacing.extraSmall)
+        .paneHeader(.source)
     }
 
     private func iconLabel(_ title: LocalizedStringResource, _ symbolName: String) -> some View {

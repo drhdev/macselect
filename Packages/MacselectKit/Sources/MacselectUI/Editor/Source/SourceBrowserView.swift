@@ -15,6 +15,8 @@ struct SourceBrowserView: View {
 
     /// Pause before a folder is read, so quick navigation does not read every folder on the way.
     private static let loadDebounce: Duration = .milliseconds(60)
+    /// Pause after typing before the search starts (CLAUDE.md 3a).
+    private static let searchDebounce: Duration = .milliseconds(300)
 
     var body: some View {
         @Bindable var editor = editor
@@ -43,6 +45,17 @@ struct SourceBrowserView: View {
             guard !Task.isCancelled else { return }
             await editor.loadSourceContents(using: services.fileSystem)
         }
+        .task(
+            id: SearchKey(
+                text: editor.trimmedSourceSearchText, location: editor.sourceLocation,
+                includeHidden: editor.showHiddenFiles)
+        ) {
+            if editor.isSourceSearchActive {
+                try? await Task.sleep(for: Self.searchDebounce)
+                guard !Task.isCancelled else { return }
+            }
+            await editor.searchSource(using: services.fileSystem)
+        }
         .onChange(of: editor.collection?.id, initial: true) {
             editor.restoreSourceLocation(home: home)
         }
@@ -56,6 +69,7 @@ struct SourceBrowserView: View {
         .onChange(of: editor.sourceContents) { updateFilterMatches() }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text("Source – this Mac", bundle: .module))
+        .paneActivityValue(.source)
     }
 
     private func updateFilterMatches() {
@@ -82,6 +96,8 @@ struct SourceBrowserView: View {
                 }
                 .disabled(SourcePath.parent(of: editor.sourceLocation) == nil)
             }
+        } else if editor.isSourceSearchActive {
+            SourceSearchResultsView(marks: marks)
         } else {
             switch editor.sourceViewStyle {
             case .list:
@@ -93,6 +109,12 @@ struct SourceBrowserView: View {
     }
 
     private struct LoadKey: Hashable {
+        var location: URL
+        var includeHidden: Bool
+    }
+
+    private struct SearchKey: Hashable {
+        var text: String
         var location: URL
         var includeHidden: Bool
     }
