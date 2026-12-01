@@ -65,10 +65,6 @@ struct SidebarLocation: Identifiable, Hashable, Sendable {
 extension EditorModel {
     /// Opens a sidebar location in the source pane, with the current folder on the back stack.
     func showInSource(_ url: URL) {
-        guard url != sourceLocation else { return }
-        sourceBackStack.append(sourceLocation)
-        sourceForwardStack.removeAll()
-        sourceLocation = url
-        sourceSelection.removeAll()
+        navigateSource(to: url)
     }
 }

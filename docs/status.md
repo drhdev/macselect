@@ -31,7 +31,7 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 | B3 Triggers | merged | ap/B3 | ScheduleCalculator (DST, month end, catch-up), TriggerCoordinator (one timer, debouncing, observation only with matching trigger), WorkspaceEventObserver, LoginItemManager; 36 + 7 tests (2 Stage 2 disabled). See E25 |
 | B4 Editor: source | merged | main | Source browser, tabs, filter, Go to Folder; 66 catalog keys added. Open: tab order/history per tab and filter scope need EditorModel props, multi-row drag, glob case sensitivity vs. A1 |
 | B5 Editor: target and inspector | merged | main | Target tree, inspector with rule sentence editor, undo via TreeEditing, debounced resolve. Integration: `EditorModel+Target.swift` moved from Shell to Editor, B4/B5 highlight logic unified, Show in Source uses `navigateSource`. Open: menu commands for ⇧⌘N, ⌘→, ⌘←, Rename (B6); sidebar edits reach the editor only on selection change |
-| B6 Window frame | in progress | ap/B6 | |
+| B6 Window frame | merged | main | Sidebar, header chips Where/When/History, Back Up Now with progress, history window, menu commands. Integration: sidebar locations use `navigateSource`. Open: menu items for B5 actions (New Folder, Add, Show in Source, Rename) need service access from `Commands`; drag onto sidebar collections; own collection password fixed at version 1 (E24); NFS drops the user name; models published via focused values because the Shell is frozen |
 | B7 Assistant and secondary windows | in progress | ap/B7 | |
 
 ## Wave 3

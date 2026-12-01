@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ Copy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Kopie"
+          }
+        }
+      }
+    },
     "%@ in %@": {
       "localizations": {
         "de": {
@@ -11,12 +21,42 @@
         }
       }
     },
+    "%@ remaining": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %@"
+          }
+        }
+      }
+    },
     "%@, %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%lld files · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld Dateien · %2$@"
+          }
+        }
+      }
+    },
+    "%lld of %lld files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld von %2$lld Dateien"
           }
         }
       }
@@ -51,6 +91,16 @@
         }
       }
     },
+    "Add Destination": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel hinzufügen"
+          }
+        }
+      }
+    },
     "Add Item": {
       "localizations": {
         "de": {
@@ -67,6 +117,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Einträge hinzufügen"
+          }
+        }
+      }
+    },
+    "Add a Destination": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel hinzufügen"
+          }
+        }
+      }
+    },
+    "Add a drive as destination to back up when it is connected.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge ein Laufwerk als Ziel hinzu, um beim Anschließen zu sichern."
           }
         }
       }
@@ -101,6 +171,16 @@
         }
       }
     },
+    "Already added": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereits hinzugefügt"
+          }
+        }
+      }
+    },
     "Always back up only the newest file of this kind?": {
       "localizations": {
         "de": {
@@ -131,12 +211,52 @@
         }
       }
     },
+    "Ask for the password on every backup": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei jeder Sicherung nach dem Passwort fragen"
+          }
+        }
+      }
+    },
     "Assign Selected": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Auswahl zuordnen"
+          }
+        }
+      }
+    },
+    "At": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um"
+          }
+        }
+      }
+    },
+    "At login": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Anmelden"
+          }
+        }
+      }
+    },
+    "Automatically": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisch"
           }
         }
       }
@@ -161,12 +281,52 @@
         }
       }
     },
+    "Back Up": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichern"
+          }
+        }
+      }
+    },
+    "Back Up Now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt sichern"
+          }
+        }
+      }
+    },
     "Back up": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Sichere"
+          }
+        }
+      }
+    },
+    "Back up this collection now (⌘B).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Sammlung jetzt sichern (⌘B)."
+          }
+        }
+      }
+    },
+    "Backup": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung"
           }
         }
       }
@@ -191,12 +351,62 @@
         }
       }
     },
+    "Cancel Backup": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung abbrechen"
+          }
+        }
+      }
+    },
+    "Cancel the backup. Nothing half-finished is left behind.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung abbrechen. Es bleibt nichts Halbfertiges zurück."
+          }
+        }
+      }
+    },
     "Cancelled": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Abgebrochen"
+          }
+        }
+      }
+    },
+    "Catch up missed backups after waking up": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verpasste Sicherungen nach dem Aufwachen nachholen"
+          }
+        }
+      }
+    },
+    "Caught up": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachgeholt"
+          }
+        }
+      }
+    },
+    "Change Destination": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel ändern"
           }
         }
       }
@@ -211,12 +421,72 @@
         }
       }
     },
+    "Change Password Choice": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwortwahl ändern"
+          }
+        }
+      }
+    },
+    "Change Schedule": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitplan ändern"
+          }
+        }
+      }
+    },
+    "Checking destinations…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziele werden geprüft …"
+          }
+        }
+      }
+    },
+    "Choose Folder…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner wählen …"
+          }
+        }
+      }
+    },
     "Choose a collection on the left or create a new one.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Wähle links eine Sammlung oder lege eine neue an."
+          }
+        }
+      }
+    },
+    "Choose a collection to import.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle eine Sammlung zum Importieren."
+          }
+        }
+      }
+    },
+    "Choose a destination under “Where” first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle zuerst unter „Wohin“ ein Ziel."
           }
         }
       }
@@ -231,12 +501,72 @@
         }
       }
     },
+    "Cleaning up…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird aufgeräumt …"
+          }
+        }
+      }
+    },
+    "Click to rename": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Umbenennen klicken"
+          }
+        }
+      }
+    },
     "Close Tab": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Tab schließen"
+          }
+        }
+      }
+    },
+    "Closing image…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image wird geschlossen …"
+          }
+        }
+      }
+    },
+    "Collecting files…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien werden gesammelt …"
+          }
+        }
+      }
+    },
+    "Collection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammlung"
+          }
+        }
+      }
+    },
+    "Collection name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name der Sammlung"
           }
         }
       }
@@ -271,6 +601,16 @@
         }
       }
     },
+    "Command line": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Befehlszeile"
+          }
+        }
+      }
+    },
     "Configuration": {
       "localizations": {
         "de": {
@@ -281,12 +621,52 @@
         }
       }
     },
+    "Connect a drive or join your home network to see more destinations here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließe ein Laufwerk an oder verbinde dich mit deinem Heimnetz, um hier weitere Ziele zu sehen."
+          }
+        }
+      }
+    },
+    "Connected drive": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angeschlossenes Laufwerk"
+          }
+        }
+      }
+    },
+    "Connection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung"
+          }
+        }
+      }
+    },
     "Contains entries of this collection": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Enthält Einträge dieser Sammlung"
+          }
+        }
+      }
+    },
+    "Content": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inhalt"
           }
         }
       }
@@ -311,6 +691,36 @@
         }
       }
     },
+    "Copying files…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien werden kopiert …"
+          }
+        }
+      }
+    },
+    "Copying to %@…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird nach %@ kopiert …"
+          }
+        }
+      }
+    },
+    "Copying to destination…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird zum Ziel kopiert …"
+          }
+        }
+      }
+    },
     "Create Rule": {
       "localizations": {
         "de": {
@@ -321,12 +731,42 @@
         }
       }
     },
+    "Creating encrypted image…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschlüsseltes Image wird erstellt …"
+          }
+        }
+      }
+    },
     "Current Result": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Aktuelles Ergebnis"
+          }
+        }
+      }
+    },
+    "Daily": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Täglich"
+          }
+        }
+      }
+    },
+    "Daily at %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Täglich um %@"
           }
         }
       }
@@ -371,6 +811,76 @@
         }
       }
     },
+    "Default password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardpasswort"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        }
+      }
+    },
+    "Delete Collection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammlung löschen"
+          }
+        }
+      }
+    },
+    "Destination": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel"
+          }
+        }
+      }
+    },
+    "Destinations": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziele"
+          }
+        }
+      }
+    },
+    "Destinations…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziele …"
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausblenden"
+          }
+        }
+      }
+    },
     "Documents": {
       "localizations": {
         "de": {
@@ -391,12 +901,72 @@
         }
       }
     },
+    "Drive": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laufwerk"
+          }
+        }
+      }
+    },
+    "Drive connected": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laufwerk angeschlossen"
+          }
+        }
+      }
+    },
+    "Duplicate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplizieren"
+          }
+        }
+      }
+    },
+    "Duplicate Collection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammlung duplizieren"
+          }
+        }
+      }
+    },
+    "Duration": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dauer"
+          }
+        }
+      }
+    },
     "Edit Rule": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Regel bearbeiten"
+          }
+        }
+      }
+    },
+    "Eject the drive afterwards": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laufwerk danach auswerfen"
           }
         }
       }
@@ -421,12 +991,52 @@
         }
       }
     },
+    "Encrypting…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird verschlüsselt …"
+          }
+        }
+      }
+    },
+    "Encryption": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschlüsselung"
+          }
+        }
+      }
+    },
+    "Enter a password.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib ein Passwort ein."
+          }
+        }
+      }
+    },
     "Error": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Fehler"
+          }
+        }
+      }
+    },
+    "Every %@ at %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden %1$@ um %2$@"
           }
         }
       }
@@ -471,6 +1081,16 @@
         }
       }
     },
+    "Fair": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittel"
+          }
+        }
+      }
+    },
     "Favorites": {
       "localizations": {
         "de": {
@@ -491,12 +1111,32 @@
         }
       }
     },
+    "Files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien"
+          }
+        }
+      }
+    },
     "Filter": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Filter"
+          }
+        }
+      }
+    },
+    "Finished": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
           }
         }
       }
@@ -531,12 +1171,32 @@
         }
       }
     },
+    "Found on the network": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Netzwerk gefunden"
+          }
+        }
+      }
+    },
     "Full Disk Access required": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Festplattenvollzugriff nötig"
+          }
+        }
+      }
+    },
+    "Generate Strong Password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starkes Passwort erzeugen"
           }
         }
       }
@@ -581,6 +1241,16 @@
         }
       }
     },
+    "Good": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gut"
+          }
+        }
+      }
+    },
     "Hidden Files": {
       "localizations": {
         "de": {
@@ -621,6 +1291,16 @@
         }
       }
     },
+    "If the last backup is older than %lld days": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn die letzte Sicherung älter als %lld Tage ist"
+          }
+        }
+      }
+    },
     "Image Contents": {
       "localizations": {
         "de": {
@@ -637,6 +1317,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Image-Wurzel"
+          }
+        }
+      }
+    },
+    "Import Collection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammlung importieren"
+          }
+        }
+      }
+    },
+    "Import Collection…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammlung importieren …"
           }
         }
       }
@@ -667,6 +1367,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inspektor"
+          }
+        }
+      }
+    },
+    "Keep all": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle behalten"
+          }
+        }
+      }
+    },
+    "Keep only the latest": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur die neueste behalten"
+          }
+        }
+      }
+    },
+    "Keep the last %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die letzten %lld behalten"
+          }
+        }
+      }
+    },
+    "Keep the last …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die letzten … behalten"
           }
         }
       }
@@ -711,6 +1451,26 @@
         }
       }
     },
+    "Manual": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manuell"
+          }
+        }
+      }
+    },
+    "Manually": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manuell"
+          }
+        }
+      }
+    },
     "Matches the filter": {
       "localizations": {
         "de": {
@@ -731,6 +1491,36 @@
         }
       }
     },
+    "Menu bar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menüleiste"
+          }
+        }
+      }
+    },
+    "Missing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlend"
+          }
+        }
+      }
+    },
+    "Missing or stale entries": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlende oder veraltete Einträge"
+          }
+        }
+      }
+    },
     "Modified Within": {
       "localizations": {
         "de": {
@@ -741,12 +1531,42 @@
         }
       }
     },
+    "Monthly": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monatlich"
+          }
+        }
+      }
+    },
+    "Monthly on day %lld at %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monatlich am %1$lld. um %2$@"
+          }
+        }
+      }
+    },
     "Move": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Verschieben"
+          }
+        }
+      }
+    },
+    "NAS reachable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS erreichbar"
           }
         }
       }
@@ -801,6 +1621,16 @@
         }
       }
     },
+    "New Collection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Sammlung"
+          }
+        }
+      }
+    },
     "New Folder": {
       "localizations": {
         "de": {
@@ -841,6 +1671,16 @@
         }
       }
     },
+    "New password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Passwort"
+          }
+        }
+      }
+    },
     "New pattern": {
       "localizations": {
         "de": {
@@ -861,12 +1701,42 @@
         }
       }
     },
+    "Next backup: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächste Sicherung: %@"
+          }
+        }
+      }
+    },
+    "No Backups Yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Sicherungen"
+          }
+        }
+      }
+    },
     "No Collection Selected": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Keine Sammlung ausgewählt"
+          }
+        }
+      }
+    },
+    "No Run Selected": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Lauf ausgewählt"
           }
         }
       }
@@ -887,6 +1757,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kein Zugriff"
+          }
+        }
+      }
+    },
+    "No backups yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Sicherungen."
+          }
+        }
+      }
+    },
+    "No destination yet. Choose one below.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch kein Ziel. Wähle unten eines aus."
           }
         }
       }
@@ -941,12 +1831,32 @@
         }
       }
     },
+    "Not set": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht festgelegt"
+          }
+        }
+      }
+    },
     "Note": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Hinweis"
+          }
+        }
+      }
+    },
+    "Number of backups to keep": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzahl aufzubewahrender Sicherungen"
           }
         }
       }
@@ -991,6 +1901,56 @@
         }
       }
     },
+    "Old backups": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alte Sicherungen"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am"
+          }
+        }
+      }
+    },
+    "On a Synology, allow connections from non-privileged ports in the NFS rule of the shared folder and map users so macselect may write.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaube auf einer Synology in der NFS-Regel des freigegebenen Ordners Verbindungen von nicht privilegierten Ports und ordne Benutzer zu, damit macselect schreiben darf."
+          }
+        }
+      }
+    },
+    "On a schedule": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Zeitplan"
+          }
+        }
+      }
+    },
+    "On day %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am %lld."
+          }
+        }
+      }
+    },
     "Only Newest": {
       "localizations": {
         "de": {
@@ -1021,6 +1981,16 @@
         }
       }
     },
+    "Opening image…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image wird geöffnet …"
+          }
+        }
+      }
+    },
     "Opens this folder": {
       "localizations": {
         "de": {
@@ -1037,6 +2007,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "Herkunft"
+          }
+        }
+      }
+    },
+    "Other Server…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anderer Server …"
+          }
+        }
+      }
+    },
+    "Own password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigenes Passwort"
+          }
+        }
+      }
+    },
+    "Pane Layout": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereichsanordnung"
+          }
+        }
+      }
+    },
+    "Panes Side by Side": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereiche nebeneinander"
+          }
+        }
+      }
+    },
+    "Panes Stacked": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereiche untereinander"
+          }
+        }
+      }
+    },
+    "Password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort"
+          }
+        }
+      }
+    },
+    "Password for “%@”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort für „%@“"
           }
         }
       }
@@ -1101,6 +2141,16 @@
         }
       }
     },
+    "Recent Backups": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Sicherungen"
+          }
+        }
+      }
+    },
     "Remove": {
       "localizations": {
         "de": {
@@ -1121,12 +2171,42 @@
         }
       }
     },
+    "Remove Destination": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel entfernen"
+          }
+        }
+      }
+    },
     "Remove from Image": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Aus dem Image entfernen"
+          }
+        }
+      }
+    },
+    "Removed destination": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entferntes Ziel"
+          }
+        }
+      }
+    },
+    "Removing old backups…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alte Sicherungen werden entfernt …"
           }
         }
       }
@@ -1141,6 +2221,16 @@
         }
       }
     },
+    "Rename Collection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammlung umbenennen"
+          }
+        }
+      }
+    },
     "Rename to “%@”": {
       "localizations": {
         "de": {
@@ -1151,12 +2241,42 @@
         }
       }
     },
+    "Repeat": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederholen"
+          }
+        }
+      }
+    },
+    "Repeat password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort wiederholen"
+          }
+        }
+      }
+    },
     "Restore": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Wiederherstellen"
+          }
+        }
+      }
+    },
+    "Result": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnis"
           }
         }
       }
@@ -1191,12 +2311,72 @@
         }
       }
     },
+    "Runs of this collection appear here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läufe dieser Sammlung erscheinen hier."
+          }
+        }
+      }
+    },
     "SSH Keys": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "SSH-Schlüssel"
+          }
+        }
+      }
+    },
+    "Save As…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichern unter …"
+          }
+        }
+      }
+    },
+    "Save Password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort speichern"
+          }
+        }
+      }
+    },
+    "Schedule": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitplan"
+          }
+        }
+      }
+    },
+    "Schedule…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitplan …"
+          }
+        }
+      }
+    },
+    "Select a run to see its details.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle einen Lauf, um Details zu sehen."
           }
         }
       }
@@ -1251,6 +2431,16 @@
         }
       }
     },
+    "Server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "de": {
@@ -1277,6 +2467,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "Einrichtung"
+          }
+        }
+      }
+    },
+    "Shared folder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freigabe"
+          }
+        }
+      }
+    },
+    "Shortcuts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurzbefehle"
+          }
+        }
+      }
+    },
+    "Show": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzeigen"
+          }
+        }
+      }
+    },
+    "Show All Backups…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Sicherungen anzeigen …"
+          }
+        }
+      }
+    },
+    "Show Hidden Files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versteckte Dateien anzeigen"
+          }
+        }
+      }
+    },
+    "Show History": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf anzeigen"
+          }
+        }
+      }
+    },
+    "Show Older Runs": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ältere Läufe anzeigen"
           }
         }
       }
@@ -1321,12 +2581,32 @@
         }
       }
     },
+    "Show or hide the inspector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informationen ein- oder ausblenden"
+          }
+        }
+      }
+    },
     "Size": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Größe"
+          }
+        }
+      }
+    },
+    "Skipped": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersprungen"
           }
         }
       }
@@ -1361,12 +2641,62 @@
         }
       }
     },
+    "Stack Panes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereiche stapeln"
+          }
+        }
+      }
+    },
+    "Started": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestartet"
+          }
+        }
+      }
+    },
+    "Started by": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestartet durch"
+          }
+        }
+      }
+    },
     "Status": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Status"
+          }
+        }
+      }
+    },
+    "Strength: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stärke: %@"
+          }
+        }
+      }
+    },
+    "Strong": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stark"
           }
         }
       }
@@ -1391,6 +2721,16 @@
         }
       }
     },
+    "Switch between side by side and stacked panes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischen nebeneinander und untereinander angeordneten Bereichen wechseln"
+          }
+        }
+      }
+    },
     "Tabs": {
       "localizations": {
         "de": {
@@ -1407,6 +2747,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Das Image ist leer"
+          }
+        }
+      }
+    },
+    "The password is kept in your keychain.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Passwort wird in deinem Schlüsselbund aufbewahrt."
+          }
+        }
+      }
+    },
+    "The passwords do not match.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Passwörter stimmen nicht überein."
+          }
+        }
+      }
+    },
+    "This collection asks for its password on every backup.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Sammlung fragt bei jeder Sicherung nach ihrem Passwort."
           }
         }
       }
@@ -1451,6 +2821,16 @@
         }
       }
     },
+    "Updating backup…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung wird aktualisiert …"
+          }
+        }
+      }
+    },
     "Updating preview": {
       "localizations": {
         "de": {
@@ -1467,6 +2847,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Links angezeigten Ordner verwenden"
+          }
+        }
+      }
+    },
+    "User name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benutzername"
+          }
+        }
+      }
+    },
+    "Verifying…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird überprüft …"
           }
         }
       }
@@ -1511,12 +2911,62 @@
         }
       }
     },
+    "Weak": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwach"
+          }
+        }
+      }
+    },
+    "Weekly": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wöchentlich"
+          }
+        }
+      }
+    },
     "When": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Wann"
+          }
+        }
+      }
+    },
+    "When the NAS is reachable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn das NAS erreichbar ist"
+          }
+        }
+      }
+    },
+    "When the drive is connected": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn das Laufwerk angeschlossen ist"
+          }
+        }
+      }
+    },
+    "When “%@” is connected": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn „%@“ angeschlossen ist"
           }
         }
       }
@@ -1557,6 +3007,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mit Warnungen"
+          }
+        }
+      }
+    },
+    "Without the password the backup is lost. Store it in your password manager.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne das Passwort ist die Sicherung verloren. Bewahre es in deinem Passwortmanager auf."
+          }
+        }
+      }
+    },
+    "Writing table of contents…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inhaltsverzeichnis wird geschrieben …"
+          }
+        }
+      }
+    },
+    "Written": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschrieben"
+          }
+        }
+      }
+    },
+    "You can always back up with “Back Up Now”.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit „Jetzt sichern“ kannst du jederzeit sichern."
           }
         }
       }
