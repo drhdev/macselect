@@ -184,6 +184,16 @@ struct HdiutilErrorMappingTests {
                 == .verificationFailed(fileName: "Keys.dmg"))
     }
 
+    /// The command-line tool and the test runner declare no German localization, so Foundation gives them English
+    /// texts only; the built-in German table still recognizes what hdiutil prints on a German system.
+    @Test func currentPhrasesRecognizeGermanWhateverTheProcessLanguage() {
+        #expect(
+            mapped("hdiutil: verify failed - Authentifizierungsfehler", .verify, phrases: .current)
+                == .passwordIncorrect)
+        #expect(HdiutilErrorPhrases.current.noSuchFile.contains(Self.german.noSuchFile[1]))
+        #expect(HdiutilErrorPhrases.german.authenticationError == ["Authentifizierungsfehler"])
+    }
+
     @Test func currentPhrasesContainFoundationsTextsForTheSameErrors() {
         let authentication = NSError(domain: NSPOSIXErrorDomain, code: Int(EAUTH))
         let current = HdiutilErrorPhrases.current
