@@ -52,7 +52,7 @@ enum CommandLineComposition {
             files: DestinationFileServices(reader: reader, writer: writer, copier: copier, volumes: volumes),
             secrets: secrets, bookmarks: bookmarks, homeDirectory: home)
 
-        let runner = RunExecutor(
+        let executor = RunExecutor(
             dependencies: RunDependencies(
                 resolver: resolver, fileNames: FileNameRenderer(), retention: RetentionPlanner(),
                 constraints: TargetConstraintChecker(), images: images, destinations: destinations,
@@ -64,6 +64,8 @@ enum CommandLineComposition {
                 clock: clock, paths: paths,
                 environment: RunEnvironment(hostName: hostName(), appVersion: version(of: bundle)),
                 activity: ProcessRunActivity()))
+        // Shared with the app, so the two never back up the same collection at once.
+        let runner = LockingRunExecutor(base: executor, lock: CollectionRunLock(temporaryRoot: paths.temporaryRoot))
         // Deliberately no `removeOrphanedTemporaryImages()`: the app may be running a backup right now, and
         // its temporary image lives in the same folder. Orphans are cleaned up when the app launches.
         return CLIServices(

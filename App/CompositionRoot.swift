@@ -19,6 +19,8 @@ struct AppComposition {
     /// The executor every caller uses (window, menu bar, triggers).
     let runner: ObservedRunExecutor
     let triggers: any TriggerCoordinating
+    /// Lets the launch cleanup leave alone the temporary image of a run the command-line tool is making.
+    let runLock: CollectionRunLock
 }
 
 /// Wires the real adapters into the service container (CLAUDE.md §4: adapters only here). Building the graph
@@ -72,7 +74,10 @@ enum CompositionRoot {
                 // Without an installed helper, root entries are skipped with a warning.
                 privilegedFiles: privilegedReader, clock: clock, paths: paths, environment: environment.runEnvironment,
                 activity: ProcessInfoRunActivity()))
-        let runner = ObservedRunExecutor(base: executor, settings: settings) { notice in
+        // Shared with the command-line tool, so the two never back up the same collection at once.
+        let runLock = CollectionRunLock(temporaryRoot: paths.temporaryRoot)
+        let lockedExecutor = LockingRunExecutor(base: executor, lock: runLock)
+        let runner = ObservedRunExecutor(base: lockedExecutor, settings: settings) { notice in
             await notifier.post(notice.notice, link: notice.link)
         }
         let triggers = TriggerCoordinator(
@@ -92,6 +97,7 @@ enum CompositionRoot {
             "Services built for \(environment.bundleIdentifier, privacy: .public), isolated home: \(environment.isIsolatedHome, privacy: .public), root \(paths.root.path(percentEncoded: false), privacy: .private)"
         )
         return AppComposition(
-            environment: environment, services: services, executor: executor, runner: runner, triggers: triggers)
+            environment: environment, services: services, executor: executor, runner: runner, triggers: triggers,
+            runLock: runLock)
     }
 }

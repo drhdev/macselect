@@ -55,7 +55,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             await mirror.show(snapshot)
         }
         launchTask = Task(priority: .utility) {
-            await composition.executor.removeOrphanedTemporaryImages()
+            // A run of the command-line tool keeps its temporary image in the same folder; it is not an orphan.
+            if composition.runLock.isAnyHeld() {
+                AppLog.lifecycle.info("Another macselect process is backing up; orphan cleanup skipped")
+            } else {
+                await composition.executor.removeOrphanedTemporaryImages()
+            }
             composition.runner.markReady()
             if !appModel.isLoaded { await appModel.load() }
             guard !Task.isCancelled else { return }
