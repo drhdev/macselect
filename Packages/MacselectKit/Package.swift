@@ -69,6 +69,16 @@ targets += allModules.map { name in
     )
 }
 
+/// Stage 2 round trips through the engine with real adapters (Phase T step T1, decision E30).
+targets.append(
+    .testTarget(
+        name: "MacselectIntegrationTests",
+        dependencies: (["MacselectEngine", "MacselectTestSupport", "MacselectModel", "MacselectPorts"] + adapterModules)
+            .map { .target(name: $0) },
+        swiftSettings: strictSettings
+    )
+)
+
 let package = Package(
     name: "MacselectKit",
     defaultLocalization: "en",

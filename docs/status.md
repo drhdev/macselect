@@ -55,6 +55,13 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 | D4 Restore, settings, templates | merged | ap/D4 (bf59f33) | Restore tries the entered password, then all default and own collection password versions (collection recognized by file name before mounting); "Include macselect's Configuration…" in Settings → General (collections folder and settings file only); full template list of concept 4.2 incl. app settings picker; default freshness warning setting. Open: own passwords not tried for renamed images; `{host}` matched as wildcard via `{date}` (check in T); restore picker may not accept `.sparsebundle` |
 | D5 Engine and integration | merged | ap/D5 (ef479ad) | Resolver uses `defaultMaxAgeDays` through an init provider (part of the cache key), wired in app and CLI; `.macselect` from the Finder imported via `CollectionDocumentOpener`, selected, main window shown (no undo: `AppModel.importCollection` is internal); CLI error texts localized from the app's `Contents/Resources` model bundle with English fallback (`ErrorTextSpec` mirrors the model texts, tests catch drift). Open for T: double window on cold launch, German CLI texts in the installed bundle |
 
+## Phase T
+
+| Step | Status | Note |
+|---|---|---|
+| T1 System integration | run 1 failed (01.12.2026) | 4 bugs, see test log; stale Launch Services records removed; fix package T1F (E30) |
+| T1F Fixes after T1 run 1 | in progress | branch ap/T1F |
+
 ## Gates
 
 | Gate | Status |

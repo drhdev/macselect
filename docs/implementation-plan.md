@@ -351,6 +351,12 @@ Each step: obtain approval → `snapshot.sh` → test → `cleanup.sh` → `veri
 | **T2** App in test mode | Launch the dev build with `MACSELECT_HOME=$TMPDIR/macselect-test-<UUID>`. Walk through the usability goals from concept 6.3: assistant, first collection < 1 minute, editor, rules, preview, run, history, restore, menu bar. Errors are noted, fixed after cleanup, then tested again. | approval, possibly watching along |
 | **T3** Hardware, network, permissions | individually and one after another: USB stick (your test stick, subfolder `macselect-test/`), NAS SMB and NFS (test folder on the Synology), triggers on plug-in/reachability, login item on/off, Full Disk Access, root helper via `SMAppService.daemon` and via the script (decision on which path becomes the default → `decisions.md`) | test stick, NAS test share, admin password (you enter it yourself), FDA permission (you grant it yourself) |
 
+### T1F – Fixes after T1 run 1 (added 01.12.2026, E30)
+
+| ID | Package | Owns (writes only here) | Deliverables |
+|---|---|---|---|
+| **T1F** | T1 fixes | `MacselectDiskImage/` + tests, `scripts/test-env/`, `MacselectTestSupport/Environment/` (shared ledger writer), the Stage 2 test files and new `Tests/MacselectIntegrationTests/` | (1) `convert` of an encrypted image works with the passphrase via stdin only (check `man hdiutil`; macOS 27 deprecates `convert -format`, decide and record whether `diskutil image` is used instead); (2) `cleanup.sh` treats `tccutil` "no such bundle identifier" as nothing to reset, and unregisters missing bundles with `lsregister -u <path>`; (3) one ledger writer for all Stage 2 tests that appends safely under concurrent tests (lock or `O_APPEND` single write); (4) Stage 2 tests: sparse bundle sync, copying with metadata and checksums, a complete run into a local test destination, cancellation in the middle of a run leaving nothing behind. Never runs `hdiutil` itself; the coordinator runs T1 again after the user's approval. |
+
 ## 11. Phase I – Installation (only on explicit request)
 
 Only once T1–T3 have passed and you want it:
