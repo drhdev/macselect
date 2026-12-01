@@ -3,7 +3,9 @@ import MacselectModel
 import MacselectPorts
 
 /// Maps a failed `hdiutil` call to `MacselectError`. hdiutil writes messages such as
-/// `hdiutil: attach failed - Authentication error`; they never contain a passphrase.
+/// `hdiutil: attach failed - Authentication error`; they never contain a passphrase. The error texts are
+/// localized (`Authentifizierungsfehler` on a German system), so they are matched through
+/// `HdiutilErrorPhrases` in English and in the current language (decision E32).
 enum HdiutilErrorMapping {
     enum Operation: String {
         case create, attach, detach, convert, verify, chpass, compact, info
@@ -16,22 +18,25 @@ enum HdiutilErrorMapping {
     ///   - result: the result of a call with an exit code other than 0.
     ///   - operation: the hdiutil verb.
     ///   - image: the image (or for `convert` the destination) the call worked on.
+    ///   - phrases: the error texts to recognize; tests pass other languages.
     /// - Returns: the most specific error for the message, `.diskImageFailed` otherwise.
-    static func error(for result: ProcessResult, operation: Operation, image: URL?) -> MacselectError {
+    static func error(
+        for result: ProcessResult, operation: Operation, image: URL?, phrases: HdiutilErrorPhrases = .current
+    ) -> MacselectError {
         let detail = detailText(result)
-        let lowercased = detail.lowercased()
         let path = image.map { $0.path(percentEncoded: false) } ?? ""
+        func mentions(_ texts: [String]) -> Bool { HdiutilErrorPhrases.message(detail, containsAnyOf: texts) }
 
-        if lowercased.contains("authentication error") || lowercased.contains("incorrect passphrase") {
+        if mentions(phrases.authenticationError + ["incorrect passphrase"]) {
             return .passwordIncorrect
         }
-        if lowercased.contains("no space left on device") {
+        if mentions(phrases.noSpaceLeft) {
             return .diskImageFailed(operation: operation.rawValue, detail: detail)
         }
-        if lowercased.contains("file exists"), operation == .create || operation == .convert {
+        if mentions(phrases.fileExists), operation == .create || operation == .convert {
             return .writeFailed(path: path, detail: detail)
         }
-        if lowercased.contains("no such file or directory"), let image {
+        if mentions(phrases.noSuchFile), let image {
             switch operation {
             case .create, .convert:
                 return .writeFailed(path: image.deletingLastPathComponent().path(percentEncoded: false), detail: detail)
