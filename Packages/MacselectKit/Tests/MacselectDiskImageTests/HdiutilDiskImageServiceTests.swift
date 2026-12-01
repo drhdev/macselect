@@ -73,24 +73,28 @@ struct HdiutilDiskImageServiceTests {
     // MARK: Passwords
 
     @Test func passwordNeverAppearsInArguments() async throws {
-        let runner = RecordingProcessRunner()
-        await runner.respond(toVerb: "create", output: HdiutilFixtures.createOutput)
-        await runner.respond(toVerb: "convert", output: HdiutilFixtures.convertOutput)
-        let service = makeService(runner)
-        let secret = SecretData("Sup3r-Secret!")
-        _ = try await service.create(
-            CreateImageRequest(url: Self.image, volumeName: "v", sizeBytes: 1, format: .sparseImage), password: secret)
-        _ = try await service.convert(
-            ConvertImageRequest(source: Self.image, destination: URL(filePath: "/tmp/out.dmg"), format: .compressed),
-            password: secret)
-        try await service.changePassword(of: Self.image, from: secret, to: SecretData("N3w-Secret!"))
-        try await service.compact(Self.image, password: secret)
+        try await TestDirectory.with { directory in
+            let runner = RecordingProcessRunner()
+            await runner.respond(toVerb: "create", output: HdiutilFixtures.createOutput)
+            await runner.respond(toVerb: "attach", output: HdiutilFixtures.attachOutput)
+            let service = makeService(runner, mountRoot: directory)
+            let secret = SecretData("Sup3r-Secret!")
+            _ = try await service.create(
+                CreateImageRequest(url: Self.image, volumeName: "v", sizeBytes: 1, format: .sparseImage),
+                password: secret)
+            _ = try await service.convert(
+                ConvertImageRequest(
+                    source: Self.image, destination: directory.appending(path: "out.dmg"), format: .compressed),
+                password: secret)
+            try await service.changePassword(of: Self.image, from: secret, to: SecretData("N3w-Secret!"))
+            try await service.compact(Self.image, password: secret)
 
-        let calls = await runner.calls
-        #expect(calls.count == 4)
-        for call in calls {
-            #expect(call.usedStandardInput)
-            #expect(!call.arguments.contains { $0.contains("Secret") })
+            let calls = await runner.calls
+            #expect(calls.map { $0.arguments.first } == ["create", "attach", "create", "detach", "chpass", "compact"])
+            for call in calls {
+                #expect(call.usedStandardInput == (call.arguments.first != "detach"))
+                #expect(!call.arguments.contains { $0.contains("Secret") })
+            }
         }
     }
 
@@ -107,18 +111,27 @@ struct HdiutilDiskImageServiceTests {
     }
 
     @Test func passphrasesAreNullTerminatedInHdiutilOrder() async throws {
-        let runner = StandardInputCapturingRunner(output: HdiutilFixtures.convertOutput)
-        let service = makeService(runner)
-        try await service.changePassword(of: Self.image, from: SecretData("old"), to: SecretData("new"))
-        _ = try await service.convert(
-            ConvertImageRequest(source: Self.image, destination: URL(filePath: "/tmp/o.dmg"), format: .readOnly),
-            password: SecretData("pw"))
-        try await service.verify(Self.image, password: SecretData("check"))
+        try await TestDirectory.with { directory in
+            let runner = StandardInputCapturingRunner(outputs: [
+                "attach": HdiutilFixtures.attachOutput, "create": HdiutilFixtures.convertOutput,
+            ])
+            let service = makeService(runner, mountRoot: directory)
+            try await service.changePassword(of: Self.image, from: SecretData("old"), to: SecretData("new"))
+            _ = try await service.convert(
+                ConvertImageRequest(
+                    source: Self.image, destination: directory.appending(path: "o.dmg"), format: .readOnly),
+                password: SecretData("pw"))
+            try await service.verify(Self.image, password: SecretData("check"))
 
-        let inputs = await runner.inputs
-        #expect(inputs[0] == Array("old\0new\0".utf8))
-        #expect(inputs[1] == Array("pw\0pw\0".utf8))
-        #expect(inputs[2] == Array("check\0".utf8))
+            let inputs = await runner.inputs
+            #expect(inputs.count == 5)
+            #expect(inputs[0] == Array("old\0new\0".utf8))
+            // convert: one passphrase to unlock the source, one for the new image, nothing for the detach.
+            #expect(inputs[1] == Array("pw\0".utf8))
+            #expect(inputs[2] == Array("pw\0".utf8))
+            #expect(inputs[3] == nil)
+            #expect(inputs[4] == Array("check\0".utf8))
+        }
     }
 
     // MARK: attach / detach
@@ -203,22 +216,71 @@ struct HdiutilDiskImageServiceTests {
 
     @Test(arguments: [(FinalImageFormat.compressed, "ULFO"), (.readOnly, "UDRO")])
     func convertBuildsReadOnlyEncryptedImage(format: FinalImageFormat, expected: String) async throws {
-        let runner = RecordingProcessRunner()
-        await runner.respond(toVerb: "convert", output: HdiutilFixtures.convertOutput)
-        let destination = URL(filePath: "/tmp/macselect-test/Keys_2026-12-01.dmg")
-        let request = ConvertImageRequest(
-            source: Self.image, destination: destination, format: format, lowPriority: true)
+        try await TestDirectory.with { directory in
+            let runner = RecordingProcessRunner()
+            await runner.respond(toVerb: "attach", output: HdiutilFixtures.attachOutput)
+            await runner.respond(toVerb: "create", output: HdiutilFixtures.convertOutput)
+            let destination = URL(filePath: "/tmp/macselect-test/Keys_2026-12-01.dmg")
+            let request = ConvertImageRequest(
+                source: Self.image, destination: destination, format: format, lowPriority: true)
 
-        let converted = try await makeService(runner).convert(request, password: Self.password)
+            let converted = try await makeService(runner, mountRoot: directory).convert(
+                request, password: Self.password)
 
-        let call = try #require(await runner.calls.first)
-        #expect(
-            call.arguments == [
-                "convert", Self.image.path(percentEncoded: false), "-format", expected, "-encryption", "AES-256",
-                "-stdinpass", "-plist", "-o", destination.path(percentEncoded: false),
-            ])
-        #expect(call.lowPriority)
-        #expect(converted == destination)
+            let calls = await runner.calls
+            #expect(
+                calls.map(\.arguments) == [
+                    [
+                        "attach", "-readonly", "-nobrowse", "-mountrandom", directory.path(percentEncoded: false),
+                        "-owners", "on", "-stdinpass", "-plist", Self.image.path(percentEncoded: false),
+                    ],
+                    [
+                        "create", "-srcfolder", "/tmp/macselect-test/mounts/dmg.Ab12Cd/", "-format", expected, "-fs",
+                        "APFS", "-volname", "run", "-encryption", "AES-256", "-stdinpass", "-anyowners", "-noatomic",
+                        "-plist", destination.path(percentEncoded: false),
+                    ],
+                    ["detach", "/dev/disk7"],
+                ])
+            #expect(calls.prefix(2).allSatisfy { $0.lowPriority })
+            #expect(!calls.contains { $0.arguments.first == "convert" })
+            #expect(converted == destination)
+        }
+    }
+
+    @Test func convertDetachesTheSourceWhenCreatingFails() async throws {
+        try await TestDirectory.with { directory in
+            let runner = RecordingProcessRunner()
+            await runner.respond(toVerb: "attach", output: HdiutilFixtures.attachOutput)
+            await runner.respond(
+                toVerb: "create", exitCode: 1, error: "hdiutil: create failed - No space left on device")
+            let request = ConvertImageRequest(
+                source: Self.image, destination: directory.appending(path: "o.dmg"), format: .compressed)
+
+            await #expect(throws: MacselectError.self) {
+                _ = try await makeService(runner, mountRoot: directory).convert(request, password: Self.password)
+            }
+            #expect(await runner.calls.last?.arguments == ["detach", "/dev/disk7"])
+        }
+    }
+
+    @Test func convertForcesTheDetachWhenTheNormalDetachFails() async throws {
+        try await TestDirectory.with { directory in
+            let runner = RecordingProcessRunner()
+            await runner.respond(toVerb: "attach", output: HdiutilFixtures.attachOutput)
+            await runner.respond(toVerb: "create", output: HdiutilFixtures.convertOutput)
+            await runner.respond(
+                when: { $0 == ["detach", "/dev/disk7"] },
+                with: ProcessResult(exitCode: 16, standardOutput: Data(), standardError: Data("Resource busy".utf8)))
+            let request = ConvertImageRequest(
+                source: Self.image, destination: directory.appending(path: "o.dmg"), format: .compressed)
+
+            _ = try await makeService(runner, mountRoot: directory).convert(request, password: Self.password)
+
+            #expect(
+                await runner.calls.suffix(2).map(\.arguments) == [
+                    ["detach", "/dev/disk7"], ["detach", "/dev/disk7", "-force"],
+                ])
+        }
     }
 
     @Test func verifyChpassCompactAndInfoArguments() async throws {
