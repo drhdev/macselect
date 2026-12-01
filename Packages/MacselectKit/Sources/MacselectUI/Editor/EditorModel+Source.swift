@@ -273,34 +273,8 @@ extension EditorModel {
         return highlightedSourceURLs.contains { SourcePath.key($0) == key }
     }
 
-    /// Highlights the target nodes of the selected source entries, so the right side shows where they land.
-    func highlightNodesForSourceSelection(home: URL) {
-        let keys = Set(sourceSelection.map(SourcePath.key))
-        var ids: Set<NodeID> = []
-        for entry in resolved?.entries ?? [] where keys.contains(SourcePath.key(entry.sourceURL)) {
-            ids.insert(entry.nodeID)
-        }
-        Self.collectNodes(collection?.tree ?? [], matching: keys, home: home, into: &ids)
-        if ids != highlightedNodeIDs { highlightedNodeIDs = ids }
-    }
-
     /// Markers for the visible folder, recomputed when the tree or resolution changes.
     func sourceMarks(home: URL) -> SourceMarks {
         SourceMarks(tree: collection?.tree ?? [], resolved: resolved, home: home)
-    }
-
-    private static func collectNodes(
-        _ nodes: [TreeNode], matching keys: Set<String>, home: URL, into ids: inout Set<NodeID>
-    ) {
-        for node in nodes {
-            switch node {
-            case .folder(let folder):
-                collectNodes(folder.children, matching: keys, home: home, into: &ids)
-            case .item(let item):
-                if keys.contains(SourcePath.key(item.source.resolvedURL(home: home))) { ids.insert(item.id) }
-            case .rule(let rule):
-                if keys.contains(SourcePath.key(rule.rule.source.resolvedURL(home: home))) { ids.insert(rule.id) }
-            }
-        }
     }
 }

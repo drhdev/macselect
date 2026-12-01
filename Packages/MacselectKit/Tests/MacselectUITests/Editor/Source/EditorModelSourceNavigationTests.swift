@@ -191,13 +191,13 @@ struct EditorModelSourceNavigationTests {
         let editor = EditorModel(sourceLocation: folder("/Users/test"))
         editor.collection = SampleCollections.dotfiles
         editor.sourceSelection = [URL(filePath: "/Users/test/.ssh", directoryHint: .isDirectory)]
-        editor.highlightNodesForSourceSelection(home: home)
+        editor.updateHighlightsForSourceSelection(home: home)
         let sshNode = try #require(
             SampleCollections.dotfiles.tree.first { if case .item = $0 { true } else { false } })
         #expect(editor.highlightedNodeIDs == [sshNode.id])
 
         editor.sourceSelection = []
-        editor.highlightNodesForSourceSelection(home: home)
+        editor.updateHighlightsForSourceSelection(home: home)
         #expect(editor.highlightedNodeIDs.isEmpty)
     }
 
@@ -213,7 +213,7 @@ struct EditorModelSourceNavigationTests {
                     size: 1, modificationDate: nil, status: .ok)
             ])
         editor.sourceSelection = [match]
-        editor.highlightNodesForSourceSelection(home: home)
+        editor.updateHighlightsForSourceSelection(home: home)
         #expect(editor.highlightedNodeIDs == [nodeID])
     }
 }

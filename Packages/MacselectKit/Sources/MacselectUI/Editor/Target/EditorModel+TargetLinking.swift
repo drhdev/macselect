@@ -81,12 +81,7 @@ extension EditorModel {
             folder = rule.rule.source.resolvedURL(home: home)
             selection = Set(resolved?.entries.filter { $0.nodeID == node.id }.map(\.sourceURL) ?? [])
         }
-        if TargetTreeLookup.pathKey(folder) != TargetTreeLookup.pathKey(sourceLocation) {
-            sourceBackStack.append(sourceLocation)
-            sourceForwardStack.removeAll()
-            sourceLocation = folder
-        }
-        sourceSelection = selection
+        navigateSource(to: folder, selecting: selection)
         highlightedSourceURLs = selection.isEmpty ? [folder] : selection
     }
 

@@ -55,9 +55,6 @@ struct SourceBrowserView: View {
         }
         .onChange(of: filter, initial: true) { updateFilterMatches() }
         .onChange(of: editor.sourceContents) { updateFilterMatches() }
-        .onChange(of: editor.sourceSelection) {
-            editor.highlightNodesForSourceSelection(home: home)
-        }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text("Source – this Mac", bundle: .module))
     }
