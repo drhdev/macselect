@@ -2,7 +2,8 @@ import MacselectModel
 import MacselectTestSupport
 import SwiftUI
 
-/// One destination in the "Where" popover: name, retention, eject option and remove button.
+/// One destination in the "Where" popover: name, retention, the folder and eject option of a drive and the
+/// remove button.
 struct DestinationRow: View {
     let destination: Destination
     let name: String
@@ -31,7 +32,10 @@ struct DestinationRow: View {
                 .accessibilityLabel(Text("Remove \(name)", bundle: .module))
             }
             retentionControls
-            if case .removableVolume(_, _, let eject) = destination.kind {
+            if case .removableVolume(_, let subfolder, let eject) = destination.kind {
+                DriveSubfolderField(subfolder: subfolder) { newSubfolder in
+                    onChange(CollectionOptions.settingSubfolder(newSubfolder, of: destination))
+                }
                 Toggle(
                     isOn: Binding(
                         get: { eject },

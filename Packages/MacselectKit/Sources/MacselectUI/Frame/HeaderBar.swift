@@ -5,7 +5,8 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 /// Header of the main window: collection name, the chips "Where", "When" and "History" with their popovers,
-/// "Back Up Now" and the run progress (concept §6.0). Also contributes the window's toolbar.
+/// "Options…", "Back Up Now" and the run progress (concept §6.0, §6.1 principle 4). Also contributes the
+/// window's toolbar.
 struct HeaderBar: View {
     @Environment(AppModel.self) private var appModel
     @Environment(EditorModel.self) private var editor
@@ -30,6 +31,16 @@ struct HeaderBar: View {
                     }
                     .sheet(item: $header.passwordPromptCollection) { prompting in
                         RunPasswordPrompt(collection: prompting)
+                    }
+                    .sheet(isPresented: $header.isOptionsPresented) {
+                        OptionsSheet(undoManager: undoManager)
+                            .environment(appModel)
+                            .environment(editor)
+                    }
+                    // The tree view resolves again only when the tree changes; the top-level placement
+                    // (also on undo) changes the preview as well.
+                    .onChange(of: collection.layout) {
+                        editor.collectionDidChange(appModel: appModel, services: services)
                     }
                     .fileImporter(isPresented: $header.isFolderPickerPresented, allowedContentTypes: [.folder]) {
                         result in
@@ -90,6 +101,8 @@ struct HeaderBar: View {
                 HistoryPopover(collection: collection)
             }
 
+            optionsButton
+
             Spacer(minLength: Spacing.small)
 
             if runState.progress != nil {
@@ -99,6 +112,20 @@ struct HeaderBar: View {
                 backUpButton(collection)
             }
         }
+    }
+
+    private var optionsButton: some View {
+        Button {
+            header.isOptionsPresented = true
+        } label: {
+            Label {
+                Text("Options…", bundle: .module)
+            } icon: {
+                Image(systemName: "slider.horizontal.3")
+            }
+        }
+        .buttonStyle(.borderless)
+        .help(Text("Image type, file name, compression and check", bundle: .module))
     }
 
     private func backUpButton(_ collection: BackupCollection) -> some View {
