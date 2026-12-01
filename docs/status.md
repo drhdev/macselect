@@ -59,8 +59,9 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 
 | Step | Status | Note |
 |---|---|---|
-| T1 System integration | run 1 failed (01.12.2026); system verified clean afterwards | 4 bugs, see test log; stale Launch Services records removed; fixed by T1F; run 2 (01.12.2026) failed with 2 bugs (final image in a full run canceled by hdiutil; German hdiutil messages not mapped), system clean; see test log |
+| T1 System integration | run 1 failed (01.12.2026); system verified clean afterwards | 4 bugs, see test log; stale Launch Services records removed; fixed by T1F; run 2 (01.12.2026) failed with 2 bugs (final image in a full run canceled by hdiutil; German hdiutil messages not mapped), system clean; diagnosis found the causes (root-owned `.TemporaryItems` from atomic writes, localized hdiutil texts), fix package T1G (E32) |
 | T1F Fixes after T1 run 1 | merged | ap/T1F (c31aa75): attach + create instead of convert (E31), cleanup.sh tccutil/lsregister, shared TestLedger, Stage 2 tests for sparse bundle, copy with metadata, complete run, cancellation. Risks for run 2: `create -srcfolder` with `-anyowners`/`-noatomic` untested, `compact` may fail on battery, cancellation timing depends on copy speed |
+| T1G Fixes after T1 run 2 | planned, waiting for approval | E32: same-folder atomic writes into mounted images, language-independent hdiutil error mapping |
 
 ## Gates
 

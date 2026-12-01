@@ -60,3 +60,15 @@ Failed:
 ### Proof of "clean" (verify-clean.sh)
 
 CLEAN, every checkpoint passed: mounted images, network mounts, temporary files, keychain (2 ledger items checked individually), launchd, dev app traces, Launch Services, privacy permissions, Xcode DerivedData, real data unchanged, ledger processed and archived. Manual: no login item and no notification entry expected.
+
+## 01.12.2026 – T1 diagnosis after run 2
+
+**Approval:** user, 01.12.2026 ("Ja, Diagnose"). Every experiment in `$TMPDIR/macselect-test-<UUID>`, recorded in the ledger first, followed by `cleanup.sh` and `verify-clean.sh` (CLEAN after each).
+
+1. A manual replay (create, attach, copy with `cp -Rp`, write manifest, detach, attach read-only, `create -srcfolder` with and without `-anyowners -noatomic`, with and without encryption) succeeded. Folders with mode 0700 also succeed.
+2. The full-run test alone (`--filter newImageRunLandsVerifiedAtTheDestination`) fails the same way, so it is not interference between parallel tests.
+3. System log: `authd` "Failed to authorize right 'system.privilege.admin' by client '/usr/bin/hdiutil' … (-60006)"; SecurityAgent was started for about 10 seconds. A password dialog may have been visible; nobody confirmed it.
+4. A temporary listing (not committed) showed the cause at the volume root: `d-wx--x--t root wheel .TemporaryItems`. It is created when `LocalFileWriter` writes the manifest and README atomically through `itemReplacementDirectory` on the image volume. `man hdiutil`: `create -srcfolder` "prompts for authentication if it detects an unreadable file".
+5. `verify` with a wrong passphrase prints `hdiutil: verify failed - Authentifizierungsfehler`: only the error text is localized, `LANG=C LC_ALL=C` does not change it, `-AppleLanguages` is not accepted.
+
+**Proof of "clean":** verify-clean.sh CLEAN after every experiment.

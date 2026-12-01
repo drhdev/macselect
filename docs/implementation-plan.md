@@ -357,6 +357,12 @@ Each step: obtain approval → `snapshot.sh` → test → `cleanup.sh` → `veri
 |---|---|---|---|
 | **T1F** | T1 fixes | `MacselectDiskImage/` + tests, `scripts/test-env/`, `MacselectTestSupport/Environment/` (shared ledger writer), the Stage 2 test files and new `Tests/MacselectIntegrationTests/` | (1) `convert` of an encrypted image works with the passphrase via stdin only (check `man hdiutil`; macOS 27 deprecates `convert -format`, decide and record whether `diskutil image` is used instead); (2) `cleanup.sh` treats `tccutil` "no such bundle identifier" as nothing to reset, and unregisters missing bundles with `lsregister -u <path>`; (3) one ledger writer for all Stage 2 tests that appends safely under concurrent tests (lock or `O_APPEND` single write); (4) Stage 2 tests: sparse bundle sync, copying with metadata and checksums, a complete run into a local test destination, cancellation in the middle of a run leaving nothing behind. Never runs `hdiutil` itself; the coordinator runs T1 again after the user's approval. |
 
+### T1G – Fixes after T1 run 2 (added 01.12.2026, E32)
+
+| ID | Package | Owns (writes only here) | Deliverables |
+|---|---|---|---|
+| **T1G** | T1 fixes 2 | `MacselectFileSystem/Writing/` + tests, `MacselectDiskImage/HdiutilErrorMapping.swift` + tests | (1) `LocalFileWriter` never creates `.TemporaryItems` on a mounted image: same-folder hidden temporary file + `rename(2)` when the target is not on the volume of the temporary directory; Stage 1 tests. (2) `HdiutilErrorMapping` recognizes authentication, no space, file exists and no such file in English and in the current language via Foundation's POSIX error descriptions; Stage 1 tests with German texts as observed (`Authentifizierungsfehler`). The coordinator runs T1 again after the user's approval. |
+
 ## 11. Phase I – Installation (only on explicit request)
 
 Only once T1–T3 have passed and you want it:
