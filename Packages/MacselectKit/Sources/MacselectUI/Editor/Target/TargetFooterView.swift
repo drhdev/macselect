@@ -21,7 +21,6 @@ struct TargetFooterView: View {
                     Image(systemName: "folder.badge.plus")
                 }
             }
-            .keyboardShortcut("n", modifiers: [.command, .shift])
             .help(Text("New Folder (⇧⌘N)", bundle: .module))
             .accessibilityLabel(Text("New Folder", bundle: .module))
 
@@ -34,7 +33,6 @@ struct TargetFooterView: View {
                     Image(systemName: "arrow.right")
                 }
             }
-            .keyboardShortcut(.rightArrow, modifiers: .command)
             .disabled(editor.sourceSelection.isEmpty || isEditingText)
             .help(Text("Add the selection on the left (⌘→)", bundle: .module))
 
@@ -48,7 +46,6 @@ struct TargetFooterView: View {
                 }
                 .labelStyle(.iconOnly)
             }
-            .keyboardShortcut(.leftArrow, modifiers: .command)
             .disabled(!editor.canShowTargetSelectionInSource || isEditingText)
             .help(Text("Show in Source (⌘←)", bundle: .module))
 

@@ -37,6 +37,7 @@ struct SourceBrowserView: View {
             SourceFilterBar(filter: $editor.sourceFilter, matchCount: filterMatches.count)
         }
         .quickLookPreview($quickLookURL, in: editor.selectedSourceItems.map(\.url))
+        .focusedSceneValue(\.sourceQuickLookURL, $quickLookURL)
         .sheet(isPresented: $editor.isGoToFolderPresented) {
             GoToFolderSheet()
         }

@@ -3,7 +3,8 @@ import SwiftUI
 /// Links the keyboard focus of a pane's main list with `EditorModel.activePane` (concept §6.0, D3):
 /// focusing the list (a click, or Shift-Tab into it) activates the pane, and `Tab` in the list switches to
 /// the other pane, whose list then takes the focus. Shift-Tab keeps the standard key view loop, so the
-/// toolbar controls stay reachable with the keyboard.
+/// toolbar controls stay reachable with the keyboard. Text fields (filter, search, inline rename) keep
+/// `Tab`: the key is only taken while the list itself has the focus.
 ///
 /// A pane takes the focus on activation only when the other pane's list had it, so activating the source
 /// pane from its search field or a toolbar click never moves the focus away from that field.
@@ -19,7 +20,8 @@ struct PaneFocus: ViewModifier {
             .focused($isFocused)
             .focusedValue(\.editorPaneWithFocusedList, isFocused ? pane : nil)
             .onKeyPress(.tab, phases: .down) { press in
-                guard press.modifiers.isEmpty else { return .ignored }
+                // Only the list itself: Tab in a text field inside it (inline rename) keeps its meaning.
+                guard press.modifiers.isEmpty, isFocused, editor.renamingNodeID == nil else { return .ignored }
                 editor.switchActivePane()
                 return .handled
             }
