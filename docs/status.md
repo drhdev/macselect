@@ -50,4 +50,4 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 |---|---|
 | G0 Contracts frozen | reached (01.12.2026) |
 | G2 Everything built, Stage 1 green | reached (01.12.2026): all 13 packages merged, check.sh green |
-| G3 App complete, never launched | open |
+| G3 App complete, never launched | in preparation: Wave 3 merged (01.12.2026), check.sh green; review and concept comparison pending |
