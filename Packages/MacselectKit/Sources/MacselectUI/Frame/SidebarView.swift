@@ -12,6 +12,10 @@ struct SidebarView: View {
     @Environment(\.undoManager) private var undoManager
     @State private var selection: SidebarItem?
     @State private var renamingID: CollectionID?
+    /// Collection whose symbol and color popover is open.
+    @State private var appearanceID: CollectionID?
+    /// Collection row a file drag is hovering over.
+    @State private var dropTargetID: CollectionID?
     @State private var mountedVolumes: [VolumeInfo] = []
 
     private enum SidebarItem: Hashable {
@@ -25,12 +29,24 @@ struct SidebarView: View {
                 ForEach(appModel.collections) { collection in
                     SidebarCollectionRow(
                         collection: collection, runState: appModel.runState(for: collection.id),
-                        isRenaming: renamingID == collection.id
+                        isRenaming: renamingID == collection.id, isDropTarget: dropTargetID == collection.id
                     ) { name in
                         finishRenaming(collection.id, name: name)
                     }
                     .tag(SidebarItem.collection(collection.id))
                     .contextMenu { contextMenu(for: collection) }
+                    .popover(isPresented: isAppearancePresented(collection.id), arrowEdge: .trailing) {
+                        CollectionAppearancePicker(collection: collection)
+                    }
+                    .dropDestination(for: URL.self) { urls, _ in
+                        drop(urls, on: collection.id)
+                    } isTargeted: { targeted in
+                        if targeted {
+                            dropTargetID = collection.id
+                        } else if dropTargetID == collection.id {
+                            dropTargetID = nil
+                        }
+                    }
                 }
             } header: {
                 Text("Collections", bundle: .module)
@@ -105,6 +121,11 @@ struct SidebarView: View {
             Text("Rename", bundle: .module)
         }
         Button {
+            appearanceID = collection.id
+        } label: {
+            Text("Symbol and Color…", bundle: .module)
+        }
+        Button {
             appModel.duplicateCollection(collection.id, undoManager: undoManager, editor: editor)
         } label: {
             Text("Duplicate", bundle: .module)
@@ -146,6 +167,25 @@ struct SidebarView: View {
         guard renamingID == id else { return }
         renamingID = nil
         if let name { appModel.renameCollection(id, to: name, undoManager: undoManager, editor: editor) }
+    }
+
+    /// Adds dropped files and folders to the collection; refuses drags without file URLs.
+    private func drop(_ urls: [URL], on id: CollectionID) -> Bool {
+        dropTargetID = nil
+        guard SidebarDrop.accepts(urls) else { return false }
+        let drop = SidebarDrop(appModel: appModel)
+        let editor = editor
+        let undoManager = undoManager
+        Task {
+            await drop.receive(urls, on: id, editor: editor, undoManager: undoManager)
+        }
+        return true
+    }
+
+    private func isAppearancePresented(_ id: CollectionID) -> Binding<Bool> {
+        Binding(
+            get: { appearanceID == id },
+            set: { if !$0, appearanceID == id { appearanceID = nil } })
     }
 
     /// Follows mounted volumes while the sidebar is visible; the stream ends with the view.

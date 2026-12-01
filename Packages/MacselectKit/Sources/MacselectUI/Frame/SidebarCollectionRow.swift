@@ -8,6 +8,8 @@ struct SidebarCollectionRow: View {
     let collection: BackupCollection
     let runState: RunState
     let isRenaming: Bool
+    /// Whether files are being dragged over the row; it is outlined in the accent color.
+    var isDropTarget = false
     let onRename: (String?) -> Void
 
     @State private var draft = ""
@@ -40,6 +42,13 @@ struct SidebarCollectionRow: View {
             Spacer(minLength: 0)
             status
         }
+        .overlay {
+            if isDropTarget {
+                RoundedRectangle(cornerRadius: 6)
+                    .strokeBorder(Color.accentColor, lineWidth: 2)
+                    .padding(-Spacing.extraSmall)
+            }
+        }
         .accessibilityElement(children: isRenaming ? .contain : .combine)
         .accessibilityValue(accessibilityStatus)
     }
@@ -71,6 +80,9 @@ struct SidebarCollectionRow: View {
         SidebarCollectionRow(
             collection: SampleCollections.dotfiles, runState: RunState(collectionID: SampleCollections.dotfiles.id),
             isRenaming: true
+        ) { _ in }
+        SidebarCollectionRow(
+            collection: SampleCollections.enpass, runState: state, isRenaming: false, isDropTarget: true
         ) { _ in }
     }
     .frame(width: 240)

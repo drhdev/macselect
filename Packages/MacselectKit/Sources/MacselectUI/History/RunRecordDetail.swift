@@ -8,6 +8,14 @@ struct RunRecordDetail: View {
     let record: RunRecord
     let collection: BackupCollection?
     let home: URL
+    /// "Try Again" for a failed run; `nil` hides the button, e.g. when the collection no longer exists.
+    var tryAgain: TryAgain?
+
+    /// The "Try Again" action and whether it can run right now (not while the collection is running).
+    struct TryAgain {
+        var isEnabled: Bool
+        var action: () -> Void
+    }
 
     var body: some View {
         Form {
@@ -23,6 +31,13 @@ struct RunRecordDetail: View {
                         if let recovery = error.recovery {
                             Text(recovery)
                                 .foregroundStyle(.secondary)
+                        }
+                        if let tryAgain {
+                            Button(action: tryAgain.action) {
+                                Text("Try Again", bundle: .module)
+                            }
+                            .disabled(!tryAgain.isEnabled)
+                            .help(Text("Start this backup again", bundle: .module))
                         }
                     }
                 }
@@ -123,4 +138,18 @@ enum HistoryText {
         password: PasswordStamp(ref: .default, version: 1))
     return RunRecordDetail(record: record, collection: collection, home: URL(filePath: "/Users/preview"))
         .frame(width: 420, height: 480)
+}
+
+#Preview("Failed") {
+    let collection = SampleCollections.enpass
+    let record = RunRecord(
+        id: RunID(), collectionID: collection.id, trigger: .schedule, startedAt: .now.addingTimeInterval(-3600),
+        finishedAt: .now.addingTimeInterval(-3590), outcome: .failed(.destinationUnreachable(name: "DiskStation")),
+        fileCount: 0, totalBytes: 0, destinations: [], issues: [], password: PasswordStamp(ref: .default, version: 1))
+    return RunRecordDetail(
+        record: record, collection: collection, home: URL(filePath: "/Users/preview"),
+        tryAgain: RunRecordDetail.TryAgain(isEnabled: true) {}
+    )
+    .frame(width: 420, height: 360)
+    .preferredColorScheme(.dark)
 }
