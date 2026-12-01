@@ -39,8 +39,8 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 
 | Package | Status | Branch | Note |
 |---|---|---|---|
-| C1 Composition root | merged | main | All real adapters wired; run resolver without cache; mount root below AppPaths; keychain prefix by bundle ID, test prefix with MACSELECT_HOME; ObservedRunExecutor (waits for launch cleanup, notifications incl. passwordMissing, automatic runs mirrored into RunState, cancel on quit, max 30 s); pre-mounted volume filter for triggers (E26); activation policy follows windows. Coordinator added `App/Localizable.xcstrings` (7 notification keys). Open: C3 helper client (stand-in in CompositionRoot), openWindow hook for a notification click without a window, no test target for App logic |
-| C2 CLI, Shortcuts, Services | merged | ap/C2 (8934562) | CLI `list`/`preview`/`run` with `--json`, `--password-stdin` and exit codes (0/1/2/64/66/75/130); Shortcuts action "Back Up Collection"; Services menu "Add to macselect" and drop on the menu bar icon. Coordinator wired the AppDelegate hooks, `AppModel.openEditor` (so added items reach the open editor and its undo), the helper client in the CLI, the catalogs (incl. new `App/AppShortcuts.xcstrings`, `App/de.lproj/ServicesMenu.strings`). Open for G3/T: no lock between CLI and app running the same collection; CLI shows English error texts unless `MacselectKit_MacselectModel.bundle` is copied next to it (E16, pbxproj); `CLI/Core` is tested through a symlink instead of its own target; the menu bar drop overlay is a workaround and needs checking in Phase T. |
+| C1 Composition root | merged | main | All real adapters wired; run resolver without cache; mount root below AppPaths; keychain prefix by bundle ID, test prefix with MACSELECT_HOME; ObservedRunExecutor (waits for launch cleanup, notifications incl. passwordMissing, automatic runs mirrored into RunState, cancel on quit, max 30 s); pre-mounted volume filter for triggers (E26); activation policy follows windows. Coordinator added `App/Localizable.xcstrings` (7 notification keys). C3 helper client and the openWindow hook for a notification click were added at G3 (8a35950). Open: no test target for App logic |
+| C2 CLI, Shortcuts, Services | merged | ap/C2 (8934562) | CLI `list`/`preview`/`run` with `--json`, `--password-stdin` and exit codes (0/1/2/64/66/75/130); Shortcuts action "Back Up Collection"; Services menu "Add to macselect" and drop on the menu bar icon. Coordinator wired the AppDelegate hooks, `AppModel.openEditor` (so added items reach the open editor and its undo), the helper client in the CLI, the catalogs (incl. new `App/AppShortcuts.xcstrings`, `App/de.lproj/ServicesMenu.strings`). Lock between CLI and app added at G3 (E28). Open for T: CLI shows English error texts unless `MacselectKit_MacselectModel.bundle` is copied next to it (E16, pbxproj); `CLI/Core` is tested through a symlink instead of its own target; the menu bar drop overlay is a workaround and needs checking in Phase T. |
 | C3 Root helper | merged | ap/C3 (8537188) | Caller pinning by leaf certificate hash (cdhash for ad-hoc in-bundle builds), root-owned allowlist, image checks on the open descriptor, XPC client wired in `App/CompositionRoot.swift`. Open for G3/T: policy files sit under `Client/` (only write path); helper has no Info.plist, so an unsigned build rejects every caller; images must be sparse and mounted `-nobrowse`; script install and SMAppService share one label, use only one; helper needs Full Disk Access granted by the user. |
 | C4 Scripts | merged | main | build.sh, create-signing-cert.sh, install.sh, uninstall.sh, test-env (snapshot, run-system-tests, cleanup, verify-clean), shared lib; all with --help/--dry-run, only dry-run executed; snapshot/verify-clean never run. Open: C3 helper scripts must accept `--dev`/`--dry-run`; signing identifiers vs. C3 caller requirement; login item via SMAppService and notification entry are MANUAL checkpoints; parsers (lsregister, dump-keychain) verified only in T1 |
 
@@ -50,4 +50,29 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 |---|---|
 | G0 Contracts frozen | reached (01.12.2026) |
 | G2 Everything built, Stage 1 green | reached (01.12.2026): all 13 packages merged, check.sh green |
-| G3 App complete, never launched | in preparation: Wave 3 merged (01.12.2026), check.sh green; review and concept comparison pending |
+| G3 App complete, never launched | not reached: check.sh green, code review done (7 findings, all fixed in 8a35950 and 5392582); concept comparison found gaps below that no work package covers yet. Next step: user decides whether the plan gets new packages for them or Phase T starts first |
+
+## G3 concept comparison (01.12.2026)
+
+About 60 features of concept phases 1–5 are implemented. Not covered by any package so far (plan must be extended first, CLAUDE.md §1):
+
+| # | Gap | Concept area |
+|---|---|---|
+| 1 | One-time admin notice when a root file is dragged in (approval itself is in Settings → Privileges since G3) | root helper |
+| 2 | No UI for the continuous sparse bundle mode and `fullImageEveryWeeks` | image format |
+| 3 | No UI for file name template, compression and verification level | collection settings |
+| 4 | No UI for the `Layout.rootDrop` option | target tree |
+| 5 | Restore tries only the current default password, not older versions or the collection's own password | restore |
+| 6 | Editor commands missing from the menu bar; ⇧⌘G and ⇧⌘. shortcuts missing there | HIG / commands |
+| 7 | Opening a `.macselect` file from the Finder is not handled | import/export |
+| 8 | No one-click "add macselect's own configuration to a collection" | templates |
+| 9 | No symbol/color picker per collection | sidebar |
+| 10 | No drop onto sidebar rows | drag and drop |
+| 11 | Only 3 collection templates | templates |
+| 12 | CLI error texts English only (E16) | CLI |
+| 13 | No search field in the source browser | source pane |
+| 14 | Subfolder on a removable drive cannot be edited | destinations |
+| 15 | `defaultMaxAgeDays` setting is never used | settings |
+| 16 | No ⌥-drag to create a rule | drag and drop |
+| 17 | No active-pane highlight and Tab switching between panes | editor |
+| 18 | No "Try Again" action on errors | errors |
