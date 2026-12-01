@@ -3,6 +3,7 @@ import MacselectDestinations
 import MacselectDiskImage
 import MacselectEngine
 import MacselectFileSystem
+import MacselectHelperProtocol
 import MacselectKeychain
 import MacselectPorts
 import MacselectStore
@@ -59,7 +60,8 @@ enum CompositionRoot {
         let constraints = TargetConstraintChecker()
         let schedules = ScheduleCalculator()
         let notifier = UserNotificationNotifier()
-        let privilegedReader = UnavailablePrivilegedFileReader()
+        let privilegedReader = XPCPrivilegedFileReader(
+            configuration: .forBundleIdentifier(environment.bundleIdentifier), processRunner: SystemProcessRunner())
 
         // MARK: Runs and triggers
         let executor = RunExecutor(
@@ -67,8 +69,8 @@ enum CompositionRoot {
                 resolver: runResolver, fileNames: fileNames, retention: RetentionPlanner(), constraints: constraints,
                 images: diskImages, destinations: destinations, fileReader: reader, fileWriter: writer,
                 fileCopier: copier, volumes: volumes, secrets: secrets, settings: settings, history: history,
-                // Replace with C3's helper client once it exists; until then root entries are skipped with a warning.
-                privilegedFiles: nil, clock: clock, paths: paths, environment: environment.runEnvironment,
+                // Without an installed helper, root entries are skipped with a warning.
+                privilegedFiles: privilegedReader, clock: clock, paths: paths, environment: environment.runEnvironment,
                 activity: ProcessInfoRunActivity()))
         let runner = ObservedRunExecutor(base: executor, settings: settings) { notice in
             await notifier.post(notice.notice, link: notice.link)
