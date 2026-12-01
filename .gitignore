@@ -1,0 +1,21 @@
+# Build
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+
+# Worktrees der Arbeitspakete
+.worktrees/
+
+# Tests (Ledger, Testordner)
+*.ledger
+macselect-test-*/
+
+# Claude Code (lokal)
+.claude/settings.local.json
+.claude/.cc-writes/
+docs/.claude/
+
+# macOS
+.DS_Store
