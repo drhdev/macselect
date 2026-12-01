@@ -49,11 +49,11 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 | Package | Status | Branch | Note |
 |---|---|---|---|
 | W3b.0 Coordinator prep | done | main | `EditorModel`: `activePane`, source search state, `unapprovedRootFiles` (all additive) |
-| D1 Collection options | open | ap/D1 | gaps 2, 3, 4, 14 |
-| D2 Sidebar, menu commands, errors | open | ap/D2 | gaps 6, 9, 10, 18 |
-| D3 Editor completion | open | ap/D3 | gaps 1, 13, 16, 17 |
-| D4 Restore, settings, templates | open | ap/D4 | gaps 5, 8, 11, 15 (UI) |
-| D5 Engine and integration | open | ap/D5 | gaps 7, 12, 15 (engine) |
+| D1 Collection options | in progress | ap/D1 | gaps 2, 3, 4, 14 |
+| D2 Sidebar, menu commands, errors | in progress | ap/D2 | gaps 6, 9, 10, 18 |
+| D3 Editor completion | in progress | ap/D3 | gaps 1, 13, 16, 17 |
+| D4 Restore, settings, templates | in progress | ap/D4 | gaps 5, 8, 11, 15 (UI) |
+| D5 Engine and integration | in progress | ap/D5 | gaps 7, 12, 15 (engine) |
 
 ## Gates
 
