@@ -7,6 +7,7 @@ import UserNotifications
 ///
 /// - Launch: removes orphaned temporary images (E24), loads the collections and starts the trigger coordinator.
 ///   Runs requested earlier wait for the cleanup.
+/// - Opening `.macselect` files from the Finder imports them once the collections are loaded.
 /// - Closing the last window keeps the app in the menu bar; the Dock icon follows the open windows.
 /// - Quit: stops the triggers, cancels running runs and waits for their cleanup before the app ends.
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -21,6 +22,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let servicesProvider: MacselectServicesProvider
     /// Dropping files on the menu bar icon.
     private let menuBarDrop: MenuBarDropTarget
+    /// `.macselect` files opened from the Finder or dropped on the Dock icon.
+    private let documentOpener: CollectionDocumentOpener
     private var launchTask: Task<Void, Never>?
     private var isTerminating = false
 
@@ -30,6 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         notificationResponder = NotificationResponder(appModel: appModel)
         servicesProvider = MacselectServicesProvider(appModel: appModel)
         menuBarDrop = MenuBarDropTarget(appModel: appModel)
+        documentOpener = CollectionDocumentOpener(appModel: appModel)
         super.init()
         // `@Dependency` in the Shortcuts action and its entity query.
         let appModel = appModel
@@ -50,6 +54,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         MacselectShortcuts.updateAppShortcutParameters()
         let composition = composition
         let appModel = appModel
+        let documentOpener = documentOpener
         let mirror = AutomaticRunMirror(appModel: appModel)
         composition.runner.observeAutomaticRuns { snapshot in
             await mirror.show(snapshot)
@@ -65,8 +70,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             if !appModel.isLoaded { await appModel.load() }
             guard !Task.isCancelled else { return }
             await composition.triggers.start(with: appModel.collections)
+            documentOpener.launchDidLoadCollections()
             AppLog.lifecycle.info("Launch finished with \(appModel.collections.count, privacy: .public) collections")
         }
+    }
+
+    // MARK: Documents
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        documentOpener.open(urls)
     }
 
     // MARK: Windows
@@ -83,6 +95,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         launchTask?.cancel()
         activationPolicy.stop()
         menuBarDrop.uninstall()
+        documentOpener.cancel()
         let composition = composition
         Task(priority: .userInitiated) {
             await composition.triggers.stop()
