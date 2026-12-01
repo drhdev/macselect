@@ -200,7 +200,7 @@ public actor InMemoryFileSystem: FileSystemReading, FileWriting, FileCopying {
             url: URL(filePath: path, directoryHint: node.isDirectory ? .isDirectory : .notDirectory),
             name: name,
             isDirectory: node.isDirectory,
-            isPackage: node.isDirectory && name.contains("."),
+            isPackage: node.isDirectory && !name.hasPrefix(".") && name.contains("."),
             isHidden: name.hasPrefix("."),
             size: Int64(node.contents.count),
             creationDate: node.creationDate,
