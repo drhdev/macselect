@@ -37,7 +37,7 @@ actor ObservedFileOperations: FileWriting, FileCopying {
 
     /// The decoded manifest written at `path`.
     func manifest(at path: String) -> Manifest? {
-        writtenFiles[path].flatMap { try? ManifestCoder.decode($0) }
+        writtenFiles[path].flatMap { try? ManifestCoding.decode($0) }
     }
 
     // MARK: FileWriting
