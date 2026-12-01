@@ -1,9 +1,95 @@
+import Foundation
+import MacselectDestinations
+import MacselectDiskImage
+import MacselectEngine
+import MacselectFileSystem
+import MacselectKeychain
+import MacselectPorts
+import MacselectStore
+import MacselectTriggers
 import MacselectUI
 
-/// Wires the real adapters into the service container. Until work package C1 lands, the app runs on the
-/// in-memory preview services and touches nothing on the system.
+/// The app's object graph: real adapters behind the ports, plus the pieces the lifecycle needs directly.
+struct AppComposition {
+    let environment: AppEnvironment
+    let services: ServiceContainer
+    /// The real executor, for the launch cleanup of orphaned images.
+    let executor: RunExecutor
+    /// The executor every caller uses (window, menu bar, triggers).
+    let runner: ObservedRunExecutor
+    let triggers: any TriggerCoordinating
+}
+
+/// Wires the real adapters into the service container (CLAUDE.md §4: adapters only here). Building the graph
+/// touches nothing on disk and starts no observation; that happens in `AppLifecycle`.
 enum CompositionRoot {
-    static func makeServices() -> ServiceContainer {
-        .preview
+    static func makeComposition(environment: AppEnvironment = .current()) -> AppComposition {
+        let paths = environment.paths
+        let clock = SystemWallClock()
+
+        // MARK: Files
+        let reader = LocalFileSystemReader()
+        let writer = LocalFileWriter()
+        let copier = LocalFileCopier()
+        let volumes = LocalVolumeInfoProvider()
+        let bookmarks = LocalBookmarkResolver()
+        let permissions = LocalPermissionChecker(userHome: paths.userHome)
+        let diskImages = HdiutilDiskImageService(runner: SystemProcessRunner(), mountRoot: environment.mountRoot)
+
+        // MARK: Storage and secrets
+        let collections = FileCollectionStore(paths: paths, reader: reader, writer: writer)
+        let settings = FileSettingsStore(paths: paths, reader: reader, writer: writer)
+        let history = FileHistoryStore(paths: paths, reader: reader, writer: writer)
+        let secrets = KeychainSecretStore(prefix: environment.keychainPrefix)
+
+        // MARK: Destinations and observation
+        let destinations = SystemDestinationResolver(
+            files: DestinationFileServices(reader: reader, writer: writer, copier: copier, volumes: volumes),
+            secrets: secrets, bookmarks: bookmarks, homeDirectory: paths.userHome)
+        let volumeEvents = DiskArbitrationVolumeObserver(volumes: volumes)
+
+        // MARK: Facades
+        let previewResolver = CollectionResolver(
+            fileSystem: reader, permissions: permissions, bookmarks: bookmarks, clock: clock, home: paths.userHome)
+        // Runs resolve fresh, never from the preview's cache (E20, E24).
+        let runResolver = CollectionResolver(
+            fileSystem: reader, permissions: permissions, bookmarks: bookmarks, clock: clock, home: paths.userHome,
+            cacheLifetime: 0)
+        let fileNames = FileNameRenderer()
+        let constraints = TargetConstraintChecker()
+        let schedules = ScheduleCalculator()
+        let notifier = UserNotificationNotifier()
+        let privilegedReader = UnavailablePrivilegedFileReader()
+
+        // MARK: Runs and triggers
+        let executor = RunExecutor(
+            dependencies: RunDependencies(
+                resolver: runResolver, fileNames: fileNames, retention: RetentionPlanner(), constraints: constraints,
+                images: diskImages, destinations: destinations, fileReader: reader, fileWriter: writer,
+                fileCopier: copier, volumes: volumes, secrets: secrets, settings: settings, history: history,
+                // Replace with C3's helper client once it exists; until then root entries are skipped with a warning.
+                privilegedFiles: nil, clock: clock, paths: paths, environment: environment.runEnvironment,
+                activity: ProcessInfoRunActivity()))
+        let runner = ObservedRunExecutor(base: executor, settings: settings) { notice in
+            await notifier.post(notice.notice, link: notice.link)
+        }
+        let triggers = TriggerCoordinator(
+            clock: clock, runner: runner, history: history,
+            volumes: PreMountedVolumeFilter(base: volumeEvents, volumes: volumes),
+            reachability: PathReachabilityObserver(), systemEvents: WorkspaceEventObserver(), calculator: schedules)
+
+        let services = ServiceContainer(
+            paths: paths, clock: clock, collections: collections, settings: settings, history: history,
+            fileSystem: reader, fileWriter: writer, fileCopier: copier, bookmarks: bookmarks, volumes: volumes,
+            permissions: permissions, diskImages: diskImages, secrets: secrets, passwordAssistant: PasswordAssistant(),
+            destinations: destinations, networkDiscovery: BonjourNetworkDiscovery(), volumeEvents: volumeEvents,
+            notifier: notifier, loginItem: LoginItemManager(), privilegedReader: privilegedReader,
+            resolver: previewResolver, ruleSuggester: RuleSuggester(), treeEditor: TreeEditor(), fileNames: fileNames,
+            constraints: constraints, schedules: schedules, triggers: triggers, runner: runner)
+        AppLog.lifecycle.info(
+            "Services built for \(environment.bundleIdentifier, privacy: .public), isolated home: \(environment.isIsolatedHome, privacy: .public), root \(paths.root.path(percentEncoded: false), privacy: .private)"
+        )
+        return AppComposition(
+            environment: environment, services: services, executor: executor, runner: runner, triggers: triggers)
     }
 }
