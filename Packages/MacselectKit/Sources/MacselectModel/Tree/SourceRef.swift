@@ -16,7 +16,8 @@ public struct SourceRef: Hashable, Sendable, Codable {
     /// Creates a reference from an absolute URL, abbreviating the home directory.
     public init(url: URL, home: URL, bookmark: Data? = nil) {
         self.init(
-            path: HomeDirectoryPath.abbreviate(url.path(percentEncoded: false), home: home.path()), bookmark: bookmark)
+            path: HomeDirectoryPath.abbreviate(url.path(percentEncoded: false), home: home.path(percentEncoded: false)),
+            bookmark: bookmark)
     }
 
     /// The absolute file URL for the given home directory.

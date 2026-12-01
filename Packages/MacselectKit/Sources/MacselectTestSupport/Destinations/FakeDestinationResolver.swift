@@ -85,7 +85,7 @@ public struct FakeDestinationSession: DestinationSession {
     }
 
     /// Extended attribute that marks files created by macselect.
-    public static let markerAttribute = "local.macselect.image"
+    public static let markerAttribute = ImageMarker.attributeName
 
     public func availableBytes() async throws(MacselectError) -> Int64 { bytes }
 

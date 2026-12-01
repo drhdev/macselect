@@ -20,6 +20,13 @@ struct SupportTests {
         #expect(ref.displayName == "x.txt")
     }
 
+    @Test func sourceRefAbbreviatesHomeWithSpace() {
+        let home = URL(filePath: "/Users/Jane Doe")
+        let ref = SourceRef(url: URL(filePath: "/Users/Jane Doe/My Files/x.txt"), home: home)
+        #expect(ref.path == "~/My Files/x.txt")
+        #expect(ref.resolvedURL(home: home).path(percentEncoded: false) == "/Users/Jane Doe/My Files/x.txt")
+    }
+
     @Test func migrationLeavesCurrentVersionUntouched() throws {
         let data = Data(ConceptExampleFixture.json.utf8)
         #expect(try SchemaMigration.migrate(data) == data)

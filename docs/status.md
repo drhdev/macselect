@@ -21,7 +21,7 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 | Package | Status | Branch | Note |
 |---|---|---|---|
 | A1 Resolver | merged | ap/A1 | CollectionResolver + RuleSuggester, 45 Stage 1 tests. Open: no EntryStatus for "moved – accept?" (concept 7.4); 2 s result cache |
-| A2 Target tree and names | in progress | ap/A2 | |
+| A2 Target tree and names | merged | ap/A2 | TreeEditor, FileNameRenderer/Sanitizer, RetentionPlanner, TargetConstraintChecker; 81 Stage 1 tests. Open: error cases (E22) |
 | A3 Store | merged | ap/A3 | File{Collection,Settings,History}Store via FileSystemReading/FileWriting; quarantine, migration with .bak, JSONL rotation; 42 Stage 1 tests |
 | A4 Disk image adapter | merged | ap/A4 | SystemProcessRunner + HdiutilDiskImageService, 29 Stage 1 tests, 4 Stage 2 disabled. Open: verify needs password (contract change pending) |
 | A5 File system adapter | in progress | ap/A5 | |
