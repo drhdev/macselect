@@ -39,10 +39,10 @@ Maintained by the coordinator only. Status: open · in progress · done · merge
 
 | Package | Status | Branch | Note |
 |---|---|---|---|
-| C1 Composition root | open | | |
-| C2 CLI, Shortcuts, Services | open | | |
-| C3 Root helper | open | | |
-| C4 Scripts | open | | |
+| C1 Composition root | in progress | ap/C1 | |
+| C2 CLI, Shortcuts, Services | in progress | ap/C2 | |
+| C3 Root helper | in progress | ap/C3 | |
+| C4 Scripts | in progress | ap/C4 | |
 
 ## Gates
 
