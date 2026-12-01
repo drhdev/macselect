@@ -42,7 +42,8 @@ struct CommandLineRunnerTests {
     ) -> (CLICommandRunner, CapturedOutput, FixedPassword) {
         let output = CapturedOutput()
         let passwordReader = FixedPassword(password)
-        let paths = AppPaths(root: URL(filePath: "/Test/macselect"), userHome: home, temporaryRoot: URL(filePath: "/Test/tmp"))
+        let paths = AppPaths(
+            root: URL(filePath: "/Test/macselect"), userHome: home, temporaryRoot: URL(filePath: "/Test/tmp"))
         let services = CLIServices(
             collections: InMemoryCollectionStore(collections: collections),
             history: InMemoryHistoryStore(records: records), resolver: resolver, runner: executor, paths: paths)
@@ -93,7 +94,8 @@ struct CommandLineRunnerTests {
                 return CLIServices(
                     collections: InMemoryCollectionStore(), history: InMemoryHistoryStore(),
                     resolver: StubCollectionResolver(), runner: StubRunExecutor(),
-                    paths: AppPaths(root: URL(filePath: "/x"), userHome: URL(filePath: "/x"), temporaryRoot: URL(filePath: "/x")))
+                    paths: AppPaths(
+                        root: URL(filePath: "/x"), userHome: URL(filePath: "/x"), temporaryRoot: URL(filePath: "/x")))
             }, output: output, passwordReader: FixedPassword(nil), errorTexts: ErrorTexts(usesLocalizedTexts: false),
             version: "1.2")
         #expect(await runner.execute(arguments: ["--help"]) == .success)

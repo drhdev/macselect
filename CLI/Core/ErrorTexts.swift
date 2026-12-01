@@ -23,6 +23,7 @@ nonisolated struct ErrorTexts: Sendable {
     /// - Parameters:
     ///   - searchDirectories: usually `Bundle.main.resourceURL` and `Bundle.main.bundleURL`.
     ///   - bundleExists: whether a loadable bundle exists at a URL; the accessor uses `Bundle(url:)`.
+    /// - Returns: texts from the catalog when the bundle is found, otherwise plain English fallbacks.
     static func detect(
         searchDirectories: [URL?], bundleExists: (URL) -> Bool = { Bundle(url: $0) != nil }
     ) -> ErrorTexts {

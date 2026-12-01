@@ -17,7 +17,8 @@ nonisolated struct CLICommandRunner: Sendable {
     var version: String
 
     init(
-        services makeServices: @escaping @Sendable () -> CLIServices, output: any CLIOutputWriting, passwordReader: any CLIPasswordReading,
+        services makeServices: @escaping @Sendable () -> CLIServices, output: any CLIOutputWriting,
+        passwordReader: any CLIPasswordReading,
         interruption: CLIRunInterruption = CLIRunInterruption(), errorTexts: ErrorTexts,
         renderer: CLITextRenderer = CLITextRenderer(), encoder: CLIJSONEncoder = CLIJSONEncoder(), version: String
     ) {
@@ -82,7 +83,9 @@ nonisolated struct CLICommandRunner: Sendable {
     // MARK: preview
 
     private func preview(_ selector: String, services: CLIServices, json: Bool) async -> CLIExitCode {
-        guard let collection = await findCollection(selector, in: services, json: json) else { return .collectionNotFound }
+        guard let collection = await findCollection(selector, in: services, json: json) else {
+            return .collectionNotFound
+        }
         do {
             let resolved = try await services.resolver.resolve(collection)
             let report = CLIReport.preview(resolved, of: collection, home: services.paths.userHome)
@@ -100,7 +103,9 @@ nonisolated struct CLICommandRunner: Sendable {
     private func run(
         _ selector: String, readsPassword: Bool, services: CLIServices, json: Bool, quiet: Bool
     ) async -> CLIExitCode {
-        guard let collection = await findCollection(selector, in: services, json: json) else { return .collectionNotFound }
+        guard let collection = await findCollection(selector, in: services, json: json) else {
+            return .collectionNotFound
+        }
         var password: SecretData?
         if readsPassword {
             password = passwordReader.readPassword()
@@ -183,7 +188,8 @@ nonisolated struct CLICommandRunner: Sendable {
         do {
             return try CollectionLookup.find(selector, in: loaded.collections)
         } catch {
-            report(CLIReport.Problem(message: error.message, hint: error.hint), exitCode: .collectionNotFound, json: json)
+            report(
+                CLIReport.Problem(message: error.message, hint: error.hint), exitCode: .collectionNotFound, json: json)
             return nil
         }
     }

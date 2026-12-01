@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import MacselectDestinations
 import MacselectDiskImage
@@ -7,13 +8,13 @@ import MacselectKeychain
 import MacselectModel
 import MacselectPorts
 import MacselectStore
+import SystemConfiguration
 
 /// Composition root of the command-line tool: wires the real adapters (CLAUDE.md §4). Shares no code with
 /// `App/`; both read the same folders and keychain items, chosen by `AppPaths` and the bundle identifier.
 enum CommandLineComposition {
-    /// Environment variable that selects a stage-2 test keychain prefix. Accepted only with the test prefix
-    /// `local.macselect.test.`, so it can never point the tool at the items of another build.
-    static let keychainPrefixVariable = "MACSELECT_KEYCHAIN_PREFIX"
+    /// Folder name prefix of isolated test homes (`macselect-test-<UUID>`, CLAUDE.md §7).
+    static let testFolderPrefix = "macselect-test-"
 
     /// Builds the services for this process.
     static func makeServices(
@@ -36,7 +37,7 @@ enum CommandLineComposition {
         let bookmarks = LocalBookmarkResolver()
         let clock = SystemWallClock()
         let secrets = KeychainSecretStore(
-            prefix: keychainPrefix(environment: environment, isDevelopmentBuild: isDevelopmentBuild))
+            prefix: keychainPrefix(environment: environment, root: paths.root, isDevelopmentBuild: isDevelopmentBuild))
         let collections = FileCollectionStore(paths: paths, reader: reader, writer: writer)
         let history = FileHistoryStore(paths: paths, reader: reader, writer: writer)
         // One-shot process: no cache, so the run and the preview always see the current files (E24).
@@ -66,14 +67,34 @@ enum CommandLineComposition {
             collections: collections, history: history, resolver: resolver, runner: runner, paths: paths)
     }
 
-    /// The keychain prefix by bundle identifier (E18), or a test prefix from the environment.
-    static func keychainPrefix(environment: [String: String], isDevelopmentBuild: Bool) -> KeychainServicePrefix {
-        if let value = environment[keychainPrefixVariable], value.hasPrefix("local.macselect.test."),
-            let prefix = KeychainServicePrefix(rawValue: value)
-        {
-            return prefix
+    /// The keychain prefix, derived exactly like the app does (E18): a test prefix whenever `MACSELECT_HOME`
+    /// redirects the data, otherwise by bundle identifier.
+    static func keychainPrefix(environment: [String: String], root: URL, isDevelopmentBuild: Bool)
+        -> KeychainServicePrefix
+    {
+        if let override = environment[AppPaths.homeOverrideVariable], !override.isEmpty {
+            return .test(testIdentifier(for: root))
         }
         return isDevelopmentBuild ? .development : .release
+    }
+
+    /// The UUID of a test home: taken from a `macselect-test-<UUID>` folder name, otherwise derived from the
+    /// path, so the tool and the app map the same test folder to the same keychain prefix.
+    static func testIdentifier(for root: URL) -> UUID {
+        let name = root.lastPathComponent
+        if name.hasPrefix(testFolderPrefix), let uuid = UUID(uuidString: String(name.dropFirst(testFolderPrefix.count)))
+        {
+            return uuid
+        }
+        var bytes = Array(SHA256.hash(data: Data(root.standardizedFileURL.path(percentEncoded: false).utf8)).prefix(16))
+        // RFC 9562 layout: version 8 (custom), variant 10.
+        bytes[6] = (bytes[6] & 0x0F) | 0x80
+        bytes[8] = (bytes[8] & 0x3F) | 0x80
+        return UUID(
+            uuid: (
+                bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7], bytes[8], bytes[9],
+                bytes[10], bytes[11], bytes[12], bytes[13], bytes[14], bytes[15]
+            ))
     }
 
     /// The version from the Info.plist section embedded in the binary.
@@ -83,6 +104,6 @@ enum CommandLineComposition {
 
     /// The computer name for `{host}` and the manifest, the same value the app uses.
     private static func hostName() -> String {
-        Host.current().localizedName ?? ProcessInfo.processInfo.hostName
+        (SCDynamicStoreCopyComputerName(nil, nil) as String?) ?? ProcessInfo.processInfo.hostName
     }
 }
